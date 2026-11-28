@@ -1,6 +1,6 @@
 # FFM Flight Path Method v1
 
-**Status:** Draft v1 for founder approval. Not yet approved as a whole.
+**Status:** Draft v1. Name and method sentence approved; step wording and debt rule awaiting founder approval.
 **Owner:** Financial Flight Mode / RSG
 **Date:** November 28, 2026
 **Purpose:** The single source of truth for what Financial Flight Mode teaches, in what order, and how every surface talks about it.
@@ -20,17 +20,17 @@ Customer facing wording in this document (step names, one sentence explanations,
 | D5 | Each stage has a finish line and a topic map | **Approved by Mark, Nov 28 2026** (wording below still draft) |
 | D6 | One language standard used on every surface (Section 6) | **Approved direction, Nov 28 2026** (rules below still draft) |
 | D7 | Each step has a one sentence explanation | **Approved direction, Nov 28 2026** (wording below still draft) |
-| D8 | Method name: **The Flight Path** | Awaiting founder decision |
-| D9 | Method sentence (Section 2) | Awaiting founder decision |
+| D8 | Method name: **The Flight Path** | **Approved by Mark, Nov 28 2026**, as part of the D9 sentence, which names it |
+| D9 | Method sentence: option C (Section 2) | **Approved by Mark, Nov 28 2026** |
 | D10 | Flight Mode debt rule: "on a payoff schedule" (draft) or "no consumer debt left" | Awaiting founder decision |
 
 ---
 
-## 2. The method in one sentence (D9, choose one)
+## 2. The method in one sentence (D9, approved)
 
-- **A.** Four stages, twelve steps, one next move at a time.
-- **B.** Know where you are, take the next step, review every week.
-- **C.** The Flight Path takes you from Pre Flight to Flight Mode in twelve steps: budget, save, pay down debt, and invest with a plan.
+> **The Flight Path takes you from Pre Flight to Flight Mode in twelve steps: budget, save, pay down debt, and invest with a plan.**
+
+This is approved wording. Use it exactly as written, including the capitalization of Pre Flight and Flight Mode.
 
 ---
 
@@ -144,7 +144,7 @@ Topic: all four · Pillar: Ownership Mindset · Done when: completed once a year
 |---|---|
 | Pre Flight | Pre-Flight, Preflight, PreFlight |
 | Turbulence, Cruise Control, Flight Mode | "On Approach" (retired), levels, tiers |
-| Step 5 (or "Flight Path Step 5" once D8 is approved) | Baby step, phase, lesson number |
+| Step 5, or Flight Path Step 5 | Baby step, phase, lesson number |
 | Budgeting, Saving, Debt, Investing | Wealth Building, Money Basics, other topic names |
 | Strong Signal, Warning Light | Weakness, problem area, failing |
 | Control Tower Briefing | The Weekly Briefing (retired name) |
@@ -252,7 +252,8 @@ Over time this creates a topic and step index of every issue, which becomes sour
 | Level | Requirement | Status |
 |---|---|---|
 | **90%** | Stages, steps, topics, finish lines, one sentence explanations, and language standard written in one document | Done (this document) |
-| | Founder approves D8 name, D9 sentence, D10 debt rule, and all step wording | Pending |
+| | Founder approves D8 name and D9 sentence | Done (Nov 28 2026) |
+| | Founder approves D10 debt rule and all step wording | Pending |
 | | Gap register agreed and prioritized | Pending |
 | **100%** | 10 tester pilot: each tester can name their stage, their current step, and their next action without help | Not started |
 
