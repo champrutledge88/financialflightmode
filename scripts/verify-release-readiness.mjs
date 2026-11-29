@@ -14,7 +14,8 @@ try{
   for(let i=0;i<names.length;i++){await fillMoney(p,names[i],v[i]);if(i!==6)await p.locator('[data-next]').click();}
   await p.getByRole('button',{name:'Stable',exact:true}).click();await p.locator('[data-next]').click();await p.locator('[data-save-report]').waitFor();
   assert.match(await p.locator('.one-move h3').textContent(),/Find \$10 to close the gap/);
-  assert.equal(await p.locator('#report-checkpoint').evaluate(n=>n.previousElementSibling.id),'report-next-move');
+  // Approved report order: next move, Email my Flight Plan (#29), View my full report action (491244b), then the checkpoint.
+  assert.deepEqual(await p.locator('#report-checkpoint').evaluate(n=>{const between=[];let s=n.previousElementSibling;while(s&&s.id!=='report-next-move'){between.unshift(s.id||s.className||s.tagName);s=s.previousElementSibling;}return s?between:null;}),['report-email-plan','report-actions report-view-actions','P']);
   assert.equal(await p.locator('#report-next-move').evaluate(n=>n.previousElementSibling.className),'report-top');
   await p.getByRole('link',{name:'Your next move',exact:true}).click();assert.equal(new URL(p.url()).hash,'#report-next-move');
   await p.getByRole('link',{name:'Save your report',exact:true}).click();assert.equal(new URL(p.url()).hash,'#report-checkpoint');
