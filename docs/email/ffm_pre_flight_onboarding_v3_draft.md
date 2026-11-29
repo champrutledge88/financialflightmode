@@ -1,6 +1,6 @@
 # Pre Flight Onboarding v3: Email Rewrites (Draft)
 
-**Status:** Draft for founder approval. Nothing here has been entered into MailerLite.
+**Status:** Draft for founder approval. Open items 2 and 3 decided Nov 29 2026; items 1 and 4 open. Nothing here has been entered into MailerLite.
 **Date:** November 29, 2026
 **Replaces copy in:** MailerLite automation "FFM Pre Flight Onboarding V2" (5 emails, active)
 **Closes:** gaps G1 and G7 in `docs/method/ffm_flight_path_method_v1.md`
@@ -182,6 +182,8 @@ Your next move is Step 4: Find your leaks.
 
 For the next seven days, write down every purchase in the MONTHLY BUDGET tab. At the end of the week, name one to three leaks, note what each costs per month, and cut one.
 
+One habit helps every step: give your money fifteen minutes each week in the WEEKLY REVIEW tab.
+
 This is the last Pre Flight message. You will not receive more messages from this sequence.
 
 If you want one practical money lesson and one move each Tuesday, you can join the Control Tower Briefing. It is a separate publication with a separate signup.
@@ -198,8 +200,8 @@ Founder, Financial Flight Mode
 ## Open items for Mark
 
 1. **Signup link.** The current email 5 button links to a `preview.mailerlite.io` form share address. Please confirm the live Control Tower Briefing signup link before this goes in.
-2. **Weekly Review moved out.** The current email 5 teaches the Weekly Review, which is Step 7. To keep one move per email and follow step order, this draft points to Step 4 instead. The Weekly Review returns in the Cruise Control sequence (G5). If you would rather keep it here, it can be a short final line.
-3. **Step 4 has no dedicated tool yet.** Email 5 describes a manual seven day audit using the MONTHLY BUDGET tab. Once the 7 Day Spending Leak Audit (G4) exists, the email should link to it.
+2. **Weekly Review: decided (Mark, Nov 29 2026).** Email 5 points to Step 4 as its one move and keeps the Weekly Review as a single closing line. The full Weekly Review lesson stays in the Cruise Control sequence (G5).
+3. **Step 4 manual for now: decided (Mark, Nov 29 2026).** Email 5 uses a manual seven day audit in the MONTHLY BUDGET tab. Once the 7 Day Spending Leak Audit (G4) exists, the email should link to it.
 4. **People already in the sequence.** The automation is active. Editing it changes the remaining emails for people partway through. That is acceptable here because the content is a gentle refinement, but it is your call.
 
 ## Implementation checklist (after approval)
