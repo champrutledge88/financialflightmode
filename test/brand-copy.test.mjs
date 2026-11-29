@@ -14,6 +14,7 @@ const DASH = /[-‐-―−]/;
 const BANNED_NAMES = [
   [/Weekly Briefing/i, "Use the approved newsletter name: Control Tower Briefing"],
   [/Pre[\s-]?flight(?! Flight)/, "Use the approved capitalization: Pre Flight"],
+  [/lifestyle brand/i, "Use the approved positioning: a financial education brand"],
 ];
 const COPY_ATTRIBUTES = ["alt", "aria-label", "title", "placeholder", "aria-description"];
 const COPY_META = /<meta\s+(?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)"\s+content="([^"]*)"/g;

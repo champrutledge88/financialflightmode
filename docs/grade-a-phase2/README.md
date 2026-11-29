@@ -27,7 +27,7 @@ Founder approved the Grade A definition, the newsletter name Control Tower Brief
 
 ## Not changed
 
-- The About section sentence ("financial education and lifestyle brand") is founder approved copy and awaits new approved wording.
+- About section: founder chose option A on November 29, 2026: "Financial Flight Mode is a financial education brand for everyday people who want more control, clarity, and confidence with money."
 - Two oranges are in use: #E95C03 (approved) and #FF5A00 (approved landing design). No navy or blue found. Unifying them is a founder decision.
 - `ffm-scorecard.html`, `thank-you.html` and `flight-notes.html` still embed some images; they are secondary pages.
 - Personalized Flight Plan spec values (for example "Month-End Reset") are unchanged; the report builder already removes their dashes before display.
