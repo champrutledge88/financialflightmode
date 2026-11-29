@@ -1,6 +1,6 @@
 # FFM Flight Path Method v1
 
-**Status:** Draft v1. Name and method sentence approved; step wording and debt rule awaiting founder approval.
+**Status:** v1. Method content approved by Mark on November 28 and 29, 2026. Language standard rules (Section 6) and the gap register (Section 9) still awaiting founder review.
 **Owner:** Financial Flight Mode / RSG
 **Date:** November 28, 2026
 **Purpose:** The single source of truth for what Financial Flight Mode teaches, in what order, and how every surface talks about it.
@@ -17,12 +17,13 @@ Customer facing wording in this document (step names, one sentence explanations,
 | D2 | Teach four topics: Budgeting, Saving, Debt, Investing (Debt added) | **Approved by Mark, Nov 28 2026** |
 | D3 | Twelve numbered steps, three per stage | **Approved by Mark, Nov 28 2026** |
 | D4 | Build on the five approved pillars from the Personalized Flight Plan spec | **Approved by Mark, Nov 28 2026** |
-| D5 | Each stage has a finish line and a topic map | **Approved by Mark, Nov 28 2026** (wording below still draft) |
+| D5 | Each stage has a finish line and a topic map | **Approved by Mark, Nov 28 2026**; wording approved Nov 29 2026 |
 | D6 | One language standard used on every surface (Section 6) | **Approved direction, Nov 28 2026** (rules below still draft) |
-| D7 | Each step has a one sentence explanation | **Approved direction, Nov 28 2026** (wording below still draft) |
+| D7 | Each step has a one sentence explanation | **Approved by Mark, Nov 29 2026**, with the step wording in Section 5 |
 | D8 | Method name: **The Flight Path** | **Approved by Mark, Nov 28 2026**, as part of the D9 sentence, which names it |
 | D9 | Method sentence: option C (Section 2) | **Approved by Mark, Nov 28 2026** |
-| D10 | Flight Mode debt rule: "on a payoff schedule" (draft) or "no consumer debt left" | Awaiting founder decision |
+| D10 | Flight Mode debt rule: priority debt **on a payoff schedule** (not "no consumer debt left") | **Approved by Mark, Nov 29 2026** |
+| D11 | Twelve step names, one sentence explanations, and done conditions as written in Section 5 | **Approved by Mark, Nov 29 2026** |
 
 ---
 
@@ -64,7 +65,7 @@ Correction: the Personalized Flight Plan one page spec names "Debt Snowball", "S
 |---|---|---|---|---|
 | **Pre Flight** | Clarity | You can answer the five core questions: What do I have? What do I owe? What must be paid? What can I safely spend? What should I do next? | Budgeting | Debt (listing it) |
 | **Turbulence** | Stabilize | $1,000 starter runway set aside, two pay cycles with no missed bills, one priority debt chosen | Debt | Saving, Budgeting |
-| **Cruise Control** | Consistency | Eight weekly reviews in a row, one month of essential expenses saved, priority debt on a payoff schedule | Saving | Debt, the weekly habit |
+| **Cruise Control** | Consistency | Eight weekly reviews in a row, one month of essential expenses saved, priority debt on a payoff schedule (D10: a person does not need to be free of consumer debt to enter Flight Mode) | Saving | Debt, the weekly habit |
 | **Flight Mode** | Ownership | Ongoing. Reviewed once a year with an annual Flight Plan | Investing | Saving, all four in the annual review |
 
 Topic coverage across the twelve steps: Budgeting 4, Saving 3, Debt 3, Investing 1, the weekly habit 1, all four (annual review) 1. Investing is light by design and stays education only.
@@ -75,7 +76,7 @@ Topic coverage across the twelve steps: Budgeting 4, Saving 3, Debt 3, Investing
 
 ## 5. The twelve steps
 
-Each step has a one sentence explanation in customer facing language. All wording is draft until Mark approves it.
+Each step has a one sentence explanation in customer facing language. This wording was approved by Mark on November 29, 2026 (D11). Use it exactly as written.
 
 ### Pre Flight: get clarity
 
@@ -253,7 +254,7 @@ Over time this creates a topic and step index of every issue, which becomes sour
 |---|---|---|
 | **90%** | Stages, steps, topics, finish lines, one sentence explanations, and language standard written in one document | Done (this document) |
 | | Founder approves D8 name and D9 sentence | Done (Nov 28 2026) |
-| | Founder approves D10 debt rule and all step wording | Pending |
+| | Founder approves D10 debt rule and all step wording | Done (Nov 29 2026) |
 | | Gap register agreed and prioritized | Pending |
 | **100%** | 10 tester pilot: each tester can name their stage, their current step, and their next action without help | Not started |
 
