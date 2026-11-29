@@ -1,6 +1,6 @@
 # FFM Flight Path Method v1
 
-**Status:** v1. Method content approved by Mark on November 28 and 29, 2026. Language standard rules (Section 6) and the gap register (Section 9) still awaiting founder review.
+**Status:** v1, approved by Mark on November 28 and 29, 2026. Remaining for 100%: the 10 tester pilot (Section 10).
 **Owner:** Financial Flight Mode / RSG
 **Date:** November 28, 2026
 **Purpose:** The single source of truth for what Financial Flight Mode teaches, in what order, and how every surface talks about it.
@@ -18,7 +18,8 @@ Customer facing wording in this document (step names, one sentence explanations,
 | D3 | Twelve numbered steps, three per stage | **Approved by Mark, Nov 28 2026** |
 | D4 | Build on the five approved pillars from the Personalized Flight Plan spec | **Approved by Mark, Nov 28 2026** |
 | D5 | Each stage has a finish line and a topic map | **Approved by Mark, Nov 28 2026**; wording approved Nov 29 2026 |
-| D6 | One language standard used on every surface (Section 6) | **Approved direction, Nov 28 2026** (rules below still draft) |
+| D6 | One language standard used on every surface (Section 6) | **Approved by Mark, Nov 29 2026**, including the rules in Section 6 |
+| D12 | Gap priority order (Section 9) | **Approved by Mark, Nov 29 2026** |
 | D7 | Each step has a one sentence explanation | **Approved by Mark, Nov 29 2026**, with the step wording in Section 5 |
 | D8 | Method name: **The Flight Path** | **Approved by Mark, Nov 28 2026**, as part of the D9 sentence, which names it |
 | D9 | Method sentence: option C (Section 2) | **Approved by Mark, Nov 28 2026** |
@@ -235,6 +236,8 @@ Over time this creates a topic and step index of every issue, which becomes sour
 
 ## 9. Gap register
 
+Approved work order (D12): 1. G1 and G7 Pre Flight emails. 2. G2 newsletter tags. 3. G4 7 Day Spending Leak Audit. 4. G5 stage email sequences. 5. G6 step shown in product. 6. G3 Investing workbook tab. G8 is closed by this document.
+
 | ID | Gap | Owner layer | Priority |
 |---|---|---|---|
 | G1 | Pre Flight emails count messages, not steps; old newsletter name; button colors | Email | High |
@@ -255,7 +258,7 @@ Over time this creates a topic and step index of every issue, which becomes sour
 | **90%** | Stages, steps, topics, finish lines, one sentence explanations, and language standard written in one document | Done (this document) |
 | | Founder approves D8 name and D9 sentence | Done (Nov 28 2026) |
 | | Founder approves D10 debt rule and all step wording | Done (Nov 29 2026) |
-| | Gap register agreed and prioritized | Pending |
+| | Gap register agreed and prioritized | Done (Nov 29 2026) |
 | **100%** | 10 tester pilot: each tester can name their stage, their current step, and their next action without help | Not started |
 
 ---
