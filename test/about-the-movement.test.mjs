@@ -36,7 +36,7 @@ test("About copy matches the founder approved purpose, mission, lifestyle, and c
   assert.deepEqual(paragraphs.slice(0, 17), [
     "About Financial Flight Mode",
     "Your Money Needs A Flight Plan.",
-    "Financial Flight Mode is a financial education and lifestyle brand for everyday people who want more control, clarity, and confidence with money.",
+    "Financial Flight Mode is a financial education brand for everyday people who want more control, clarity, and confidence with money.",
     "We connect practical tools with repeatable habits so you can understand your numbers, choose your next action, and build a system that fits your life.",
     "Why FFM Was Created",
     "FFM was created to make financial education useful in everyday life. Knowing what you should do is one thing. Having a practical way to do it, payday after payday, is another.",
