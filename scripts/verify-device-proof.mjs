@@ -69,7 +69,11 @@ async function runProfile(browser, engine, deviceName, { scanA11y = false, width
     if (step === 1 || step === 9) { await page.locator(`#step-heading-${step}`).scrollIntoViewIfNeeded(); await shot(`step-${step}`); }
     if (scanA11y) await axeScan(page, `${tag} step ${step}`);
     assert.ok(await noOverflow(page), `${tag}: no sideways scroll on step ${step}`);
-    if (step === 9) await holdRevealEnd(page);
+    if (step === 9) {
+      await holdRevealEnd(page);
+      // Record everything the reveal's live region says.
+      await page.evaluate(() => { window.__announced = []; new MutationObserver(() => { const t = document.querySelector('.reveal-status')?.textContent; if (t && window.__announced.at(-1) !== t) window.__announced.push(t); }).observe(document.body, { childList: true, subtree: true, characterData: true }); });
+    }
     await page.locator('[data-next]').click();
   }
   record.checks.focusOnEachStepHeading = true;
@@ -86,7 +90,9 @@ async function runProfile(browser, engine, deviceName, { scanA11y = false, width
   await page.locator('.reveal-overlay.reveal-finishing').waitFor();
   const announced = await page.locator('.reveal-status').textContent();
   assert.match(announced, /Your next move is ready/);
-  record.checks.revealStatusText = announced;
+  const spoken = await page.evaluate(() => window.__announced);
+  assert.deepEqual(spoken.slice(-2), ['Your score is 75 out of 100. Stage: Cruise Control.', 'Your next move is ready'], `${tag}: reveal announcements`);
+  record.checks.revealAnnouncements = spoken;
   if (scanA11y) await axeScan(page, `${tag} reveal end state`);
   await page.evaluate(() => window.__ffmRestoreTimeout());
   await page.keyboard.press('Escape');
