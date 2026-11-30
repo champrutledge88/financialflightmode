@@ -19,7 +19,7 @@ Write the date, iPhone model and iOS version here: ____________________
 | 3 | Tap the income box and type 6000. | The number keypad opens. The box shows 6,000. The Continue button is still reachable. | ☐ | ☐ |
 | 4 | Enter the test numbers and tap Continue through all 9 steps. | Each step shows the next question. Back works. No step is cut off. | ☐ | ☐ |
 | 5 | On step 9 tap **Stable**, then Continue. | A black screen counts up the score, then names your stage. It ends on its own in about 4 seconds. | ☐ | ☐ |
-| 6 | Look at the Flight Report. | Score 75, stage Turbulence, and Your Next 7 Days. Nothing runs off the right edge. | ☐ | ☐ |
+| 6 | Look at the Flight Report. | Score 75, stage Cruise Control, and Your Next 7 Days. Nothing runs off the right edge. | ☐ | ☐ |
 | 7 | Tap **Download my report**. | Safari offers the file or opens it. The report reads cleanly on the phone. | ☐ | ☐ |
 | 8 | Rotate the phone sideways, then back. | The report reflows. Nothing overlaps. | ☐ | ☐ |
 
@@ -32,7 +32,7 @@ Turn VoiceOver on: Settings, Accessibility, VoiceOver. Or ask Siri: "Turn on Voi
 | 9 | Reload the page. Swipe until you reach Start, double tap. | "What is your monthly take home income?", read as a heading. | ☐ | ☐ |
 | 10 | Double tap the income box. | "Monthly take home income", "text field". | ☐ | ☐ |
 | 11 | Continue to step 2. | VoiceOver jumps to the new question and reads it. You do not have to hunt for it. | ☐ | ☐ |
-| 12 | Finish all steps and continue past step 9. | "Skip, button". Then, while the screen counts: "Your score is 75 out of 100. Stage: Turbulence." It does not read every number as it counts. | ☐ | ☐ |
+| 12 | Finish all steps and continue past step 9. | "Skip, button". Then, while the screen counts: "Your score is 75 out of 100. Stage: Cruise Control." It does not read every number as it counts. | ☐ | ☐ |
 | 13 | Wait for the report. | "Your Flight Report, heading". | ☐ | ☐ |
 | 14 | Swipe through the report to the rating bars under Explore your instruments (open it first). | Each bar reads as "5 out of 5" or similar, not as silence. | ☐ | ☐ |
 

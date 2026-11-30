@@ -13,7 +13,7 @@ Two real defects found by the new tests, both fixed:
 
 One improvement to how the reveal speaks:
 
-3. The counting gauge is now hidden from screen readers, so VoiceOver does not try to read numbers while they count. The status line announces once: "Your score is 75 out of 100. Stage: Turbulence." and then "Your next move is ready", as before. Focus still moves to Skip, then to the Your Flight Report heading.
+3. The counting gauge is now hidden from screen readers, so VoiceOver does not try to read numbers while they count. The status line announces once: "Your score is 75 out of 100. Stage: Cruise Control." and then "Your next move is ready", as before. Focus still moves to Skip, then to the Your Flight Report heading.
 
 Cache versions bumped: `styles.css?v=proof-pass-1`, `main.js?v=proof-pass-1`, `flightReportUI.js?v=proof-pass-1`.
 
@@ -48,7 +48,7 @@ Screenshots committed here (Chromium, from the local run): `evidence/chromium-pi
 
 axe 4 with WCAG 2.0, 2.1 and 2.2 A and AA rules, at 390 px and 1280 px, in Chromium and WebKit: the start screen, all 9 steps, the reveal held on its final frame, the Flight Report, and the Flight Report with full details open. **52 scans, 0 issues of any severity** after the rating bar fix. The test fails on any serious or critical issue.
 
-Also checked by the test on every profile: the reveal is a modal dialog, its status line is `aria-live="polite"`, the gauge is hidden from screen readers, focus moves to Skip and then to the Your Flight Report heading, and focus lands on each step's heading.
+Also checked by the test on every profile: the reveal is a modal dialog, its status line is `aria-live="polite"` and says exactly "Preparing your report", "Your score is 75 out of 100. Stage: Cruise Control.", "Your next move is ready", the gauge is hidden from screen readers, focus moves to Skip and then to the Your Flight Report heading, and focus lands on each step's heading.
 
 ### 3. Print
 
