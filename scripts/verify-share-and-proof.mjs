@@ -105,6 +105,9 @@ try {
     for (const box of await stars.evaluateAll(bs => bs.map(b => b.getBoundingClientRect()))) assert.ok(box.width >= 44 && box.height >= 44, 'star targets are at least 44 px');
     assert.equal(await stars.nth(3).getAttribute('aria-label'), '4 out of 5');
     await axe(page, `${engine} ${width} Flight Report with share panel and rating`);
+    await page.locator('.report-rating').scrollIntoViewIfNeeded();
+    await stars.nth(2).hover();
+    await page.locator('.report-rating').screenshot({ path: `${out}/${engine}-${width}-rating-stars.png`, scale: 'css' });
     await stars.nth(3).click();
     assert.equal(await page.locator('[data-rating-thanks]').innerText(), 'Thanks. That helps us make it better.');
     assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute('data-rating-thanks')), true, 'focus moves to the thanks line');

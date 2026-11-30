@@ -1,0 +1,107 @@
+{
+  "engine": "chromium",
+  "browser": "158.0.8127.36",
+  "checks": {
+    "hideScore": true,
+    "storySize": [
+      1080,
+      1920
+    ],
+    "share": {
+      "copiedLink": true,
+      "nativeShareWithImage": true,
+      "download": true
+    },
+    "axe": [
+      "chromium 390 Flight Report with share panel and rating",
+      "chromium 1280 Flight Report with share panel and rating"
+    ],
+    "events390": [
+      {
+        "name": "share_open",
+        "params": {
+          "stage_key": "cruise"
+        }
+      },
+      {
+        "name": "share_complete",
+        "params": {
+          "method": "download"
+        }
+      },
+      {
+        "name": "share_complete",
+        "params": {
+          "method": "download"
+        }
+      },
+      {
+        "name": "share_complete",
+        "params": {
+          "method": "copy"
+        }
+      },
+      {
+        "name": "share_complete",
+        "params": {
+          "method": "native"
+        }
+      },
+      {
+        "name": "report_rating",
+        "params": {
+          "rating": 4
+        }
+      }
+    ],
+    "ratingAsksOncePerSession": true,
+    "events1280": [
+      {
+        "name": "share_open",
+        "params": {
+          "stage_key": "cruise"
+        }
+      },
+      {
+        "name": "share_complete",
+        "params": {
+          "method": "download"
+        }
+      },
+      {
+        "name": "share_complete",
+        "params": {
+          "method": "download"
+        }
+      },
+      {
+        "name": "share_complete",
+        "params": {
+          "method": "copy"
+        }
+      },
+      {
+        "name": "share_complete",
+        "params": {
+          "method": "native"
+        }
+      },
+      {
+        "name": "report_rating",
+        "params": {
+          "rating": 4
+        }
+      }
+    ],
+    "shareArrival": true,
+    "proofLinesWithSampleConfig": true,
+    "networkLog": {
+      "requests": 189,
+      "hosts": [
+        "ffm.test",
+        "www.googletagmanager.com"
+      ],
+      "enteredAmountsFound": 0
+    }
+  }
+}
