@@ -2271,7 +2271,9 @@ h1 span {
   .flight-stages > div { font-size: 10px; padding-inline: 2px; }
 }
 /* EMAIL MY FLIGHT PLAN */
-.plan-email .lead-form { margin-top: 16px; }
+.plan-email .lead-form { margin-top: 16px; grid-template-columns: minmax(0, 1fr); }
+/* Let the long button label wrap on 320 px phones instead of pushing the card wider than the screen. */
+.plan-email .lead-form button { white-space: normal; }
 .plan-email .lead-form .plan-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; font-weight: 600; line-height: 1.45; text-transform: none; }
 .plan-email .lead-form .plan-consent input { flex: 0 0 auto; width: 20px; height: 20px; min-height: 0; margin: 2px 0 0; padding: 0; accent-color: #e95c03; }
 .plan-email .lead-form button { min-height: 48px; }

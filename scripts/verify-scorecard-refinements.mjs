@@ -1,11 +1,13 @@
-import {chromium} from 'playwright';
+import {chromium,webkit} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fillMoney} from './scorecard-test-helpers.mjs';
 const out=process.env.SCORECARD_EVIDENCE_DIR||'docs/scorecard-refinements/evidence';
 await mkdir(out,{recursive:true});
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:process.env.FFM_SINGLE_PROCESS?['--single-process','--no-zygote','--in-process-gpu']:[]});
+// SCORECARD_BROWSER=webkit runs the same checks in the Safari engine. PDF output is Chromium only.
+const engine=process.env.SCORECARD_BROWSER==='webkit'?'webkit':'chromium';
+const browser=engine==='webkit'?await webkit.launch():await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:process.env.FFM_SINGLE_PROCESS?['--single-process','--no-zygote','--in-process-gpu']:[]});
 const checks=[],errors=[],requests=[];
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.mp4':'video/mp4'};
 const baseline={income:6000,needs:3400,wants:1200,savings:500,extraDebtPayment:250,totalDebtBalance:18120,minimumDebtPayment:500,emergencyFundSaved:4000,emergencyFundGoal:8000,investmentsCurrentValue:2500};
@@ -65,7 +67,7 @@ try {
     assert.match(await saved.locator('h1').innerText(),/Your Flight Report/);
     assert.equal(await saved.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     await saved.setViewportSize({width:850,height:1100});await saved.screenshot({path:`${out}/saved-report-desktop.png`,fullPage:true});
-    await saved.pdf({path:`${out}/synthetic-report.pdf`,format:'A4',printBackground:true});await saved.close();
+    if(engine==='chromium')await saved.pdf({path:`${out}/synthetic-report.pdf`,format:'A4',printBackground:true});await saved.close();
   }
   await page.evaluate(()=>{window.open=()=>null;});await page.locator('[data-print-report]').click();assert.match(await page.locator('[data-save-status]').innerText(),/Allow this print window/);
   await page.locator('[data-edit-report]').click();assert.equal(await page.locator('#flight-report').isVisible(),false);assert.equal(await page.locator('#income').inputValue(),'6,000');
@@ -87,5 +89,5 @@ try {
  assert.equal(requests.some(r=>r.url.includes('/subscribe')),false);
  assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
  assert.deepEqual(errors,[]);
- const evidence={browser:await browser.version(),checks,errors,analyticsKeysOnly:true,noFinancialSubmission:true};await writeFile(`${out}/verification.json`,JSON.stringify(evidence,null,2)+'\n');console.log(JSON.stringify(evidence,null,2));
+ const evidence={engine,browser:await browser.version(),checks,errors,analyticsKeysOnly:true,noFinancialSubmission:true};await writeFile(`${out}/verification.json`,JSON.stringify(evidence,null,2)+'\n');console.log(JSON.stringify(evidence,null,2));
 }finally{await browser.close();}
