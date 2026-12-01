@@ -1,0 +1,187 @@
+{
+  "profiles": [
+    {
+      "engine": "chromium",
+      "device": "Pixel 7",
+      "viewport": {
+        "width": 412,
+        "height": 839
+      },
+      "checks": {
+        "focusOnEachStepHeading": true,
+        "revealStatusText": "Your next move is ready",
+        "focusOnReportHeading": true,
+        "download": true,
+        "printView": true
+      },
+      "browser": "158.0.8127.36"
+    },
+    {
+      "engine": "chromium",
+      "device": "Viewport",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "focusOnEachStepHeading": true,
+        "revealStatusText": "Your next move is ready",
+        "focusOnReportHeading": true,
+        "download": true,
+        "printView": true
+      },
+      "browser": "158.0.8127.36"
+    },
+    {
+      "engine": "chromium",
+      "device": "Viewport",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "checks": {
+        "focusOnEachStepHeading": true,
+        "revealStatusText": "Your next move is ready",
+        "focusOnReportHeading": true,
+        "download": true,
+        "printView": true
+      },
+      "browser": "158.0.8127.36"
+    }
+  ],
+  "axe": [
+    {
+      "label": "chromium-viewport-390 start screen",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-390 step 1",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-390 step 2",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-390 step 3",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-390 step 4",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-390 step 5",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-390 step 6",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-390 step 7",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-390 step 8",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-390 step 9",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-390 reveal end state",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-390 Flight Report",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-390 Flight Report full details",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 start screen",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 step 1",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 step 2",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 step 3",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 step 4",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 step 5",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 step 6",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 step 7",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 step 8",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 step 9",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 reveal end state",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 Flight Report",
+      "issues": []
+    },
+    {
+      "label": "chromium-viewport-1280 Flight Report full details",
+      "issues": []
+    }
+  ],
+  "print": [
+    {
+      "engine": "chromium",
+      "format": "Letter",
+      "clipped": 0,
+      "pages": 2,
+      "lastPageCharacters": 1083,
+      "file": "flight-report-chromium-Letter.pdf"
+    },
+    {
+      "engine": "chromium",
+      "format": "A4",
+      "clipped": 0,
+      "pages": 2,
+      "lastPageCharacters": 1083,
+      "file": "flight-report-chromium-A4.pdf"
+    }
+  ],
+  "skipped": [
+    {
+      "engine": "webkit",
+      "reason": "browserType.launch: "
+    }
+  ],
+  "axeSummary": {
+    "scans": 26,
+    "seriousOrCritical": 0,
+    "minorOrModerate": 0
+  }
+}

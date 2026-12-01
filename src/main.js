@@ -1,5 +1,5 @@
 import { enhanceScorecard } from "./guidedScorecard.js?v=edge-bounce-4";
-import { renderFlightReport, revealFlightReport } from "./flightReportUI.js?v=plan-email-1";
+import { renderFlightReport, revealFlightReport } from "./flightReportUI.js?v=proof-pass-1";
 import { buildFlightReport, money } from "./flightReport.js?v=plan-email-1";
 import { moneyError } from "./scorecardFlow.js?v=final-review-1";
 import { calculateFlightScore } from "./flightScoreCalculator.js?v=refinements-2";
