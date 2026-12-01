@@ -1,6 +1,6 @@
 # Control Tower Briefing: Tag Format and Issue Index
 
-**Status:** Draft for founder approval. Nothing has been changed in MailerLite.
+**Status:** Tag format approved by Mark on December 1, 2026. Tagging starts with issue #020. The back issue index (Section 3) is still a draft pending Mark's check. Nothing has been changed in MailerLite.
 **Date:** December 1, 2026
 **Closes:** gap G2 in `docs/method/ffm_flight_path_method_v1.md`
 **Source of truth for steps and topics:** the approved Flight Path method
@@ -11,7 +11,7 @@
 - **Clicks.** Every issue gets one natural link (the Scorecard) under the tag. Opens are healthy, but clicks are close to zero, and sponsors pay for clicks.
 - **The ebook library.** Over time this index becomes the table of contents: each step collects its issues, and each stage becomes an ebook.
 
-## 2. The tag (draft)
+## 2. The tag (approved Dec 1 2026)
 
 ### In each issue
 
@@ -79,6 +79,6 @@ Inside the existing **Your Pre Flight Action** section, as its first line:
 
 ## 5. Open items for Mark
 
-1. **Approve the tag format** in Section 2, or change its wording.
+1. **Tag format: approved (Mark, Dec 1 2026).** Use it exactly as written in Section 2.
 2. **Check the 17 Subject rows**, especially the three marked low confidence (#004, #005, #008). Correct any whose Pre Flight Action supports a different step.
-3. **Back issues stay as sent.** The proposal is to tag past issues only in this index, not to edit or resend them. Tagging starts with issue #020.
+3. **Back issues stay as sent: decided (Mark, Dec 1 2026).** Past issues are tagged only in this index. Tagging in the newsletter starts with issue #020.
