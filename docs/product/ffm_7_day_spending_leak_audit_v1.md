@@ -1,6 +1,6 @@
 # 7 Day Spending Leak Audit v1 (Draft)
 
-**Status:** Draft for founder approval. Not published anywhere.
+**Status:** Decisions L1 to L3 made by Mark on December 2, 2026. Page built as `leak-audit.html` in a pull request; not live until merged.
 **Date:** December 1, 2026
 **Flight Path:** Step 4, Find your leaks (Turbulence) · Topic: Budgeting · Pillar: Cash Flow Control
 **Closes:** gap G4 in `docs/method/ffm_flight_path_method_v1.md`
@@ -14,11 +14,11 @@ Everything under "Customer copy" follows the publishable copy rule: no hyphens o
 
 | # | Decision | Options | Recommendation |
 |---|---|---|---|
-| L1 | First format | A. A page on financialflightmode.com. B. A PDF added to the Starter Kit. C. A 7 day email challenge. | **A, a web page.** It is easiest to link from Pre Flight email 5, GA4 can measure it, and it needs no MailerLite automation. The same copy becomes B or C later. |
-| L2 | Free or paid | Free, or part of the first paid offer | **Free.** It is a Turbulence quick win that builds trust. The paid offer can go deeper later. |
-| L3 | Email capture | Open page, or email required | **Open page.** The reader arrives from email 5 and is already a subscriber. |
+| L1 | First format | **Decided (Mark, Dec 2 2026): A, a web page** at `/leak-audit.html`. The same copy can become a PDF or email challenge later. | |
+| L2 | Free or paid | **Decided (Mark, Dec 2 2026): Free.** | |
+| L3 | Email capture | **Decided (Mark, Dec 2 2026): Open page, no signup.** | |
 
-Building the page is a separate step that needs Mark's approval after the copy is approved.
+Merging the page pull request publishes it. Merging is the approval of the customer copy.
 
 ---
 
@@ -149,6 +149,6 @@ Financial education only. Not personalized financial advice. If a fee or charge 
 
 | Level | Requirement | Status |
 |---|---|---|
-| Copy | Mark approves the customer copy and decisions L1 to L3 | Pending |
-| Publish | The chosen format is built, checked on a phone, and linked from Pre Flight email 5 | Not started |
+| Copy | Mark approves the customer copy and decisions L1 to L3 | Decisions done (Dec 2 2026); copy approved on merge |
+| Publish | The chosen format is built, checked on a phone, and linked from Pre Flight email 5 | Built and checked at phone and desktop widths in Chromium; real phone, live link and email 5 link pending |
 | Proof | At least 3 pilot users finish all 7 days and name at least one leak with a monthly amount | Not started |
