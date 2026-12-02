@@ -84,7 +84,7 @@ Log today's purchases. Then:
 1. Pick one to three leaks from your list.
 2. Turn each weekly amount into a monthly amount: **weekly amount × 4.3 = monthly amount.**
 3. Choose one leak to cut or shrink starting this week.
-4. Decide where that money goes instead. For most people in Turbulence, the answer is Step 5: Build your starter runway.
+4. Check your next payday plan. If you are short on essential bills, basic needs, or minimum debt payments, use the money you freed up to cover that gap first. Put only what is left after those costs toward your starter runway.
 5. Write the change into your MONTHLY BUDGET tab so your plan matches your decision.
 
 ### Example (fictional)
@@ -95,7 +95,7 @@ Log today's purchases. Then:
 | Streaming service not watched | $15.99 per month | already monthly | $15.99 |
 | Overdraft fee from a bill that hit early | $35.00 | one time this month | $35.00 |
 
-This example person keeps the streaming service, cancels it, or moves the coffee to two days a week. Moving it to two days saves about $43 a month toward a starter runway. Your numbers and choices will be different, and that is the point.
+Buying coffee two days a week instead of four frees up about $43 a month. If your next payday plan is $100 short and $40 is available before those bills are due, put the $40 toward the shortfall. You still need $60, so set nothing aside for the runway that payday.
 
 ### Your worksheet
 
@@ -118,7 +118,7 @@ This example person keeps the streaming service, cancels it, or moves the coffee
 
 You found money that was leaving without your permission. That is a real win.
 
-Your next move is Step 5: Build your starter runway. Send the money you freed up toward your first $500.
+If your next payday plan covers essentials and minimum debt payments, move on to Step 5: Build your starter runway. Put any money left toward your first $500. If you still have a shortfall, keep working on your payday plan before setting money aside for the runway.
 
 Not sure which step you are on? Take the Flight Plan Scorecard.
 
@@ -133,6 +133,7 @@ Financial education only. Not personalized financial advice. If a fee or charge 
 - **No shame.** A leak is a mismatch between spending and what the person values, not a moral failure. Never list "bad" purchases.
 - **Never cut essentials.** Groceries, housing, medicine, transportation to work, and minimum debt payments are not leaks. A cheaper option for an essential belongs in a later lesson, not this audit.
 - **No product recommendations.** Do not name banks, apps, cards, or subscription cancellation services.
+- **Close the payday gap first.** Use freed money for essential bills, basic needs, and minimum debt payments before setting any aside for the starter runway.
 - **Manual first.** No bank linking and no uploads. The person reads their own statements.
 - **Privacy.** Nothing the person writes is collected. If this becomes a web page, it must not send entered amounts to analytics, following the Scorecard's existing privacy rules.
 
