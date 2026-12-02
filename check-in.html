@@ -14,8 +14,8 @@
       <p class="eyebrow">Flight Plan Check In</p>
       <h1 data-checkin-title>Thanks for checking in.</h1>
       <section>
-        <p data-checkin-body>Open your Flight Plan and pick one small step you can take this week.</p>
-        <p>You can retake the Scorecard any time to update your Flight Plan.</p>
+        <p data-checkin-body>Pick one small step you can take this week.</p>
+        <p>Already have your Flight Plan? Open it. If not, retake the Scorecard.</p>
         <p><a class="primary-button" href="/ffm-scorecard.html">RETAKE THE SCORECARD</a></p>
       </section>
     </main>
@@ -24,7 +24,7 @@
       (function () {
         var copy = {
           done: ["Nice work. One move made.", "Take a minute to write down what worked. Then pick a day to repeat that step."],
-          started: ["Started counts.", "Open your Flight Plan and spend 10 minutes on the part of your next step you can finish today."],
+          started: ["Started counts.", "Spend 10 minutes on the part of your next step you can finish today."],
           not_yet: ["No problem. Life gets busy.", "Pick one piece of your next step that takes five minutes. Put it on your calendar for this week."]
         };
         var answer = new URLSearchParams(window.location.search).get("answer");
