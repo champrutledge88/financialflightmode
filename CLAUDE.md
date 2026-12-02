@@ -4,118 +4,205 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Financial Flight Mode is a static marketing site with a client-side financial
-"Flight Score" calculator (financialflightmode.com). There is no backend,
-no build step, and no package.json — every HTML file is served as-is.
-Deployment is via Netlify (`netlify.toml`, `_headers`).
+Financial Flight Mode is a marketing site plus a client-side financial
+"Flight Score" / "Flight Report" calculator (financialflightmode.com). It's
+plain HTML/CSS/ES modules with no frontend framework and no server — every
+HTML file is served as-is by Netlify (`netlify.toml`, `_headers`). There is
+a `package.json`, but only for the test suite and tooling (Node's built-in
+test runner, Playwright); the site itself still has no bundler/build step.
 
-## Running it locally
-
-There is no dev server or build tool configured. Serve the repo root with any
-static file server, e.g.:
+## Commands
 
 ```
-python3 -m http.server 8000
+npm ci                    # install (Playwright + axe-core devDependencies)
+npm test                  # unit tests: node --test over src/*.test.js, test/*.test.mjs
+npm run test:refinements  # Playwright: scorecard interactions + downloads (synthetic data)
+npm run test:pagination   # Playwright: Flight Report PDF pagination (A4/Letter)
+npm run test:devices      # Playwright: iPhone/Pixel viewports + accessibility + print (needs webkit)
+npm run test:browser      # older end-to-end script — deliberately hits real analytics; CI does not run it
 ```
 
-then open `http://localhost:8000/index.html`. There are no lint, test, or
-build commands in this repo — nothing to run before a commit beyond visually
-checking the page(s) you touched.
+Run a single unit test file directly: `node --test src/flightScoreCalculator.test.js`.
+Playwright-based `scripts/verify-*.mjs` scripts need `npx playwright install chromium`
+(and `webkit` for `test:devices`) plus `poppler-utils` (`pdftoppm`) for the
+pagination/device checks that rasterize PDFs — see
+`.github/workflows/website-tests.yml` for the exact CI setup.
+
+To just eyeball a page, serve the repo root with any static file server
+(`python3 -m http.server 8000`) and open `http://localhost:8000/index.html`.
+
+CI (`.github/workflows/website-tests.yml`) runs three jobs on every PR/push
+to `main`: `unit` (`npm test`), `browser` (`test:refinements` + `test:pagination`),
+and `devices` (`test:devices` + a WebKit run of `test:refinements`). All use
+synthetic data only; the suite deliberately blocks outbound analytics/email
+hosts during these runs (see comments in the workflow file).
 
 ## Architecture
 
-- **`index.html`** — the main landing page: hero, the scorecard form, results
-  panel, email opt-in ("Starter Kit"), FAQ/how-it-works, legal disclaimer.
-- **`ffm-scorecard.html`** — a near-duplicate of `index.html` (same 467
-  lines, same markup/IDs) that exists only to give the scorecard its own
-  canonical URL/OG tags for SEO (`/ffm-scorecard.html` vs `/`). **When you
-  edit the scorecard markup, form, or copy in `index.html`, mirror the
-  change in `ffm-scorecard.html`** (everything except the `<link rel=canonical>`,
-  `og:url`, and JSON-LD `@id`/`url` values, which intentionally differ).
-- **`thank-you.html`** / **`thank-you-download.html`** — `netlify.toml` force-
-  rewrites `/thank-you.html` to serve `thank-you-download.html`'s content
-  (200, not a redirect) so the URL stays `/thank-you.html` in the browser.
-  `thank-you.html` itself is effectively unused as a distinct page; treat
+### Pages
+
+- **`index.html`** — the main landing page. Redesigned ("v3"): hero with an
+  illustrative example report, 3-step pitch, optional captioned walkthrough
+  video, then the real scorecard, email opt-in, About section, FAQ, legal
+  disclaimer. Uses `src/landing.css` and `src/flight-notes.css` in addition
+  to the shared `src/styles.css`.
+- **`ffm-scorecard.html`** — an older/plainer layout of the same scorecard,
+  kept for its own canonical URL/OG tags (`/ffm-scorecard.html` vs `/`) for
+  SEO. It shares the scorecard's core markup (`#score-inputs`, `#score-form`,
+  `#lead-form`, etc.) and the same `src/main.js`, so the guided flow and
+  Flight Report work on both pages — but the surrounding hero/copy/CSS have
+  genuinely diverged (it doesn't load `landing.css`/`flight-notes.css`).
+  **When you change the scorecard markup/form fields in one, check the
+  other** — they no longer track each other automatically, and the drift is
+  now more than just meta tags.
+- **`thank-you.html`** / **`thank-you-download.html`** — `netlify.toml`
+  force-rewrites `/thank-you.html` → `/thank-you-download.html`'s content
+  (200, not a redirect), so the browser URL stays `/thank-you.html`. Treat
   `thank-you-download.html` as the real "Starter Kit ready" page.
+- **`check-in.html`** — a landing page for links in the Pre Flight email
+  sequence; reads an `?answer=done|started|not_yet` query param and swaps in
+  matching copy client-side. `noindex`.
+- **`flight-notes.html`** — hub/index page for a "Flight Notes" editorial
+  section (uses `src/flight-notes.css`).
+- **`financial-guidance.html`** — a single self-contained SEO/editorial
+  article ("The Flight Deck" series). Fully inline `<style>`, does **not**
+  use `src/styles.css` or `src/analytics.js` — it's intentionally
+  standalone, not wired into the shared design system or event tracking.
 - **`privacy.html`, `terms.html`, `404.html`** — standalone legal/error
   pages. `404.html` inlines its own `<style>` rather than using
   `src/styles.css`.
-- **`src/main.js`** — all interactive logic for the scorecard + lead-capture
-  form on `index.html`/`ffm-scorecard.html`. Reads the 9 numeric inputs by
-  `name`, calls `calculateFlightScore`, renders the results panel, and
-  submits the email opt-in form directly to MailerLite's JSONP subscribe
-  endpoint via `fetch` (no server involved). On success it fires GA4 events
-  and redirects to `/thank-you.html`.
-- **`src/flightScoreCalculator.js`** — the pure scoring engine, no DOM
-  access. `calculateFlightScore(inputValues)` derives `cashRemaining`,
-  `savingsRate`, `debtToIncome`, `emergencyFundLevel`; scores five
-  categories (cash remaining, savings rate, debt pressure, emergency fund,
-  investments) capped at 25/25/20/20/10 (100 total); and maps the total
-  score + a couple of guardrails to one of four `STAGES`
-  (`preflight` → `turbulence` → `cruise` → `flight`) via `getStage`. This is
-  the single source of truth for scoring — see "Docs vs. code" below.
-- **`src/analytics.js`** — lazy-initializes GA4 (`gtag`) on first import and
-  exposes `trackEvent(name, params)`. All event tracking in `main.js` and
-  the standalone pages goes through this module.
-- **`src/styles.css`** — one global stylesheet (custom properties for
-  colors: `--orange`, `--green`, `--red`, `--amber`, etc.) shared by every
-  page except `404.html` and the two `thank-you*.html` pages.
+- **`googledbd26fc5a4cd73b5.html`** — trivial Google Search Console
+  ownership-verification stub, not a real page.
+
+### `src/` modules
+
+The scorecard used to be one file; it's now split across focused modules,
+all wired together from `src/main.js`:
+
+- **`flightScoreCalculator.js`** — pure scoring engine, no DOM access.
+  `calculateFlightScore(inputValues)` derives `cashRemaining`, `savingsRate`,
+  `debtToIncome`, `emergencyFundLevel`, scores five categories, and maps the
+  total to one of four `STAGES` (`preflight` → `turbulence` → `cruise` →
+  `flight`, keyed internally by those names even though public copy differs
+  — see "Docs vs. code" below) via `getStage`, with a cash-flow guardrail
+  that can downgrade `cruise`/`flight` back to `turbulence`.
+- **`scorecardFlow.js`** — tiny shared helpers: `parseCurrency`,
+  `formatCurrencyInput`, `paycheckToMonthly`, `moneyError`. Used by both the
+  guided flow and the category editors.
+- **`categoryInputs.js`** — itemized row editor for the needs/wants/
+  investment-accounts steps (`createCategoryEditor`, `summarizeCategoryRows`)
+  so users can break "needs" or "investments" into named line items instead
+  of one aggregate number.
+- **`amountFieldNavigation.js`** — keyboard navigation helper for the money
+  inputs in the guided flow.
+- **`guidedScorecard.js`** — `enhanceScorecard(form, …)` builds the
+  step-by-step ("9 steps") guided Q&A flow on top of the plain `<form>`
+  markup, wiring in `categoryInputs.js` and `amountFieldNavigation.js` and
+  emitting the `scorecard_step_view`/`scorecard_step_back`/`scorecard_abandon`
+  analytics events.
+- **`flightReport.js`** — `buildFlightReport(result, …)` turns a raw
+  `calculateFlightScore` result into the full "Flight Report" view model
+  (instruments, paycheck mix, runway, warning/green lights, one-move copy,
+  etc.) plus the `money()` formatter shared across report rendering.
+- **`flightReportUI.js`** — renders that view model into the DOM
+  (`renderFlightReport`) and drives the animated "reveal" overlay after
+  submission (`revealFlightReport`), including the save/print/edit actions
+  and the separate "Email My Flight Plan" form.
+- **`flightSnapshot.js`** — builds the standalone downloadable/printable
+  HTML snapshot of a Flight Report (`buildSnapshotHTML`, `snapshotFilename`)
+  used by the "Download my report"/"Print or save PDF" buttons.
+- **`flightPlanEmail.js`** — a **second, separate** MailerLite
+  account/form (`FLIGHT_PLAN_ACCOUNT_ID`/`FORM_ID`) for "Email My Flight
+  Plan," distinct from the Starter Kit signup form in `main.js`. Same raw
+  JSONP-`fetch` pattern, no SDK.
+- **`personalizedFlightPlan.js`** — a larger rules engine
+  (`generatePersonalizedFlightPlan`) that maps score/category signals to
+  copy, action items and a MailerLite payload for the emailed Flight Plan;
+  separate from (and built on top of) the on-page report logic in
+  `flightReport.js`.
+- **`main.js`** — glue: builds the score form from the `#score-inputs`
+  template, wires up `guidedScorecard`, renders the illustrative example
+  report, handles the Starter Kit MailerLite signup, and fires the
+  top-level GA4 events.
+- **`analytics.js`** — lazy-initializes GA4 (`gtag`) and exposes
+  `trackEvent(name, params)`/`getScoreBand(score)`. All tracking in the
+  other modules goes through this.
+- **`styles.css`**, **`landing.css`**, **`flight-notes.css`** — shared base
+  stylesheet plus two page-specific stylesheets layered on top (see
+  per-page `<link>` tags above for which pages load which).
 
 ### Cache-busting convention
 
-Every `<link>`/`<script src>` that points at a `src/` file carries a
-`?v=<slug>` query string (e.g. `styles.css?v=icons-orange-only-2`,
-`main.js?v=stage-order-1`, `analytics.js?v=ga4-1`). There's no tooling that
-generates these — when you change one of the `src/` files in a way that
-needs to bust caches, bump its `?v=` slug **in every HTML file that
-references it** (use `grep -rn '?v=' --include="*.html" .` to find them
-all).
+Every `<link>`/`<script src>`/dynamic `import` that points at a `src/` file
+carries a `?v=<slug>` query string (e.g. `styles.css?v=proof-pass-1`,
+`main.js?v=proof-pass-1`, `flightReport.js?v=plan-email-1`). There's no
+tooling that generates these — different modules can be on different slugs
+at once. When you change a `src/` file in a way that needs to bust caches,
+bump its `?v=` slug on **every** `<script>`/`<link>`/`import` that
+references it (`grep -rn '?v=' --include="*.html" --include="*.js" .`).
 
 ### Docs vs. code
 
-`docs/scorecard/` contains methodology/SOP notes for the Flight Score
-(read `docs/scorecard/README_START_HERE.md` for reading order). These docs
-describe an aspirational/reference methodology and are **not always in
-sync with the live code** — e.g. they describe a 4-tier "On Approach"
-status band, while `flightScoreCalculator.js` actually names that stage
-"Turbulence". Treat `flightScoreCalculator.js` as ground truth for current
-behavior; treat the docs as the place to record *why* thresholds are what
-they are and to update when you intentionally change scoring. The docs'
-own validation SOP asks for a changelog-style note (version, date, reason,
-files changed) whenever the scoring formula or labels change.
+`docs/` has grown into a large archive of **per-change review/QA records**
+(screenshots, `verification.json`/log files, synthetic PDFs, before/after
+captures) from past PRs — e.g. `docs/landing-layout/`, `docs/proof-pass/`,
+`docs/scorecard-refinements/`, `docs/video-launch/`. These are historical
+evidence, not living documentation, and `netlify.toml` 404s all of
+`/docs/*` so none of it is publicly served.
+
+`docs/scorecard/` is the exception worth reading: it holds the Flight Score
+methodology/SOP notes (start at `docs/scorecard/README_START_HERE.md`).
+These describe an aspirational/reference methodology that is **not always
+in sync with the live code** — e.g. they describe a 4-tier "On Approach"
+status band, while `flightScoreCalculator.js` actually calls that stage
+"Turbulence" internally (its *public* name is "Turbulence" too — the docs
+are simply stale here). Treat `flightScoreCalculator.js` and `flightReport.js`
+as ground truth for current scoring/report behavior; update the docs'
+changelog-style notes when you intentionally change scoring.
 
 ### Netlify config
 
 - `netlify.toml`: disables pretty URLs, force-rewrites `/thank-you.html` →
   `/thank-you-download.html` (200), 301-redirects a legacy
   `/flight-plan-budget-system.html` URL to `/#flight-briefing-form`, and
-  404s any request under `/docs/scorecard/*` (those markdown files are
-  internal-only and must not be served publicly).
+  404s all of `/docs/*`.
 - `_headers`: sets `Content-Disposition: attachment` on the Starter Kit ZIP
   and disables caching on the thank-you pages.
 
 ### Third-party integrations
 
-- **MailerLite** — email capture posts directly from the browser to a
-  MailerLite JSONP subscribe endpoint built from
-  `MAILERLITE_ACCOUNT_ID`/`MAILERLITE_FORM_ID` constants at the top of
-  `src/main.js`. There's no MailerLite SDK; it's a raw `fetch` with a
-  15s timeout.
+- **MailerLite** — **two independent** email-capture flows, each posting
+  directly from the browser to its own MailerLite JSONP subscribe endpoint
+  via raw `fetch` (no SDK, 15s timeout): the Starter Kit signup
+  (`MAILERLITE_ACCOUNT_ID`/`FORM_ID` in `main.js`) and "Email My Flight
+  Plan" (`FLIGHT_PLAN_ACCOUNT_ID`/`FORM_ID` in `flightPlanEmail.js`). Don't
+  assume they share config — they're separate forms/accounts.
 - **Google Analytics (GA4)** — measurement ID is the `GA_MEASUREMENT_ID`
-  constant in `src/analytics.js`. Key funnel events fired from `main.js`:
-  `scorecard_start`, `scorecard_complete`, `briefing_view`,
-  `briefing_submit_start`, `briefing_submit_success`/`_error`, `sign_up`;
-  `thank_you_view` and `starter_kit_download` fire from
-  `thank-you-download.html`.
+  constant in `src/analytics.js`. Funnel events span several modules now:
+  `scorecard_start/step_view/step_back/abandon/complete`, `briefing_view`,
+  `briefing_submit_start/success/error`, `sign_up`, `report_view`,
+  `reveal_skip`, `personalized_plan_email_submit/success/error`,
+  `about_section_view`, `about_scorecard_cta_click`, `x_profile_click`;
+  `thank_you_view`/`starter_kit_download` fire from `thank-you-download.html`.
 
 ## Conventions
 
-- Plain ES modules, no bundler, no framework, no TypeScript. Keep new
-  browser code dependency-free and import it with the same `?v=` pattern.
+- Plain ES modules, no bundler, no framework, no TypeScript, even as the
+  module count has grown — keep new browser code dependency-free and wire
+  it in with the same `?v=` pattern.
+- Unit tests (`src/*.test.js`) are colocated with the module they test and
+  run via Node's built-in test runner (`node --test`), not a test
+  framework. Browser/UX regression checks live in `scripts/verify-*.mjs`
+  and are Playwright scripts invoked via `npm run test:*`, not `*.test.js`
+  files — don't expect `npm test` to run them.
 - Brand voice is an aviation/flight metaphor throughout (Pre-Flight,
-  Turbulence, Cruise Control, Flight Mode, "cockpit", "runway", "co-pilot")
-  — carry it through any new copy, IDs, or class names.
+  Turbulence, Cruise Control, Flight Mode, "cockpit", "runway", "Flight
+  Plan", "co-pilot") — carry it through any new copy, IDs, or class names.
 - The site explicitly disclaims itself as educational only, not financial/
-  investment/tax/legal advice (see `privacy.html`, the calculator's
-  disclaimer section, and the methodology docs) — preserve that framing in
-  any new user-facing copy.
+  investment/tax/legal advice (see `privacy.html`, the report's disclaimer
+  text, and the methodology docs) — preserve that framing in any new
+  user-facing copy.
+- Financial inputs are never stored server-side and analytics intentionally
+  avoid carrying dollar amounts or emails (see the "no financial answers
+  stored" / "Analytics include your stage and a broad score range" copy in
+  `guidedScorecard.js`) — keep new tracking calls consistent with that.
