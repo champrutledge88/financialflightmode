@@ -1,15 +1,25 @@
-import { calculateFlightScore } from "./flightScoreCalculator.js?v=stage-order-1";
-import { getScoreBand, trackEvent } from "./analytics.js?v=ga4-1";
+import { enhanceScorecard } from "./guidedScorecard.js?v=edge-bounce-4";
+import { renderFlightReport, revealFlightReport } from "./flightReportUI.js?v=proof-pass-1";
+import { buildFlightReport, money } from "./flightReport.js?v=plan-email-1";
+import { moneyError } from "./scorecardFlow.js?v=final-review-1";
+import { calculateFlightScore } from "./flightScoreCalculator.js?v=refinements-2";
+import { trackEvent } from "./analytics.js?v=refinements-2";
 
 const MAILERLITE_ACCOUNT_ID = "2411474";
 const MAILERLITE_FORM_ID = "189897889621738735";
 const MAILERLITE_ENDPOINT = `https://assets.mailerlite.com/jsonp/${MAILERLITE_ACCOUNT_ID}/forms/${MAILERLITE_FORM_ID}/subscribe`;
 const THANK_YOU_URL = "/thank-you.html";
 
-const scoreForm = document.querySelector("#score-form");
+// Financial inputs have no form owner in static HTML. Create a form only after JS loads.
+const inputTemplate = document.querySelector("#score-inputs");
+const scoreForm = document.createElement("form");
+scoreForm.id = "score-form"; scoreForm.className = inputTemplate.className;
+scoreForm.append(...inputTemplate.childNodes); inputTemplate.replaceWith(scoreForm);
+scoreForm.addEventListener("submit", event => event.preventDefault());
 const leadForm = document.querySelector("#lead-form");
 const errorNode = document.querySelector("#form-error");
 const leadStatus = document.querySelector("#leadStatus");
+const leadSubmitLabel = leadForm.querySelector('button[type="submit"]').textContent;
 
 const fields = [
   "income",
@@ -18,12 +28,15 @@ const fields = [
   "savings",
   "extraDebtPayment",
   "totalDebtBalance",
+  "minimumDebtPayment",
   "emergencyFundSaved",
   "emergencyFundGoal",
   "investmentsCurrentValue",
 ];
 
 let hasTrackedScorecardStart = false;
+let hasTrackedScorecardComplete = false;
+let hasTrackedBriefingView = false;
 
 const trackScorecardStart = () => {
   if (hasTrackedScorecardStart) return;
@@ -31,39 +44,19 @@ const trackScorecardStart = () => {
   trackEvent("scorecard_start");
 };
 
-const currency = new Intl.NumberFormat("en-US", {
-  currency: "USD",
-  maximumFractionDigits: 0,
-  style: "currency",
-});
-
-const percent = new Intl.NumberFormat("en-US", {
-  maximumFractionDigits: 1,
-  minimumFractionDigits: 1,
-  style: "percent",
-});
-
-const wholePercent = new Intl.NumberFormat("en-US", {
-  maximumFractionDigits: 0,
-  style: "percent",
-});
-
-const getInputValues = () =>
+let guidedFlow;
+const getInputValues = () => guidedFlow ? guidedFlow.getValues() :
   fields.reduce((values, field) => {
     values[field] = scoreForm.elements[field].value;
     return values;
   }, {});
 
-const setMetricTone = (node, tone) => {
-  node.style.color =
-    tone === "orange" ? "var(--orange)" : tone === "red" ? "var(--red)" : "var(--green)";
-};
-
-const animateScore = (start, end) => {
-  const scoreValue = document.querySelector("#scoreValue");
-  const scoreRing = document.querySelector("#scoreRing");
-  const duration = 520;
+const animateScore = (start, end, scoreValue, scoreRing, duration = 520) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    scoreValue.textContent = end; scoreRing.style.setProperty("--score", end); return () => {};
+  }
   const started = performance.now();
+  let frame;
 
   const tick = (now) => {
     const progress = Math.min((now - started) / duration, 1);
@@ -72,57 +65,23 @@ const animateScore = (start, end) => {
     scoreValue.textContent = current;
     scoreRing.style.setProperty("--score", current);
 
-    if (progress < 1) requestAnimationFrame(tick);
+    if (progress < 1) frame = requestAnimationFrame(tick);
   };
 
-  requestAnimationFrame(tick);
-};
-
-const renderResults = (result, shouldScroll = false) => {
-  const previousScore = Number(document.querySelector("#scoreValue").textContent) || 0;
-  const cashNode = document.querySelector("#cashRemaining");
-  const savingsNode = document.querySelector("#savingsRate");
-  const debtNode = document.querySelector("#debtToIncome");
-  const emergencyNode = document.querySelector("#emergencyFundLevel");
-  const investmentNode = document.querySelector("#investmentStatus");
-
-  cashNode.textContent = currency.format(result.metrics.cashRemaining);
-  savingsNode.textContent = percent.format(result.metrics.savingsRate);
-  debtNode.textContent = `${result.metrics.debtToIncome.toFixed(2)}x`;
-  emergencyNode.textContent = wholePercent.format(result.metrics.emergencyFundLevel);
-  investmentNode.textContent = result.metrics.investmentStatus;
-
-  setMetricTone(cashNode, result.metrics.cashRemaining < 0 ? "red" : "green");
-  setMetricTone(savingsNode, result.metrics.savingsRate >= 0.05 ? "green" : "orange");
-  setMetricTone(debtNode, result.metrics.debtToIncome > 2 ? "orange" : "green");
-  setMetricTone(emergencyNode, result.metrics.emergencyFundLevel >= 0.25 ? "green" : "orange");
-  setMetricTone(investmentNode, result.metrics.investmentStatus === "No Fuel" ? "orange" : "green");
-
-  document.querySelector("#stageName").textContent = result.stage.name;
-  document.querySelector("#stageMessage").textContent = result.stage.message;
-  document.querySelector("#briefingStage").textContent = result.briefing.stage;
-  document.querySelector("#briefingMessage").textContent = result.briefing.message;
-  document.querySelector("#strongestSignal").textContent = result.briefing.strongestSignal;
-  document.querySelector("#warningLight").textContent = result.briefing.warningLight;
-  document.querySelector("#sevenDayAction").textContent = result.briefing.sevenDayAction;
-  document.querySelector("#starterSection").textContent = result.briefing.starterSection;
-
-  animateScore(previousScore, result.score);
-
-  if (shouldScroll) {
-    document.querySelector("#briefing").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  frame = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(frame);
 };
 
 const validateInputs = () => {
-  const invalid = fields.find((field) => Number(scoreForm.elements[field].value) < 0);
+  const values = getInputValues();
+  const invalid = fields.find(field => !(field === "minimumDebtPayment" && values[field] === null) && moneyError(Number(values[field]), field));
   if (invalid) {
-    errorNode.textContent = "Use zero or higher for every field.";
+    errorNode.textContent = moneyError(Number(values[invalid]), invalid);
     return false;
   }
 
-  if (Number(scoreForm.elements.income.value) <= 0) {
-    errorNode.textContent = "Enter monthly take home income to calculate your score.";
+  if (!scoreForm.elements.immediatePressure.value) {
+    errorNode.textContent = "Select your current pressure to calculate your Flight Plan.";
     return false;
   }
 
@@ -137,7 +96,7 @@ const setLeadFormSending = (isSending) => {
   if (!button) return;
 
   button.disabled = isSending;
-  button.textContent = isSending ? "Sending..." : "Send Me The Starter Kit";
+  button.textContent = isSending ? "Sending..." : leadSubmitLabel;
 };
 
 const extractMailerLiteError = (data) => {
@@ -186,17 +145,24 @@ scoreForm.addEventListener("submit", (event) => {
   if (!validateInputs()) return;
 
   const result = calculateFlightScore(getInputValues());
-  trackEvent("scorecard_complete");
-  renderResults(result, true);
-  trackEvent("briefing_view");
-});
-
-scoreForm.addEventListener("input", (event) => {
-  if (event.target.matches("input")) trackScorecardStart();
-
-  if (event.target.matches("input") && Number(event.target.value) < 0) {
-    event.target.value = 0;
+  if (!hasTrackedScorecardComplete) {
+    hasTrackedScorecardComplete = true;
+    trackEvent("scorecard_complete");
   }
+  guidedFlow?.complete();
+  const resultsLink = document.querySelector(".v3-results-link");
+  if (resultsLink) resultsLink.hidden = false;
+  revealFlightReport(result, {
+    animateScore,
+    inputBreakdown: guidedFlow.getBreakdown(),
+    onComplete: () => {
+
+      if (!hasTrackedBriefingView) {
+        hasTrackedBriefingView = true;
+        trackEvent("briefing_view");
+      }
+    },
+  });
 });
 
 leadForm.addEventListener("submit", (event) => {
@@ -230,11 +196,71 @@ leadForm.addEventListener("submit", (event) => {
       leadStatus.textContent =
         error.name === "AbortError"
           ? "This is taking longer than expected. Please try again."
-          : error.message || "Could not reach the signup service. Please check your connection and try again.";
+          : "We couldn't complete your request right now. Please try again.";
     })
     .finally(() => {
       setLeadFormSending(false);
     });
 });
 
-renderResults(calculateFlightScore(getInputValues()));
+const exampleResult = calculateFlightScore(getInputValues());
+renderFlightReport(exampleResult, { example: true });
+const illustration = document.querySelector('.v3-report');
+if (illustration) {
+  const report = buildFlightReport(exampleResult, { flightDate: new Date() });
+  illustration.querySelector('.v3-ring strong').textContent = report.score;
+  illustration.querySelector('.v3-score-copy h3').textContent = report.stage.name;
+  illustration.querySelector('.v3-score-copy p').textContent = report.summary;
+  const stats = illustration.querySelectorAll('.v3-stat');
+  stats[0].querySelector('strong').textContent = money(report.paycheckMix.unassigned);
+  stats[1].querySelector('span').textContent = 'YOUR PRIORITY';
+  stats[1].querySelector('strong').textContent = report.plan.warningLights[0] || 'Ownership Mindset';
+  const next = illustration.querySelector('.v3-next p');
+  next.replaceChildren(); const heading = document.createElement('b'); heading.textContent = 'Your next move';
+  next.append(heading, document.createElement('br'), report.oneMove.text);
+}
+// The landing hero already contains a labeled example. Reveal the full report only after a check.
+if (document.querySelector(".v3-report-wrap")) document.querySelector("#flight-report").hidden = true;
+guidedFlow = enhanceScorecard(scoreForm, { onStart: trackScorecardStart });
+document.addEventListener("flight-report-edit", () => {
+  document.querySelector("#flight-report").hidden = true;
+  const resultsLink = document.querySelector(".v3-results-link");
+  if (resultsLink) resultsLink.hidden = true;
+  guidedFlow.edit();
+});
+
+// Closing the optional walkthrough also stops its sound.
+const cockpitWalkthrough = document.querySelector("#cockpit-walkthrough");
+document.querySelector(".v3-secondary")?.addEventListener("click", () => {
+  if (cockpitWalkthrough) cockpitWalkthrough.open = true;
+});
+cockpitWalkthrough?.addEventListener("toggle", () => {
+  if (!cockpitWalkthrough.open) cockpitWalkthrough.querySelector("video")?.pause();
+});
+
+const aboutSection = document.querySelector("#about");
+if (aboutSection && typeof IntersectionObserver === "function") {
+  let hasTrackedAboutView = false;
+  const aboutObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || hasTrackedAboutView) return;
+        hasTrackedAboutView = true;
+        trackEvent("about_section_view");
+        aboutObserver.disconnect();
+      });
+    },
+    { threshold: 0.4 },
+  );
+  aboutObserver.observe(aboutSection);
+}
+
+document.querySelector("[data-about-scorecard-cta]")?.addEventListener("click", () => {
+  trackEvent("about_scorecard_cta_click", { link_location: "about" });
+});
+
+document.querySelectorAll("[data-x-link]").forEach((link) => {
+  link.addEventListener("click", () => {
+    trackEvent("x_profile_click", { link_location: link.dataset.xLink });
+  });
+});

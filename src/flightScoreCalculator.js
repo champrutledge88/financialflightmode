@@ -1,11 +1,11 @@
 export const STAGES = {
   preflight: {
     key: "preflight",
-    name: "Pre-Flight",
+    name: "Pre Flight",
     message: "Start with the baseline numbers. Your first move is getting the cockpit ready before the next payday.",
     nextAction:
       "Enter your baseline budget, confirm income and bills, and identify the first number that needs attention.",
-    starterSection: "Know Your Numbers + Monthly Budget",
+    starterSection: "KNOW YOUR NUMBERS + MONTHLY BUDGET",
   },
   turbulence: {
     key: "turbulence",
@@ -14,7 +14,7 @@ export const STAGES = {
       "You are not behind. You are getting your signal. Start by stabilizing the cockpit before trying to build wealth.",
     nextAction:
       "Complete your Monthly Budget, identify 1-3 spending leaks, and choose one debt or cash-flow pressure point to address this week.",
-    starterSection: "Spending Leak Audit + Payday Pre-Flight Checklist",
+    starterSection: "MONTHLY BUDGET + WEEKLY REVIEW",
   },
   cruise: {
     key: "cruise",
@@ -23,7 +23,7 @@ export const STAGES = {
       "You've created breathing room and started building your foundation. Your next mission is to strengthen your emergency fund, reduce debt, and make your progress repeatable.",
     nextAction:
       "Automate savings, review your emergency runway, and choose one number to improve before the next payday.",
-    starterSection: "Dashboard Signals + Recommended Rhythm",
+    starterSection: "DEBT & RUNWAY + WEEKLY REVIEW",
   },
   flight: {
     key: "flight",
@@ -32,7 +32,7 @@ export const STAGES = {
       "You are in command. Keep the cockpit running, optimize your system, and use stable cash flow to build long-term options.",
     nextAction:
       "Review your full dashboard, increase income or investing capacity, and schedule your next month-end reset.",
-    starterSection: "Next Flight Path + Monthly Flight Checklist",
+    starterSection: "FLIGHT PLAN SUMMARY + WEEKLY REVIEW",
   },
 };
 
@@ -45,9 +45,7 @@ const cleanNumber = (value) => {
 
 const scoreCashRemaining = (cashRemaining, income) => {
   if (cashRemaining < 0 || income <= 0) return 0;
-  const ratio = cashRemaining / income;
-  if (ratio < 0.05) return 10;
-  if (ratio < 0.1) return 18;
+  // Affordability is independent of whether surplus is deliberately assigned.
   return 25;
 };
 
@@ -59,18 +57,16 @@ const scoreSavingsRate = (savingsRate) => {
   return 25;
 };
 
-const scoreDebtPressure = (totalDebtBalance, income, extraDebtPayment) => {
+// FFM educational thresholds, version 2. These are not lender DTI cutoffs.
+const scoreDebtPressure = (totalDebtBalance, income, minimumDebtPayment) => {
   if (totalDebtBalance <= 0) return 20;
-  if (income <= 0) return 3;
-
-  const ratio = totalDebtBalance / income;
-  let score = 3;
-  if (ratio <= 1) score = 18;
-  else if (ratio <= 2) score = 14;
-  else if (ratio <= 4) score = 8;
-
-  const paymentBonus = extraDebtPayment > 0 ? clamp(extraDebtPayment / Math.max(income * 0.05, 1), 0, 1) * 3 : 0;
-  return Math.min(20, Math.round(score + paymentBonus));
+  // Missing payment information receives conservative provisional points.
+  if (minimumDebtPayment === null || income <= 0) return 8;
+  const share = minimumDebtPayment / income;
+  if (share <= 0.1) return 20;
+  if (share <= 0.2) return 14;
+  if (share <= 0.35) return 8;
+  return 3;
 };
 
 const scoreEmergencyFund = (emergencyFundLevel) => {
@@ -98,13 +94,47 @@ export const getInvestmentLabel = (investmentsCurrentValue) => {
   return "Command";
 };
 
-export const getStage = ({ score, cashRemaining, savingsRate, emergencyFundLevel }) => {
-  const hasCriticalCashFailure = cashRemaining < 0;
+// Stage is set by score band alone, so a low score always reads as Pre Flight
+// (the start of the journey) rather than a harsher label. The one guardrail:
+// spending more than take home pay can never show Cruise Control or Flight Mode.
+export const getStage = ({ score, cashRemaining = 0 }) => {
+  let stage = STAGES.preflight;
+  if (score >= 90) stage = STAGES.flight;
+  else if (score >= 70) stage = STAGES.cruise;
+  else if (score >= 40) stage = STAGES.turbulence;
 
-  if (score >= 90) return STAGES.flight;
-  if (score >= 70 && !hasCriticalCashFailure) return STAGES.cruise;
-  if (score >= 40 || hasCriticalCashFailure || savingsRate < 0.05 || emergencyFundLevel < 0.25) return STAGES.turbulence;
-  return STAGES.preflight;
+  const spendingExceedsIncome = cashRemaining < 0;
+  if (spendingExceedsIncome && (stage === STAGES.cruise || stage === STAGES.flight)) {
+    return STAGES.turbulence;
+  }
+  return stage;
+};
+
+// Priority alerts surface urgent signals without changing the stage label.
+export const PRIORITY_ALERTS = Object.freeze({
+  cashFlow: Object.freeze({
+    key: "cashFlow",
+    label: "Cash Flow",
+    message: "Your plan spends more than you bring home. Find the gap before the next payday.",
+  }),
+  savingsRate: Object.freeze({
+    key: "savingsRate",
+    label: "Savings Rate",
+    message: "You are saving under 5% of take home pay. Review a repeatable payday contribution after essential bills and required payments are covered.",
+  }),
+  emergencyFund: Object.freeze({
+    key: "emergencyFund",
+    label: "Emergency Runway",
+    message: "Your emergency cash covers less than three quarters of a month of needs. Building it protects every other part of the plan.",
+  }),
+});
+
+export const getPriorityAlerts = ({ cashRemaining, savingsRate, emergencyFundLevel }) => {
+  const alerts = [];
+  if (cashRemaining < 0) alerts.push(PRIORITY_ALERTS.cashFlow);
+  if (savingsRate < 0.05) alerts.push(PRIORITY_ALERTS.savingsRate);
+  if (emergencyFundLevel < 0.25) alerts.push(PRIORITY_ALERTS.emergencyFund);
+  return Object.freeze(alerts);
 };
 
 const signalLabels = {
@@ -115,27 +145,28 @@ const signalLabels = {
   investments: "Investment Status",
 };
 
-const categoryMaximums = {
+export const categoryMaximums = Object.freeze({
   cashRemaining: 25,
   savingsRate: 25,
   debtPressure: 20,
   emergencyFund: 20,
   investments: 10,
-};
+});
 
-const getRelativeCategoryScores = (categoryScores) =>
-  Object.entries(categoryScores).map(([key, value]) => [
-    key,
-    value / categoryMaximums[key],
-  ]);
+export const getRelativeCategoryScores = (categoryScores) =>
+  Object.freeze(
+    Object.entries(categoryScores).map(([key, value]) =>
+      Object.freeze([key, value / categoryMaximums[key]]),
+    ),
+  );
 
 const getStrongestSignal = (categoryScores) =>
   signalLabels[
-    getRelativeCategoryScores(categoryScores).sort((a, b) => b[1] - a[1])[0][0]
+    getRelativeCategoryScores(categoryScores).slice().sort((a, b) => b[1] - a[1])[0][0]
   ];
 
 const getWarningLight = (categoryScores) => {
-  const relativeScores = getRelativeCategoryScores(categoryScores);
+  const relativeScores = getRelativeCategoryScores(categoryScores).slice();
   const lowestScore = relativeScores.sort((a, b) => a[1] - b[1])[0];
 
   if (lowestScore[1] >= 0.9) return "Optimization Capacity";
@@ -154,19 +185,25 @@ export const calculateFlightScore = (inputValues) => {
     emergencyFundSaved: cleanNumber(inputValues.emergencyFundSaved),
     emergencyFundGoal: cleanNumber(inputValues.emergencyFundGoal),
     investmentsCurrentValue: cleanNumber(inputValues.investmentsCurrentValue),
+    minimumDebtPayment: inputValues.minimumDebtPayment === null || inputValues.minimumDebtPayment === undefined || String(inputValues.minimumDebtPayment).trim() === ''
+      ? null : cleanNumber(inputValues.minimumDebtPayment),
   };
 
-  const cashRemaining = values.income - values.needs - values.wants - values.savings - values.extraDebtPayment;
+  const cashRemaining = Math.round((values.income - values.needs - values.wants - values.savings - values.extraDebtPayment) * 100) / 100;
   const savingsRate = values.income > 0 ? values.savings / values.income : 0;
   const debtToIncome = values.income > 0 ? values.totalDebtBalance / values.income : 0;
   const emergencyFundLevel =
     values.emergencyFundGoal > 0 ? values.emergencyFundSaved / values.emergencyFundGoal : 0;
 
+  const runwayMonths = values.needs > 0 ? values.emergencyFundSaved / values.needs : null;
+  // Keep personal goal progress separate from the fixed three-month scoring benchmark.
+  const emergencyRunwayLevel = runwayMonths === null ? 0 : runwayMonths / 3;
+  const debtPaymentShare = values.income > 0 && values.minimumDebtPayment !== null ? values.minimumDebtPayment / values.income : null;
   const categoryScores = {
     cashRemaining: scoreCashRemaining(cashRemaining, values.income),
     savingsRate: scoreSavingsRate(savingsRate),
-    debtPressure: scoreDebtPressure(values.totalDebtBalance, values.income, values.extraDebtPayment),
-    emergencyFund: scoreEmergencyFund(emergencyFundLevel),
+    debtPressure: scoreDebtPressure(values.totalDebtBalance, values.income, values.minimumDebtPayment),
+    emergencyFund: scoreEmergencyFund(emergencyRunwayLevel),
     investments: scoreInvestmentStatus(values.investmentsCurrentValue),
   };
 
@@ -181,15 +218,15 @@ export const calculateFlightScore = (inputValues) => {
     savingsRate,
     debtToIncome,
     emergencyFundLevel,
+    emergencyRunwayLevel,
+    runwayMonths,
+    debtPaymentShare,
+    debtAssessmentLimited: values.totalDebtBalance > 0 && values.minimumDebtPayment === null,
     investmentStatus: getInvestmentLabel(values.investmentsCurrentValue),
   };
 
-  const stage = getStage({
-    score,
-    cashRemaining,
-    savingsRate,
-    emergencyFundLevel,
-  });
+  const stage = getStage({ score, cashRemaining });
+  const priorityAlerts = getPriorityAlerts({ cashRemaining, savingsRate, emergencyFundLevel: emergencyRunwayLevel });
 
   return {
     values,
@@ -204,6 +241,8 @@ export const calculateFlightScore = (inputValues) => {
       warningLight: getWarningLight(categoryScores),
       sevenDayAction: stage.nextAction,
       starterSection: stage.starterSection,
+      priorityAlerts,
+      priorityAlert: priorityAlerts[0] ?? null,
     },
   };
 };
