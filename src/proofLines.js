@@ -1,6 +1,6 @@
 // Turns the SOCIAL_PROOF config into display text, and returns nothing for anything not yet true.
 export const RATING_MINIMUM = 50;
-const STAGES = ['Pre Flight', 'Turbulence', 'Cruise Control', 'Flight Mode'];
+const STAGES = ['Pre-Flight', 'Turbulence', 'Cruise Control', 'Flight Mode'];
 const count = n => Math.round(n).toLocaleString('en-US');
 
 export function ratingLine(config) {
