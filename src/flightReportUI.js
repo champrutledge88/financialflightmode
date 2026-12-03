@@ -2,6 +2,7 @@ import { buildSnapshotHTML, snapshotFilename } from './flightSnapshot.js?v=conci
 import { buildFlightReport, money } from './flightReport.js?v=plan-email-1';
 import { submitFlightPlanEmail, FLIGHT_PLAN_CONSENT_TEXT } from './flightPlanEmail.js?v=plan-email-1';
 import { trackEvent, getScoreBand } from './analytics.js?v=refinements-2';
+import { shareSectionHTML, ratingSectionHTML, testimonialHTML, wireReportExtras } from './reportExtrasUI.js?v=share-1';
 
 const escape = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = state => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="${state === 'yes' ? 'M5 12l4 4L19 6' : state === 'partial' ? 'M5 12h14' : 'M6 6l12 12M18 6L6 18'}"/></svg>`;
@@ -59,9 +60,10 @@ export function renderFlightReport(result, { example = false, inputBreakdown = n
     <form class="lead-form plan-email-form" data-plan-email-form novalidate><label for="planEmail">Your email address</label><input id="planEmail" name="planEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
     <label class="plan-consent"><input type="checkbox" name="planConsent" required /> <span>${escape(FLIGHT_PLAN_CONSENT_TEXT)}</span></label>
     <button class="primary-button" type="submit">EMAIL MY FLIGHT PLAN</button><p data-plan-email-status role="status" aria-live="polite"></p>
-    <p class="signup-disclosure">Education only. Unsubscribe anytime. Read our <a href="/privacy.html">Privacy Policy</a>.</p></form></article>`}
+    <p class="signup-disclosure">Education only. Unsubscribe anytime. Read our <a href="/privacy.html">Privacy Policy</a>.</p></form>${testimonialHTML()}</article>`}
     ${example ? '' : '<div class="report-actions report-view-actions"><button type="button" data-view-report aria-controls="report-full-details" aria-expanded="false">View my full report</button></div><p>Explore your detailed results here. No email or download needed.</p>'}
     <article class="report-card" id="report-checkpoint"><h3>Keep your checkpoint</h3><p>On ${escape(report.nextCheckDate)}, ask: What action did I take? What changed? What will I adjust before payday?</p>${example ? '<p>Complete your own check to save a personal report. These example numbers are not your answers.</p>' : '<div class="report-actions"><button type="button" data-save-report>Download my report</button><button type="button" data-print-report>Print or save PDF</button><button type="button" data-edit-report>Edit my answers</button></div><p data-save-status role="status"></p><p>Your download contains your financial answers. Keep it privately. FFM does not store a copy.</p>'}</article>
+    ${example ? '' : shareSectionHTML()}
     <details class="report-details" id="report-full-details"><summary>Explore your instruments and full breakdown</summary><div class="instrument-grid">${report.instruments.map((i, n) => `<article class="instrument ${i.tone}" style="--order:${n}"><h3>${i.label}</h3><strong>${i.word}</strong><span>${i.rating}/5</span><div class="rating-segments" role="img" aria-label="${i.rating} out of 5">${Array.from({ length: 5 }, (_, j) => `<i class="${j < i.rating ? 'filled' : ''}"></i>`).join('')}</div></article>`).join('')}</div>
     <article class="report-card paycheck"><h3>Where Your Paycheck Goes</h3><p class="report-pill">${report.paycheckMix.overBy ? `Over by ${money(report.paycheckMix.overBy)}` : `${money(report.paycheckMix.unassigned)} unassigned`}</p><div class="paycheck-bar" aria-hidden="true">${report.paycheckMix.shares.map(s => `<i class="mix-${s.key}" style="flex:${s.amount}"></i>`).join('')}</div><ul class="mix-legend">${report.paycheckMix.shares.map(s => `<li><i class="mix-${s.key}"></i>${s.label} <strong>${s.percent}%</strong></li>`).join('')}</ul>${report.paycheckMix.overBy ? '<p>Shares show your total outflow because your plan exceeds income.</p>' : ''}</article>
     <article class="report-card"><h3>Pre-Flight Checks</h3><div class="checks-grid">${report.checks.map(c => `<div class="flight-check ${c.state}">${icon(c.state)}<span>${c.label}</span><strong>${c.answer}</strong></div>`).join('')}</div></article>
@@ -74,7 +76,7 @@ export function renderFlightReport(result, { example = false, inputBreakdown = n
     <article class="report-card"><h3>Your input snapshot</h3><p>US dollars. Monthly amounts are flows. Current balances and your emergency goal are totals.</p>${report.focus.length ? `<p>Your focus: ${report.focus.map(escape).join(' · ')}. Your focus can guide the plan when supported by your numbers. It does not change your score.</p>` : ''}<dl class="report-readouts">${report.inputs.map(r => `<div><dt>${escape(r.label)}</dt><dd>${money(r.amount)}</dd></div>`).join('')}</dl></article>
 
     ${report.breakdown ? `<article class="report-card"><h3>Your categories and accounts</h3>${[['needs','Monthly needs'],['wants','Monthly wants'],['investments','Current investments'],['cashAccounts','Cash accounts for reference only']].map(([key,title]) => report.breakdown[key].length ? `<h4>${title}</h4><dl class="report-readouts">${report.breakdown[key].map(row=>`<div><dt>${escape(row.label)}</dt><dd>${money(row.amount)}</dd></div>`).join('')}</dl>` : '').join('')}<p>Cash accounts listed here are excluded from investing and are not added to your Step 7 emergency balance.</p></article>` : ''}
-    </details><p class="report-footer">Education only. This score is a planning signal. Your numbers were not stored.</p>`;
+    </details>${example ? '' : ratingSectionHTML()}<p class="report-footer">Education only. This score is a planning signal. Your numbers were not stored.</p>`;
   if (!example) {
     const details = node.querySelector('#report-full-details');
     const viewReport = node.querySelector('[data-view-report]');
@@ -99,6 +101,7 @@ export function renderFlightReport(result, { example = false, inputBreakdown = n
     };
     node.querySelector('[data-edit-report]').onclick = () => document.dispatchEvent(new Event('flight-report-edit'));
     wirePlanEmailForm(node.querySelector('[data-plan-email-form]'), report);
+    wireReportExtras(node, report);
   }
   return node;
 }
