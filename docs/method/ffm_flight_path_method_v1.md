@@ -241,7 +241,7 @@ Approved work order (D12): 1. G1 and G7 Pre Flight emails. 2. G2 newsletter tags
 | ID | Gap | Owner layer | Priority |
 |---|---|---|---|
 | G1 | Pre Flight emails count messages, not steps; old newsletter name; button colors | Email | High |
-| G2 | Newsletter issues carry no topic or step tag | Newsletter | High |
+| G2 | Newsletter issues carry no topic or step tag | Newsletter | High. Tag format approved Dec 1 2026; starts with issue #020 (`docs/newsletter/control_tower_briefing_index.md`) |
 | G3 | No workbook home for Investing (Step 10) | Starter Kit | Medium (Flight Mode users are few today) |
 | G4 | 7 Day Spending Leak Audit does not exist (Step 4) | Starter Kit / content | High |
 | G5 | No Turbulence, Cruise Control, or Flight Mode email sequences | Email | Medium, after G1 |
