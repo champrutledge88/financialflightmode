@@ -1,9 +1,12 @@
 import { enhanceScorecard } from "./guidedScorecard.js?v=edge-bounce-4";
-import { renderFlightReport, revealFlightReport } from "./flightReportUI.js?v=proof-pass-1";
+import { renderFlightReport, revealFlightReport } from "./flightReportUI.js?v=share-1";
 import { buildFlightReport, money } from "./flightReport.js?v=plan-email-1";
 import { moneyError } from "./scorecardFlow.js?v=final-review-1";
 import { calculateFlightScore } from "./flightScoreCalculator.js?v=refinements-2";
 import { trackEvent } from "./analytics.js?v=refinements-2";
+import { isStageKey, STAGE_NAMES } from "./shareCard.js?v=share-1";
+import { SOCIAL_PROOF } from "./socialProof.js?v=share-1";
+import { heroProofLine } from "./proofLines.js?v=share-1";
 
 const MAILERLITE_ACCOUNT_ID = "2411474";
 const MAILERLITE_FORM_ID = "189897889621738735";
@@ -222,6 +225,25 @@ if (illustration) {
 // The landing hero already contains a labeled example. Reveal the full report only after a check.
 if (document.querySelector(".v3-report-wrap")) document.querySelector("#flight-report").hidden = true;
 guidedFlow = enhanceScorecard(scoreForm, { onStart: trackScorecardStart });
+
+// One proof line under the hero, only when a value in SOCIAL_PROOF is true.
+const proofText = heroProofLine(SOCIAL_PROOF);
+const heroIntro = document.querySelector(".v3-hero .v3-intro");
+if (proofText && heroIntro) {
+  const proof = document.createElement("p"); proof.className = "hero-proof"; proof.textContent = proofText;
+  heroIntro.after(proof);
+}
+
+// Visitors from a shared stage card. Only a known stage key is read from the URL.
+const arrival = new URLSearchParams(window.location.search);
+const sharedStage = arrival.get("stage");
+if (arrival.get("ref") === "share" && isStageKey(sharedStage)) {
+  const start = scoreForm.querySelector("[data-start]");
+  const line = document.createElement("p"); line.className = "share-arrival";
+  line.textContent = `A friend shared their ${STAGE_NAMES[sharedStage]} check. Run yours in 90 seconds.`;
+  start?.before(line);
+  trackEvent("share_arrival", { stage_key: sharedStage });
+}
 document.addEventListener("flight-report-edit", () => {
   document.querySelector("#flight-report").hidden = true;
   const resultsLink = document.querySelector(".v3-results-link");
