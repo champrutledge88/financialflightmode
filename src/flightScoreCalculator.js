@@ -1,7 +1,7 @@
 export const STAGES = {
   preflight: {
     key: "preflight",
-    name: "Pre Flight",
+    name: "Pre-Flight",
     message: "Start with the baseline numbers. Your first move is getting the cockpit ready before the next payday.",
     nextAction:
       "Enter your baseline budget, confirm income and bills, and identify the first number that needs attention.",
@@ -94,7 +94,7 @@ export const getInvestmentLabel = (investmentsCurrentValue) => {
   return "Command";
 };
 
-// Stage is set by score band alone, so a low score always reads as Pre Flight
+// Stage is set by score band alone, so a low score always reads as Pre-Flight
 // (the start of the journey) rather than a harsher label. The one guardrail:
 // spending more than take home pay can never show Cruise Control or Flight Mode.
 export const getStage = ({ score, cashRemaining = 0 }) => {
