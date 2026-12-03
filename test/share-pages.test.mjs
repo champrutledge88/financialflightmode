@@ -20,7 +20,8 @@ for (const key of STAGE_KEYS) {
     assert.equal(meta(html, 'http-equiv', 'refresh'), `0; url=/?ref=share&amp;stage=${key}`);
     assert.match(html, new RegExp(`window\\.location\\.replace\\("/\\?ref=share&stage=${key}"\\)`));
     const copy = [meta(html, 'property', 'og:title'), meta(html, 'property', 'og:description'), meta(html, 'property', 'og:image:alt'), html.match(/<title>(.*)<\/title>/)[1], html.match(/<p>(.*?)<a/)[1]];
-    for (const line of copy) assert.doesNotMatch(line, DASH, line);
+    // Pre-Flight is the one approved hyphenated brand name (founder decision 2026-11-30).
+    for (const line of copy) assert.doesNotMatch(line.replace(/Pre-Flight/g, ""), DASH, line);
     assert.match(copy[0], new RegExp(STAGE_NAMES[key]));
     const png = await readFile(new URL(`assets/share/${key}.png`, root));
     assert.equal(png.toString('ascii', 1, 4), 'PNG');
