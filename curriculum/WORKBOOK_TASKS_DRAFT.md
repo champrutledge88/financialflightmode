@@ -17,7 +17,7 @@ Customer copy in this document follows the publishable copy rule: no hyphens or 
 - **Manual first.** No bank linking. Tasks point to the Starter Kit tab named in the method, or to the write in space on the page.
 - **Privacy.** Numbers stay with the reader. Nothing asks them to share their figures.
 - **Step 10 guardrail.** Education only: no set percentage, and no named security, account provider, or product.
-- **Step 4** matches the 7 Day Spending Leak Audit draft in PR #38, which is not approved yet. If that draft changes, Step 4 changes with it.
+- **Step 4** matches the 7 Day Spending Leak Audit (`docs/product/ffm_7_day_spending_leak_audit_v1.md`, page `leak-audit.html`, merged in PR #38 after Mark's L1 to L3 decisions on Dec 2, 2026). If the audit changes, Step 4 changes with it.
 
 ---
 
