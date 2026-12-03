@@ -47,6 +47,13 @@ Turn VoiceOver off when done.
 
 If Safari blocks the print window, use Download my report, open the file, then Share, Print.
 
+## Part 4 · Share My Stage (about 2 minutes, after the share card pull request is live)
+
+| # | Do this | You should see | Pass | Fail |
+|---|---|---|---|---|
+| 17 | On the Flight Report tap **Share My Stage**, then **Share**, and send it to yourself in Messages. | The image arrives with the stage, five ratings and the score. No dollar amount anywhere. | ☐ | ☐ |
+| 18 | Open the link in that message. | A preview with the stage name, then the site opens with "A friend shared their Cruise Control check. Run yours in 90 seconds." above Start. | ☐ | ☐ |
+
 ## When you finish
 
 Any fail: write what you saw next to it, take a screenshot, and send both. That becomes the next fix.

@@ -38,3 +38,17 @@ test('analytics guard catches financial keys, aliases via spreads, and dynamic p
   assert.ok(auditAnalytics("trackEvent('event', params)").length);
   assert.ok(auditAnalytics("trackEvent('event', { ...params })").length);
 });
+test('share and rating events send only a stage key, a share method or a 1 to 5 rating', () => {
+  const allowed = { share_open: ['stage_key'], share_complete: ['method'], share_arrival: ['stage_key'], report_rating: ['rating'] };
+  const seen = {};
+  for (const file of files(new URL('.', import.meta.url).pathname)) {
+    walk(parse(readFileSync(file, 'utf8'), { ecmaVersion: 'latest', sourceType: 'module' }), node => {
+      if (node.type !== 'CallExpression' || node.callee.name !== 'trackEvent' || !(node.arguments[0]?.value in allowed)) return;
+      const name = node.arguments[0].value;
+      const keys = node.arguments[1].properties.map(p => p.key.name ?? p.key.value);
+      assert.deepEqual(keys, allowed[name], `${file}: ${name}`);
+      seen[name] = (seen[name] || 0) + 1;
+    });
+  }
+  assert.deepEqual(Object.keys(seen).sort(), Object.keys(allowed).sort(), 'every new event is present and audited');
+});
