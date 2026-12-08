@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FFM The Flight Path, Step by Step</title>
+<style>
+  @font-face { font-family: "Oswald"; font-weight: 600; src: url("fonts/oswald-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Oswald"; font-weight: 700; src: url("fonts/oswald-latin-700-normal.woff2") format("woff2"); }
+  :root { --black: #050505; --orange: #E95C03; --white: #FFFFFF; --muted: rgba(5,5,5,.58); --line: rgba(5,5,5,.12); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #777; font-family: Inter, system-ui, sans-serif; color: var(--black); }
+  .card { width: 1080px; height: 1350px; background: var(--white); position: relative; overflow: hidden;
+          padding: 84px 90px 0; display: flex; flex-direction: column; margin: 0 auto 40px; }
+  .kicker { font-family: Oswald; font-weight: 600; font-size: 26px; letter-spacing: .18em; color: var(--orange); text-transform: uppercase; }
+
+  /* progress tracker: 4 stages x 3 steps */
+  .track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 30px; }
+  .stage .segs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg { height: 14px; border-radius: 7px; border: 3px solid var(--line); }
+  .seg.s-done { background: var(--black); border-color: var(--black); }
+  .seg.s-now { background: var(--orange); border-color: var(--orange); }
+  .stage .lbl { font-family: Oswald; font-weight: 600; font-size: 19px; letter-spacing: .1em; color: var(--muted); margin-top: 10px; text-transform: uppercase; }
+  .stage.cur .lbl { color: var(--orange); }
+
+  .head { display: flex; align-items: center; justify-content: space-between; margin-top: 52px; gap: 30px; }
+  .stepno { font-family: Oswald; font-weight: 700; font-size: 64px; color: var(--orange); letter-spacing: .04em; line-height: 1; }
+  h1 { font-family: Oswald; font-weight: 700; font-size: 88px; line-height: 1.0; text-transform: uppercase; margin-top: 14px; }
+  .icon { flex: 0 0 210px; height: 210px; }
+  .sentence { font-size: 38px; line-height: 1.36; font-weight: 600; margin-top: 38px; }
+  .spacer { flex: 1; }
+  .done { border: 4px solid var(--black); border-radius: 18px; padding: 30px 34px; display: flex; gap: 26px; align-items: center; margin-bottom: 40px; }
+  .done .chk { flex: 0 0 64px; height: 64px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; }
+  .done .t1 { font-family: Oswald; font-weight: 700; font-size: 26px; letter-spacing: .16em; color: var(--orange); }
+  .done .t2 { font-size: 34px; font-weight: 700; margin-top: 4px; line-height: 1.3; }
+  .note { font-size: 22px; color: var(--muted); margin: -22px 0 30px; }
+  .next { font-size: 30px; font-weight: 700; padding: 28px 0 34px; border-top: 3px solid var(--black); }
+  .next span { color: var(--orange); }
+  .foot { height: 112px; margin: 0 -90px; padding: 0 90px; background: var(--black); color: var(--white);
+          display: flex; align-items: center; justify-content: space-between; }
+  .foot .brand { display: flex; align-items: center; gap: 22px; font-family: Oswald; font-weight: 600; font-size: 30px; letter-spacing: .12em; }
+  .foot img { height: 54px; }
+  .foot .handle { font-size: 26px; font-weight: 600; opacity: .85; }
+
+  /* cover */
+  .cover h1 { font-size: 110px; margin-top: 20px; }
+  .cover h1 em { font-style: normal; color: var(--orange); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 50px; margin-top: 56px; }
+  .grp .gl { font-family: Oswald; font-weight: 700; font-size: 32px; letter-spacing: .08em; color: var(--orange); text-transform: uppercase; padding-bottom: 10px; border-bottom: 3px solid var(--black); margin-bottom: 12px; }
+  .grp .gl small { font-family: Inter; font-weight: 700; font-size: 20px; letter-spacing: 0; color: var(--muted); text-transform: none; margin-left: 10px; }
+  .grp .it { font-size: 27px; font-weight: 600; padding: 8px 0; display: flex; gap: 14px; }
+  .grp .it b { font-family: Oswald; color: var(--orange); width: 34px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const O = '#E95C03', K = '#050505';
+const S = (inner) => `<svg class="icon" viewBox="0 0 210 210">${inner}</svg>`;
+const icons = {
+  1: S(`<path d="M25 150 A80 80 0 0 1 185 150" fill="none" stroke="${K}" stroke-width="10"/><path d="M105 150 L150 95" stroke="${O}" stroke-width="12" stroke-linecap="round"/><circle cx="105" cy="150" r="12" fill="${K}"/><g stroke="${K}" stroke-width="7"><path d="M40 120 l14 6"/><path d="M105 72 v16"/><path d="M170 120 l-14 6"/></g>`),
+  2: S(`<rect x="45" y="20" width="120" height="170" rx="12" fill="none" stroke="${K}" stroke-width="9"/><g stroke="${K}" stroke-width="8" stroke-linecap="round"><path d="M95 65 h45"/><path d="M95 105 h45"/><path d="M95 145 h45"/></g><g fill="${O}"><circle cx="72" cy="65" r="9"/><circle cx="72" cy="105" r="9"/><circle cx="72" cy="145" r="9"/></g>`),
+  3: S(`<rect x="25" y="40" width="160" height="145" rx="14" fill="none" stroke="${K}" stroke-width="9"/><path d="M25 82 h160" stroke="${K}" stroke-width="9"/><g stroke="${K}" stroke-width="9" stroke-linecap="round"><path d="M65 25 v30"/><path d="M145 25 v30"/></g><text x="105" y="160" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="64" fill="${O}">$</text>`),
+  4: S(`<path d="M105 20 C105 20 45 100 45 135 A60 60 0 0 0 165 135 C165 100 105 20 105 20Z" fill="${O}"/><path d="M80 140 a25 25 0 0 0 25 25" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`),
+  5: S(`<path d="M20 190 h170" stroke="${K}" stroke-width="9"/><rect x="40" y="125" width="50" height="65" fill="${O}" opacity=".5"/><rect x="115" y="70" width="50" height="120" fill="${O}"/>`),
+  6: S(`<circle cx="105" cy="105" r="80" fill="none" stroke="${K}" stroke-width="9"/><circle cx="105" cy="105" r="48" fill="none" stroke="${K}" stroke-width="9"/><circle cx="105" cy="105" r="18" fill="${O}"/>`),
+  7: S(`<circle cx="105" cy="105" r="85" fill="none" stroke="${K}" stroke-width="10"/><path d="M105 105 L105 28 A77 77 0 0 1 182 105 Z" fill="${O}"/><circle cx="105" cy="105" r="10" fill="${K}"/>`),
+  8: S(`<path d="M20 190 h170" stroke="${K}" stroke-width="9"/><rect x="30" y="140" width="40" height="50" fill="${O}" opacity=".35"/><rect x="85" y="105" width="40" height="85" fill="${O}" opacity=".65"/><rect x="140" y="60" width="40" height="130" fill="${O}"/>`),
+  9: S(`<path d="M20 190 h170" stroke="${K}" stroke-width="9"/><rect x="30" y="40" width="40" height="150" fill="none" stroke="${K}" stroke-width="8"/><rect x="85" y="85" width="40" height="105" fill="none" stroke="${K}" stroke-width="8"/><rect x="140" y="130" width="40" height="60" fill="${O}"/>`),
+  10: S(`<path d="M20 175 C70 170 110 140 185 40" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M150 40 h35 v35" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 190 h170" stroke="${K}" stroke-width="9"/>`),
+  11: S(`<path d="M20 190 h170" stroke="${K}" stroke-width="9"/><rect x="25" y="150" width="30" height="40" fill="${O}" opacity=".3"/><rect x="65" y="120" width="30" height="70" fill="${O}" opacity=".5"/><rect x="105" y="85" width="30" height="105" fill="${O}" opacity=".75"/><rect x="145" y="40" width="30" height="150" fill="${O}"/>`),
+  12: S(`<rect x="40" y="20" width="130" height="170" rx="12" fill="none" stroke="${K}" stroke-width="9"/><g stroke="${K}" stroke-width="8" stroke-linecap="round"><path d="M70 60 h70"/><path d="M70 95 h70"/></g><circle cx="105" cy="145" r="26" fill="${O}"/><path d="M93 145 l9 9 l16 -18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
+};
+const stages = ['Pre Flight', 'Turbulence', 'Cruise Control', 'Flight Mode'];
+// Step names and sentences: docs/method/ffm_flight_path_method_v1.md (D11, approved). Use exactly.
+const steps = [
+  ['Take your readings', 'Complete the Flight Plan Scorecard so you know your score, your stage, and your first warning light.', 'You know your score and your stage.'],
+  ['List every bill and debt', 'Write down every bill and every debt with its amount, due date, minimum payment, and balance so nothing you owe stays hidden.', 'Nothing you owe is missing.'],
+  ['Plan your first payday', 'Before your next paycheck arrives, give every dollar a job: bills first, then needs, then minimum debt payments, then what remains.', 'One payday plan is written and followed.'],
+  ['Find your leaks', 'Track every purchase for seven days, name one to three spending leaks with their monthly cost, and cut at least one.', 'Your leaks are named with a dollar amount, and one is cut.'],
+  ['Build your starter runway', 'Set aside $500 first and then $1,000 so a surprise expense does not become new debt.', '$1,000 is set aside.'],
+  ['Pick your priority debt', 'Pay every minimum on time and choose one balance to focus on first.', 'Two pay cycles with no missed payments, and one balance chosen.'],
+  ['Hold a weekly Control Tower Review', 'Spend fifteen minutes each week asking what went right, what moved differently than planned, and what one adjustment you will make next.', 'Eight reviews in a row.'],
+  ['Extend your runway', 'Grow your savings until it covers one full month of essential expenses.', 'One month of essentials is saved.'],
+  ['Run your payoff plan', 'Send an extra payment to your priority debt every payday and watch the balance fall each month.', 'Your priority balance shrinks every month.'],
+  ['Start your wealth contribution', 'Set up one repeatable contribution toward saving or investing for the long term once your base is stable.', 'Contributing automatically for three months.'],
+  ['Complete your runway', 'Grow your savings to cover three to six months of essential expenses.', 'Three to six months of essentials saved.'],
+  ['File your annual Flight Plan', 'Once a year, review all four areas of your money, set new goals, and choose your legacy priorities.', 'Completed once a year, and repeated.'],
+];
+const foot = (right) => `<div class="foot"><div class="brand"><img src="../../../assets/logos/ffm-icon-mark.png" alt="">FINANCIAL FLIGHT MODE</div><div class="handle">${right}</div></div>`;
+const track = (n) => `<div class="track">${stages.map((st, si) => `<div class="stage${Math.floor((n - 1) / 3) === si ? ' cur' : ''}"><div class="segs">${[1, 2, 3].map((k) => { const i = si * 3 + k; return `<div class="seg${i < n ? ' s-done' : i === n ? ' s-now' : ''}"></div>`; }).join('')}</div><div class="lbl">${st}</div></div>`).join('')}</div>`;
+const check = `<svg width="34" height="34" viewBox="0 0 34 34"><path d="M7 18 l7 7 l14 -16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+let html = `<section class="card cover" id="00-the-twelve-steps">
+  <div class="kicker">The Flight Path · Step by step</div>
+  <h1>Twelve steps from <em>Pre Flight to Flight Mode</em></h1>
+  <div class="grid">${stages.map((st, si) => `<div class="grp"><div class="gl">${st}<small>${['Clarity', 'Stabilize', 'Consistency', 'Ownership'][si]}</small></div>${[0, 1, 2].map((k) => { const i = si * 3 + k; return `<div class="it"><b>${i + 1}</b>${steps[i][0]}</div>`; }).join('')}</div>`).join('')}</div>
+  <div class="spacer"></div>
+  <div class="next">Budget, save, pay down debt, and invest <span>with a plan.</span></div>
+  ${foot('@MarkFlightMode')}
+</section>`;
+
+steps.forEach(([name, sentence, done], idx) => {
+  const n = idx + 1;
+  const nxt = n < 12 ? `Next: <span>Step ${n + 1}. ${steps[n][0]}.</span>` : `Then do it again <span>next year.</span>`;
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/_$/, '');
+  html += `<section class="card" id="step${String(n).padStart(2, '0')}_${slug}">
+  <div class="kicker">The Flight Path · ${stages[Math.floor(idx / 3)]}</div>
+  ${track(n)}
+  <div class="head"><div><div class="stepno">STEP ${n}</div><h1>${name}.</h1></div>${icons[n]}</div>
+  <div class="sentence">${sentence}</div>
+  <div class="spacer"></div>
+  <div class="done"><div class="chk">${check}</div><div><div class="t1">DONE WHEN</div><div class="t2">${done}</div></div></div>
+  ${n === 10 ? '<div class="note">Education only. Not personal investment advice.</div>' : ''}
+  <div class="next">${nxt}</div>
+  ${foot(n === 1 ? 'financialflightmode.com' : '@MarkFlightMode')}
+</section>`;
+});
+document.getElementById('root').innerHTML = html;
+</script>
+</body>
+</html>
