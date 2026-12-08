@@ -295,9 +295,9 @@ Put the link in the first reply, not in the post.
 
 (Confirm the Scorecard's actual completion time before posting this.)
 
-### T10. Flight Card (visual, future)
+### T10. Flight Card (visual)
 
-A single image in black #050505, orange #E95C03, and white #FFFFFF, with one idea per card (for example, the four stages, or the five questions). **Captured as a future consideration.** Not started until text posts show what topics earn saves.
+Visual posts now have their own source: `docs/content/evergreen-infographics/` (Flight School cards, 1080 x 1350, works on X). Set 1 was approved by Mark on December 8, 2026; Set 2 (the twelve steps) is a draft. Use those cards and their captions files rather than designing new images from this guide. When a card goes on X, write the post text with one of T1 to T6 above and run the Section 5 checklist on it.
 
 ---
 
