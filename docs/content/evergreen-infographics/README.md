@@ -1,6 +1,6 @@
 # FFM Evergreen Infographics v1
 
-**Status:** Draft for Mark's review. Not published anywhere.
+**Status:** Set 1 (ten Flight School cards) approved by Mark on December 8, 2026. Set 2 (The Flight Path, Step by Step) is a draft for his review. Nothing has been posted yet.
 **Created:** December 8, 2026
 **Series:** Flight School (evergreen education)
 **Format:** 1080 x 1350 PNG (4:5), works on Instagram, X, LinkedIn, Threads, Facebook
@@ -19,7 +19,10 @@ Most of the white and green images in the album are posts by another creator (@B
 
 | File | What it is |
 |---|---|
-| `png/` | The ten finished images |
+| `png/` | Set 1: the ten Flight School images |
+| `png/steps/` | Set 2: cover plus one card per Flight Path step (13 images) |
+| `captions-steps.md` | X and Instagram captions for Set 2 |
+| `steps.html` | Source for Set 2. Step names and sentences are the approved D11 wording |
 | `captions.md` | X post and Instagram caption for each card, with its Flight Path step |
 | `cards.html` | Source for all ten cards. Edit the text here |
 | `render.mjs` | Renders `cards.html` to `png/` |
@@ -30,6 +33,7 @@ Most of the white and green images in the album are posts by another creator (@B
 ```bash
 npm ci
 node docs/content/evergreen-infographics/render.mjs
+node docs/content/evergreen-infographics/render.mjs steps.html
 ```
 
 If Playwright cannot find its browser, set `CHROMIUM_PATH` to a Chromium binary.
@@ -49,9 +53,20 @@ If Playwright cannot find its browser, set `CHROMIUM_PATH` to a Chromium binary.
 | 09 | You do not have to fix everything this week | Mindset | Step 1 |
 | 10 | Four stages from drifting to ownership | The Flight Path | All |
 
+## Set 2: The Flight Path, Step by Step
+
+A cover and twelve cards, one per step. Each card shows:
+- a progress bar of all twelve steps, grouped by stage, with the current step in orange
+- the step number, the approved step name, and the approved one sentence explanation, used exactly
+- a "First move" box: one small action the reader can take today (new copy, not from the method doc)
+- a "Done when" box with the step's done condition from the method
+- a "Next" line naming the following step, so the cards work as a weekly series
+
+Step 10 carries the note "Education only. Not personal investment advice." This follows the method's guardrail.
+
 ## Checks done
 
-- Every card was rendered at 1080 x 1350 and checked visually.
+- Every card was rendered at 1080 x 1350 and checked visually. The Set 2 footers were measured to confirm nothing overflows.
 - Customer facing copy contains no hyphens or dashes.
 - Math: $7 x 30 = $210 a month, $7 x 365 = $2,555 a year. On card 07, $180 + $500 + $300 + $120 + $100 = $1,200 a year, and $1,200 / 12 = $100 a month. The card says these are example numbers.
 - No investing product, security, percentage, or guaranteed outcome appears.
