@@ -201,7 +201,7 @@ Founder, Financial Flight Mode
 
 1. **Signup link: still to confirm.** The email 5 button keeps the existing share link for the "FFM Control Tower Briefing Opt In" form (`preview.mailerlite.io/forms/2411474/194250713140823755/share`). That is the right form. Mark to click it once and confirm that it signs people up.
 2. **Weekly Review: decided (Mark, Nov 29 2026).** Email 5 points to Step 4 as its one move and keeps the Weekly Review as a single closing line. The full Weekly Review lesson stays in the Cruise Control sequence (G5).
-3. **Step 4 manual for now: decided (Mark, Nov 29 2026).** Email 5 uses a manual seven day audit in the MONTHLY BUDGET tab. Once the 7 Day Spending Leak Audit (G4) exists, the email should link to it.
+3. **Step 4 manual for now: decided (Mark, Nov 29 2026).** Email 5 uses a manual seven day audit in the MONTHLY BUDGET tab. **Update Dec 8 2026 (Mark approved):** Email 5 now also links to the free 7 Day Spending Leak Audit (`/leak-audit.html`) in one line after the Step 4 paragraph.
 4. **People already in the sequence: decided (Mark, Nov 29 2026).** Update the live sequence; people partway through receive the new copy for their remaining emails.
 
 ## Implementation checklist (after approval)
@@ -211,3 +211,12 @@ Founder, Financial Flight Mode
 - [ ] Confirm the email 5 signup link works (Mark)
 - [ ] Send a test of each email and check it on a phone
 - [x] Confirm the automation is active again (verified Nov 29 2026; trigger not changed)
+
+## Change log
+
+**Dec 8 2026 (Mark approved):** paused the automation, edited, re-enabled, and re-read every email to confirm.
+
+- Tracking tags added to the links in emails 1 to 4: `utm_source=mailerlite&utm_medium=email&utm_campaign=starter_kit_onboarding&utm_content=` plus `email_1_scorecard`, `email_2_starter_kit`, `email_3_payday_checklist`, `email_4_correction`. Email 1's Starter Kit button already carried `email_1_download`.
+- Email 5: new Leak Audit line with `utm_content=email_5_leak_audit`.
+- Not changed: the email 5 Briefing button (open item 1), subjects, preheaders, delays, trigger.
+- Where to read results: GA4, Traffic acquisition, filter session campaign `starter_kit_onboarding`, split by session manual ad content. See `docs/content/evergreen-infographics/tracking.md`.
