@@ -58,6 +58,7 @@ If Playwright cannot find its browser, set `CHROMIUM_PATH` to a Chromium binary.
 A cover and twelve cards, one per step. Each card shows:
 - a progress bar of all twelve steps, grouped by stage, with the current step in orange
 - the step number, the approved step name, and the approved one sentence explanation, used exactly
+- a "First move" box: one small action the reader can take today (new copy, not from the method doc)
 - a "Done when" box with the step's done condition from the method
 - a "Next" line naming the following step, so the cards work as a weekly series
 

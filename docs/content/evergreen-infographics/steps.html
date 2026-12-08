@@ -22,17 +22,21 @@
   .stage .lbl { font-family: Oswald; font-weight: 600; font-size: 19px; letter-spacing: .1em; color: var(--muted); margin-top: 10px; text-transform: uppercase; }
   .stage.cur .lbl { color: var(--orange); }
 
-  .head { display: flex; align-items: center; justify-content: space-between; margin-top: 52px; gap: 30px; }
+  .head { display: flex; align-items: center; justify-content: space-between; margin-top: 40px; gap: 30px; }
   .stepno { font-family: Oswald; font-weight: 700; font-size: 64px; color: var(--orange); letter-spacing: .04em; line-height: 1; }
   h1 { font-family: Oswald; font-weight: 700; font-size: 88px; line-height: 1.0; text-transform: uppercase; margin-top: 14px; }
   .icon { flex: 0 0 210px; height: 210px; }
-  .sentence { font-size: 38px; line-height: 1.36; font-weight: 600; margin-top: 38px; }
+  .sentence { font-size: 38px; line-height: 1.36; font-weight: 600; margin-top: 28px; }
   .spacer { flex: 1; }
-  .done { border: 4px solid var(--black); border-radius: 18px; padding: 30px 34px; display: flex; gap: 26px; align-items: center; margin-bottom: 40px; }
+  .mid { flex: 1; display: flex; align-items: center; padding: 24px 0; }
+  .move { width: 100%; border-left: 10px solid var(--orange); background: rgba(233,92,3,.08); padding: 26px 32px; border-radius: 0 14px 14px 0; }
+  .move .ml { font-family: Oswald; font-weight: 700; font-size: 26px; letter-spacing: .16em; color: var(--orange); }
+  .move .mt { font-size: 34px; font-weight: 700; line-height: 1.3; margin-top: 6px; }
+  .done { border: 4px solid var(--black); border-radius: 18px; padding: 30px 34px; display: flex; gap: 26px; align-items: center; margin-bottom: 32px; }
   .done .chk { flex: 0 0 64px; height: 64px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; }
   .done .t1 { font-family: Oswald; font-weight: 700; font-size: 26px; letter-spacing: .16em; color: var(--orange); }
   .done .t2 { font-size: 34px; font-weight: 700; margin-top: 4px; line-height: 1.3; }
-  .note { font-size: 22px; color: var(--muted); margin: -22px 0 30px; }
+  .note { font-size: 22px; color: var(--muted); margin: -16px 0 22px; }
   .next { font-size: 30px; font-weight: 700; padding: 28px 0 34px; border-top: 3px solid var(--black); }
   .next span { color: var(--orange); }
   .foot { height: 112px; margin: 0 -90px; padding: 0 90px; background: var(--black); color: var(--white);
@@ -72,6 +76,18 @@ const icons = {
 };
 const stages = ['Pre Flight', 'Turbulence', 'Cruise Control', 'Flight Mode'];
 // Step names and sentences: docs/method/ffm_flight_path_method_v1.md (D11, approved). Use exactly.
+const moves = ['Set aside ten minutes and answer the Scorecard honestly.',
+  'Open your bank app and list every payment that left last month.',
+  'Write your next payday date and your four amounts before it arrives.',
+  'Screenshot or save every receipt for the next seven days.',
+  'Open a separate savings spot and name it Runway.',
+  'Write each debt on one line and circle the one you will focus on.',
+  'Put fifteen minutes on your calendar this week and call it Control Tower.',
+  'Add up one month of essential expenses. That number is your target.',
+  'Choose an extra amount you can send every payday, even a small one.',
+  'Choose one amount you can contribute every payday.',
+  'Multiply your monthly essentials by three. That is your next target.',
+  'Put a date on your calendar for your annual Flight Plan review.'];
 const steps = [
   ['Take your readings', 'Complete the Flight Plan Scorecard so you know your score, your stage, and your first warning light.', 'You know your score and your stage.'],
   ['List every bill and debt', 'Write down every bill and every debt with its amount, due date, minimum payment, and balance so nothing you owe stays hidden.', 'Nothing you owe is missing.'],
@@ -106,9 +122,9 @@ steps.forEach(([name, sentence, done], idx) => {
   html += `<section class="card" id="step${String(n).padStart(2, '0')}_${slug}">
   <div class="kicker">The Flight Path · ${stages[Math.floor(idx / 3)]}</div>
   ${track(n)}
-  <div class="head"><div><div class="stepno">STEP ${n}</div><h1>${name}.</h1></div>${icons[n]}</div>
+  <div class="head"><div><div class="stepno">STEP ${n}</div><h1${name.length > 26 ? ' style="font-size:78px"' : ''}>${name}.</h1></div>${icons[n]}</div>
   <div class="sentence">${sentence}</div>
-  <div class="spacer"></div>
+  <div class="mid"><div class="move"><div class="ml">FIRST MOVE</div><div class="mt">${moves[idx]}</div></div></div>
   <div class="done"><div class="chk">${check}</div><div><div class="t1">DONE WHEN</div><div class="t2">${done}</div></div></div>
   ${n === 10 ? '<div class="note">Education only. Not personal investment advice.</div>' : ''}
   <div class="next">${nxt}</div>
