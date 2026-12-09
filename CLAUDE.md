@@ -19,6 +19,7 @@ npm test                  # unit tests: node --test over src/*.test.js, test/*.t
 npm run test:refinements  # Playwright: scorecard interactions + downloads (synthetic data)
 npm run test:pagination   # Playwright: Flight Report PDF pagination (A4/Letter)
 npm run test:devices      # Playwright: iPhone/Pixel viewports + accessibility + print (needs webkit)
+npm run test:share        # Playwright: share card, usefulness rating, proof lines + network log
 npm run test:browser      # older end-to-end script — deliberately hits real analytics; CI does not run it
 ```
 
@@ -32,10 +33,18 @@ To just eyeball a page, serve the repo root with any static file server
 (`python3 -m http.server 8000`) and open `http://localhost:8000/index.html`.
 
 CI (`.github/workflows/website-tests.yml`) runs three jobs on every PR/push
-to `main`: `unit` (`npm test`), `browser` (`test:refinements` + `test:pagination`),
-and `devices` (`test:devices` + a WebKit run of `test:refinements`). All use
-synthetic data only; the suite deliberately blocks outbound analytics/email
-hosts during these runs (see comments in the workflow file).
+to `main`: `unit` (`npm test`), `browser` (`test:refinements` + `test:pagination`
++ `test:share`), and `devices` (`test:devices` + WebKit runs of
+`test:refinements` and `test:share`). All use synthetic data only; the suite
+deliberately blocks outbound analytics/email hosts during these runs (see
+comments in the workflow file).
+
+`scripts/build-share-previews.mjs` is a one-off asset generator (not run by
+CI or any `npm run test:*` script) that renders the `assets/share/*.png`
+Open Graph images and regenerates the `s/*.html` pages from `src/shareCard.js`.
+Run it by hand (`node scripts/build-share-previews.mjs`, needs Playwright
+Chromium) after changing share copy/styling, then commit the regenerated
+output.
 
 ## Architecture
 
@@ -64,10 +73,19 @@ hosts during these runs (see comments in the workflow file).
   matching copy client-side. `noindex`.
 - **`flight-notes.html`** — hub/index page for a "Flight Notes" editorial
   section (uses `src/flight-notes.css`).
-- **`financial-guidance.html`** — a single self-contained SEO/editorial
-  article ("The Flight Deck" series). Fully inline `<style>`, does **not**
-  use `src/styles.css` or `src/analytics.js` — it's intentionally
-  standalone, not wired into the shared design system or event tracking.
+- **`financial-guidance.html`**, **`leak-audit.html`** — single
+  self-contained SEO/editorial articles (ladder content for "The Flight
+  Deck" / the "Flight Path" step sequence). Fully inline `<style>`;
+  `financial-guidance.html` doesn't load `src/styles.css` or
+  `src/analytics.js` at all, while `leak-audit.html` does load
+  `src/analytics.js` for tracking — check which pattern a given page
+  follows rather than assuming.
+- **`s/preflight.html`, `s/turbulence.html`, `s/cruise.html`,
+  `s/flight.html`** — tiny per-stage link-preview stub pages for the
+  "Share your stage" feature: each sets its own Open Graph/Twitter image
+  (`assets/share/<stage>.png`) and immediately redirects to
+  `/?ref=share&stage=<stage>` (meta-refresh + JS). They're generated/kept
+  in sync by `scripts/build-share-previews.mjs`, not hand-edited.
 - **`privacy.html`, `terms.html`, `404.html`** — standalone legal/error
   pages. `404.html` inlines its own `<style>` rather than using
   `src/styles.css`.
@@ -115,6 +133,20 @@ all wired together from `src/main.js`:
   account/form (`FLIGHT_PLAN_ACCOUNT_ID`/`FORM_ID`) for "Email My Flight
   Plan," distinct from the Starter Kit signup form in `main.js`. Same raw
   JSONP-`fetch` pattern, no SDK.
+- **`shareCard.js`** — "Share your stage" feature: builds the share-card
+  view model and canvas drawing (`buildShareCardModel`, `drawShareCard`)
+  and the URL helpers (`sharePageUrl`, `shareLandingUrl`) pointing at the
+  `s/<stage>.html` pages. Shared by the browser UI and by
+  `scripts/build-share-previews.mjs`.
+- **`socialProof.js`** — static testimonial/proof-point data
+  (`SOCIAL_PROOF`).
+- **`proofLines.js`** — small pure helpers that turn `SOCIAL_PROOF` and a
+  usefulness rating into the "N people found this useful" style copy
+  (`ratingLine`, `checksLine`, `heroProofLine`), gated by `RATING_MINIMUM`.
+- **`reportExtrasUI.js`** — wires the "Share your stage" card and the
+  "How useful was this Flight Report?" rating prompt into the Flight
+  Report DOM (`wireReportExtras`); tracks whether the visitor already
+  rated via `sessionStorage` (`hasRatedThisSession`/`RATED_FLAG`).
 - **`personalizedFlightPlan.js`** — a larger rules engine
   (`generatePersonalizedFlightPlan`) that maps score/category signals to
   copy, action items and a MailerLite payload for the emailed Flight Plan;
