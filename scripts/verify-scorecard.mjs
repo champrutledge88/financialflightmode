@@ -10,7 +10,7 @@ const browser = await chromium.launch({ headless: true });
 const evidence = { browser: 'Chromium', runs: [], checks: [] };
 const errors = [];
 const cases = [
-  { name: 'Pre Flight', values: [4200,3200,1200,0,100,6000,200,2000,0], score:18, stage:'Pre Flight' },
+  { name: 'Pre-Flight', values: [4200,3200,1200,0,100,6000,200,2000,0], score:18, stage:'Pre-Flight' },
   { name: 'Cruise Control', values: [6000,3400,1200,500,250,18120,4000,8000,2500], score:75, stage:'Cruise Control', minimumDebtPayment:500 },
   { name: 'Flight Mode', values: [8000,2600,1000,1600,0,0,15000,15000,40000], score:100, stage:'Flight Mode' },
 ];
@@ -30,12 +30,12 @@ async function setup(width, reducedMotion='no-preference') {
   return { page, context };
 }
 async function advance(page, example, width, screenshots=false) {
-  assert.doesNotMatch(await page.locator('#score-form').innerText(), /[-–—]/);
+  assert.doesNotMatch((await page.locator('#score-form').innerText()).replace(/Pre-Flight/g,''), /[-–—]/);
   await page.locator('[data-start]').click();
   assert.equal(await page.locator('#income').inputValue(),'');
   if(screenshots) { await page.locator('#score-form').scrollIntoViewIfNeeded(); await shot(page,`${width}-step1`); }
   for(let index=0;index<names.length;index++) {
-    assert.doesNotMatch(await page.locator('#score-form').innerText(), /[-–—]/);
+    assert.doesNotMatch((await page.locator('#score-form').innerText()).replace(/Pre-Flight/g,''), /[-–—]/);
     await fillMoney(page,names[index],example.values[index]);
     if(index===5 && example.minimumDebtPayment !== undefined) await fillMoney(page,'minimumDebtPayment',example.minimumDebtPayment);
     if(index===6) continue;
@@ -54,7 +54,7 @@ async function checkReport(page, example) {
   const node=page.locator('#flight-report');
   assert.equal(Number(await node.locator('[data-report-score]').textContent()),example.score);
   assert.equal(await node.locator('.report-stage').textContent(),example.stage);
-  assert.doesNotMatch(await node.innerText(), /[-–—]/);
+  assert.doesNotMatch((await node.innerText()).replace(/Pre-Flight/g,''), /[-–—]/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false,'No horizontal overflow');
   assert.equal(await page.locator('#personalized-flight-plan, #briefing, .results-panel').count(),0);
   assert.equal(await page.locator('#flight-report').count(),1);

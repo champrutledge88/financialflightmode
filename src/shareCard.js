@@ -6,7 +6,7 @@
 export const SHARE_SITE = 'financialflightmode.com';
 export const SHARE_TAGLINE = 'Stop drifting. Start flying.';
 export const STAGE_KEYS = ['preflight', 'turbulence', 'cruise', 'flight'];
-export const STAGE_NAMES = { preflight: 'Pre Flight', turbulence: 'Turbulence', cruise: 'Cruise Control', flight: 'Flight Mode' };
+export const STAGE_NAMES = { preflight: 'Pre-Flight', turbulence: 'Turbulence', cruise: 'Cruise Control', flight: 'Flight Mode' };
 export const SHARE_FORMATS = { feed: { width: 1080, height: 1350, label: 'Feed' }, story: { width: 1080, height: 1920, label: 'Story' } };
 
 export const isStageKey = key => STAGE_KEYS.includes(key);

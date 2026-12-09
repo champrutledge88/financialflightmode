@@ -13,7 +13,8 @@ const root = new URL("../", import.meta.url);
 const DASH = /[-‐-―−]/;
 const BANNED_NAMES = [
   [/Weekly Briefing/i, "Use the approved newsletter name: Control Tower Briefing"],
-  [/Pre[\s-]?flight(?! Flight)/, "Use the approved capitalization: Pre Flight"],
+  // "Pre-Flight" is a founder-approved named exception to the no-dash rule (2026-11-30).
+  [/Pre(?!-Flight)[\s-]?[Ff]light/, "Use the approved brand spelling: Pre-Flight"],
   [/lifestyle brand/i, "Use the approved positioning: a financial education brand"],
 ];
 const COPY_ATTRIBUTES = ["alt", "aria-label", "title", "placeholder", "aria-description"];
@@ -50,7 +51,7 @@ function violations(lines) {
   const found = [];
   for (const line of lines) {
     const text = stripMachineText(line);
-    if (DASH.test(text)) found.push(`dash: ${line}`);
+    if (DASH.test(text.replace(/Pre-Flight/g, "PreFlight"))) found.push(`dash: ${line}`);
     for (const [pattern, reason] of BANNED_NAMES) if (pattern.test(text)) found.push(`${reason}: ${line}`);
   }
   return [...new Set(found)];
