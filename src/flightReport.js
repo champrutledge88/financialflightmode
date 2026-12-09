@@ -3,7 +3,8 @@ import { getRelativeCategoryScores } from './flightScoreCalculator.js?v=refineme
 
 export const money = (number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: Number.isInteger(Math.abs(number)) ? 0 : 2, maximumFractionDigits: 2 }).format(Math.abs(number));
 // Source stage copy contains punctuation that is not used in the report's publishable copy.
-const plain = (text) => text.replace(/(\d)[-–—](\d)/g, '$1 to $2').replace(/[-–—]/g, ' ');
+// "Pre-Flight" is the approved brand spelling and the only hyphen kept in generated copy.
+const plain = (text) => text.split('Pre-Flight').map(part => part.replace(/(\d)[-–—](\d)/g, '$1 to $2').replace(/[-–—]/g, ' ')).join('Pre-Flight');
 const pct = (number) => `${(number * 100).toFixed(1)}%`;
 const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 
