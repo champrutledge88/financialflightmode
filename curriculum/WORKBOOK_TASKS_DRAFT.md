@@ -1,12 +1,17 @@
-# Flight Path Workbook: Step Tasks (Draft)
+# Flight Path Workbook: Step Tasks
 
-**Status:** Draft for founder approval. Nothing here is approved until Mark says so.
-**Date:** December 2, 2026
+**Status:** Approved by Mark on December 9, 2026 (W1 to W7, all as recommended).
+**Drafted:** December 2, 2026 · **Approved:** December 9, 2026
 **Source of truth:** `docs/method/ffm_flight_path_method_v1.md` (approved Nov 28 and 29, 2026). Step names, one sentence explanations, "Done when" conditions, and stage finish lines are copied from it word for word and are already approved. **Only the tasks, write in fields, gate checklists, and the output map below are new and need approval.**
 
 Labeling: the workbook says **Stage**, never "phase", per the method language standard (Section 6), confirmed by Mark on Dec 2, 2026.
 
-Customer copy in this document follows the publishable copy rule: no hyphens or dashes.
+Customer copy in this document follows the publishable copy rule: no hyphens or dashes. The one exception is the stage name **Pre-Flight**, which Mark confirmed as the brand spelling on Nov 30, 2026 (applied on the site in PR #45).
+
+**Founder decisions, Dec 9, 2026:**
+- W1 to W7 approved as recommended.
+- **The workbook is master.** Where the evergreen step cards (`docs/content/evergreen-infographics/steps.html`) differ from this document, this document wins.
+- **Typeface:** Poppins for the workbook.
 
 ---
 
@@ -21,23 +26,23 @@ Customer copy in this document follows the publishable copy rule: no hyphens or 
 
 ---
 
-## 2. Decisions for Mark
+## 2. Decisions (approved Dec 9, 2026)
 
-| # | Decision | Recommendation |
+| # | Decision | Outcome |
 |---|---|---|
-| W1 | Four tasks per step, same template on every page | Approve |
-| W2 | Task wording in Section 3 | Approve, or mark edits per step |
-| W3 | Write in fields in Section 3 | Approve, or mark edits per step |
-| W4 | Gate checklists in Section 4 use the approved finish lines word for word | Approve |
-| W5 | Output map in Section 5 drives the connecting lines on the overview page | Approve |
-| W6 | Step 6 mentions two common ways to choose a priority debt (smallest balance first, or highest interest rate first) as education, not a recommendation | Approve, or remove |
-| W7 | Step 10 carries the line "Education only. This is not personalized investment advice." | Approve |
+| W1 | Four tasks per step, same template on every page | Approved |
+| W2 | Task wording in Section 3 | Approved |
+| W3 | Write in fields in Section 3 | Approved |
+| W4 | Gate checklists in Section 4 use the approved finish lines word for word | Approved |
+| W5 | Output map in Section 5 drives the connecting lines on the overview page | Approved |
+| W6 | Step 6 mentions two common ways to choose a priority debt (smallest balance first, or highest interest rate first) as education, not a recommendation | Approved |
+| W7 | Step 10 carries the line "Education only. This is not personalized investment advice." | Approved |
 
 ---
 
 ## 3. The twelve step pages
 
-### Stage: Pre Flight
+### Stage: Pre-Flight
 
 #### Step 1. Take your readings.
 *Complete the Flight Plan Scorecard so you know your score, your stage, and your first warning light.*
@@ -70,7 +75,7 @@ Write in: lined table (Bill or debt · Amount or balance · Minimum · Due date)
 Tasks
 1. Write the date and amount of your next paycheck.
 2. Before it arrives, give every dollar a job in MONTHLY BUDGET: bills first, then needs, then minimum debt payments, then what remains.
-3. On payday, use the Payday Pre Flight Checklist and pay each item in that order.
+3. On payday, use the Payday Pre-Flight Checklist and pay each item in that order.
 4. A few days later, mark what went to plan, and correct one number for your next payday.
 
 Write in: Payday date · Paycheck amount · Bills · Needs · Minimum debt payments · What remains · The job I gave what remains
@@ -196,7 +201,7 @@ Write in: Year · Score this year · Score last year · Goal for Budgeting · Sa
 
 Each gate page closes a stage. Checklist items are the approved finish lines (method Section 4), unchanged.
 
-**Pre Flight gate: Clarity.** I can answer the five core questions:
+**Pre-Flight gate: Clarity.** I can answer the five core questions:
 - What do I have?
 - What do I owe?
 - What must be paid?
@@ -243,8 +248,8 @@ To keep the overview calm, the page will draw only these lines, as thin black ha
 
 ---
 
-## 6. Next steps after approval
+## 6. Next steps
 
-1. Mark approves or edits W1 to W7.
+1. Done: Mark approved W1 to W7 on Dec 9, 2026.
 2. Stage 4a: `curriculum/DESIGN_SPEC.md` plus one sample step page rendered as a PNG, then stop for Mark's approval of the look.
 3. Stage 4b, only after that approval: the full letter size PDF.

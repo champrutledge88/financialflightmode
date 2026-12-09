@@ -18,3 +18,10 @@
   to = "/404.html"
   status = 404
   force = true
+
+# Internal workbook drafts and build files are not public pages.
+[[redirects]]
+  from = "/curriculum/*"
+  to = "/404.html"
+  status = 404
+  force = true
