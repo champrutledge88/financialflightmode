@@ -145,11 +145,11 @@ test("does not expose mutable shared category configuration", () => {
   assert.deepEqual(getRelativeCategoryScores(categoryScores), first);
 });
 
-test("low scores always read as Pre Flight, never a harsher label", () => {
+test("low scores always read as Pre-Flight, never a harsher label", () => {
   for (const score of [0, 10, 25, 39]) {
     const stage = getStage({ score, cashRemaining: -500 });
     assert.equal(stage.key, "preflight", `score ${score}`);
-    assert.equal(stage.name, "Pre Flight");
+    assert.equal(stage.name, "Pre-Flight");
   }
 });
 
