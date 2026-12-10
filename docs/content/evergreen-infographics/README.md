@@ -22,6 +22,7 @@ Most of the white and green images in the album are posts by another creator (@B
 | `png/` | Set 1: the ten Flight School images |
 | `png/steps/` | Set 2: cover plus one card per Flight Path step (13 images) |
 | `captions-steps.md` | X and Instagram captions for Set 2 |
+| `tracking.md` | UTM links for every card and the weekly scorecard |
 | `steps.html` | Source for Set 2. Step names and sentences are the approved D11 wording |
 | `captions.md` | X post and Instagram caption for each card, with its Flight Path step |
 | `cards.html` | Source for all ten cards. Edit the text here |
