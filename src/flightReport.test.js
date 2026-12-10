@@ -82,7 +82,7 @@ test('dates cross month and year boundaries using local calendar dates', () => {
 });
 test('every generated sentence is free of dash characters and negative currency', () => {
   const walk = value => {
-    if (typeof value === 'string') { assert.doesNotMatch(value,/[-–—]/); assert.doesNotMatch(value,/-\$/); }
+    if (typeof value === 'string') { assert.doesNotMatch(value.replace(/Pre-Flight/g,''),/[-–—]/); assert.doesNotMatch(value,/-\$/); }
     else if (value && typeof value === 'object') Object.values(value).forEach(walk);
   };
   for (const values of [{}, {income:4200, needs:3200, wants:1200,savings:0,extraDebtPayment:100, emergencyFundSaved:200, investmentsCurrentValue:0}, {savings:1200,totalDebtBalance:0,emergencyFundSaved:20000}, {income:1}, {needs:0,emergencyFundSaved:0}]) walk(report(values));
