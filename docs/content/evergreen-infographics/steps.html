@@ -74,7 +74,7 @@ const icons = {
   11: S(`<path d="M20 190 h170" stroke="${K}" stroke-width="9"/><rect x="25" y="150" width="30" height="40" fill="${O}" opacity=".3"/><rect x="65" y="120" width="30" height="70" fill="${O}" opacity=".5"/><rect x="105" y="85" width="30" height="105" fill="${O}" opacity=".75"/><rect x="145" y="40" width="30" height="150" fill="${O}"/>`),
   12: S(`<rect x="40" y="20" width="130" height="170" rx="12" fill="none" stroke="${K}" stroke-width="9"/><g stroke="${K}" stroke-width="8" stroke-linecap="round"><path d="M70 60 h70"/><path d="M70 95 h70"/></g><circle cx="105" cy="145" r="26" fill="${O}"/><path d="M93 145 l9 9 l16 -18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
 };
-const stages = ['Pre Flight', 'Turbulence', 'Cruise Control', 'Flight Mode'];
+const stages = ['Pre-Flight', 'Turbulence', 'Cruise Control', 'Flight Mode'];
 // Step names and sentences: docs/method/ffm_flight_path_method_v1.md (D11, approved). Use exactly.
 const moves = ['Set aside ten minutes and answer the Scorecard honestly.',
   'Open your bank app and list every payment that left last month.',
@@ -108,7 +108,7 @@ const check = `<svg width="34" height="34" viewBox="0 0 34 34"><path d="M7 18 l7
 
 let html = `<section class="card cover" id="00-the-twelve-steps">
   <div class="kicker">The Flight Path · Step by step</div>
-  <h1>Twelve steps from <em>Pre Flight to Flight Mode</em></h1>
+  <h1>Twelve steps from <em>Pre-Flight to Flight Mode</em></h1>
   <div class="grid">${stages.map((st, si) => `<div class="grp"><div class="gl">${st}<small>${['Clarity', 'Stabilize', 'Consistency', 'Ownership'][si]}</small></div>${[0, 1, 2].map((k) => { const i = si * 3 + k; return `<div class="it"><b>${i + 1}</b>${steps[i][0]}</div>`; }).join('')}</div>`).join('')}</div>
   <div class="spacer"></div>
   <div class="next">Budget, save, pay down debt, and invest <span>with a plan.</span></div>
