@@ -4,6 +4,7 @@
 **Date:** December 6, 2026
 **Source:** Mark's Google Photos album "FFM X Content Voice" (31 screenshots, saved August 24 to December 5, 2026)
 **Depends on:** `docs/method/ffm_flight_path_method_v1.md` (stages, steps, canonical terms, Step 10 investing guardrail)
+**Spelling decision:** "Pre Flight" (two words, no hyphen) confirmed by Mark on December 10, 2026. It is not an exception to the no dash rule.
 
 ---
 
@@ -85,7 +86,7 @@ FFM keeps the reference posts' **shape** and replaces their **subject**. Most of
 
 ### FFM signature moves
 
-1. **Use the Flight Path words.** Pre Flight, Turbulence, Cruise Control, Flight Mode, Warning Light, Strong Signal, Control Tower Review, Step N. Exact capitalization from the method doc.
+1. **Use the Flight Path words.** Pre Flight, Turbulence, Cruise Control, Flight Mode, Warning Light, Strong Signal, Control Tower Review, Step N. Exact capitalization from the method doc. The stage is always **Pre Flight**, two words, never "Pre-Flight" or "Preflight" (confirmed by Mark, December 10, 2026).
 2. **The five questions.** What do I have? What do I owe? What must be paid? What can I safely spend? What should I do next? Any post can borrow one.
 3. **End with a Pre Flight Action when it fits.** One small thing to do today or before payday.
 4. **Payday is the clock.** "Before your next paycheck" beats "someday."
@@ -305,7 +306,7 @@ Visual posts now have their own source: `docs/content/evergreen-infographics/` (
 
 1. One idea only.
 2. No hyphen or dash characters anywhere in the post (check words like "long term", "get rich quick", "check in").
-3. Flight Path terms spelled and capitalized exactly as in the method doc.
+3. Flight Path terms spelled and capitalized exactly as in the method doc. "Pre Flight" is two words with no hyphen.
 4. Every number checked, with the source or the math written down.
 5. No promised outcome, no named investment, no set investing percentage.
 6. Nothing that shames a reader's spending.
@@ -333,3 +334,7 @@ Where this log lives is an open decision (Section 7). Unknown results stay Unkno
 | X3 | Link frequency | At most one in five posts, link in first reply |
 | X4 | Where the post results log lives (Section 6) | A simple sheet; no new tool |
 | X5 | Posting rhythm that fits one to two founder hours a day | Draft a week of posts in one sitting, then post daily |
+
+**Resolved:** spelling of the first stage. "Pre Flight" confirmed by Mark on December 10, 2026.
+
+**Open item outside this guide:** the website on `main` currently shows "Pre-Flight" (commit 6e74e61, December 3), which conflicts with this decision and the method doc. Changing the site needs its own approved change; this guide does not touch it.
