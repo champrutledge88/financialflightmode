@@ -60,5 +60,5 @@ test('share links carry the stage key and nothing else', () => {
     assert.equal(sharePageUrl(key), `https://financialflightmode.com/s/${key}.html`);
   }
   assert.equal(shareLandingUrl('<script>'), 'https://financialflightmode.com/?ref=share&stage=preflight');
-  assert.deepEqual(STAGE_NAMES, { preflight: 'Pre Flight', turbulence: 'Turbulence', cruise: 'Cruise Control', flight: 'Flight Mode' });
+  assert.deepEqual(STAGE_NAMES, { preflight: 'Pre-Flight', turbulence: 'Turbulence', cruise: 'Cruise Control', flight: 'Flight Mode' });
 });
