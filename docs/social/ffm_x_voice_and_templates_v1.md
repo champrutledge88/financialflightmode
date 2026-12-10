@@ -1,6 +1,6 @@
 # Financial Flight Mode on X: Voice and Post Templates v1
 
-**Status:** DRAFT. Not approved. Nothing in this file has been posted. Mark approves the voice rules (Section 3) and the templates (Section 4) before they are used.
+**Status:** Approved by Mark on December 10, 2026 (X1 to X5, all as recommended). Nothing in this file has been posted. Each post is still Mark's to publish.
 **Date:** December 6, 2026
 **Source:** Mark's Google Photos album "FFM X Content Voice" (31 screenshots, saved August 24 to December 5, 2026)
 **Depends on:** `docs/method/ffm_flight_path_method_v1.md` (stages, steps, canonical terms, Step 10 investing guardrail)
@@ -103,7 +103,7 @@ FFM keeps the reference posts' **shape** and replaces their **subject**. Most of
 
 ## 4. Post templates
 
-Each template lists its shape, when to use it, and one FFM example written for this guide. The examples are drafts for Mark's review, not approved copy.
+Each template lists its shape, when to use it, and one FFM example written for this guide. The examples were approved with the templates on December 10, 2026; each post is still reviewed before it goes out.
 
 ### T1. The Reframe
 
