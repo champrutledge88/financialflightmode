@@ -170,7 +170,7 @@ test("reproduces SPEC Persona 4 Alex: all-tied Strong Signal with Flag Context s
   assert.equal(plan.warningLights, null);
   assert.deepEqual(plan.fallback, {
     actionId: "ownershipMindsetFallback",
-    note: "You flagged an unexpected bill — your reserves look strong enough to absorb it. If this reflects a bigger recent change, retake this with updated numbers.",
+    note: "You flagged an unexpected bill. Check the amount and due date against the cash you have available. If the bill changes the numbers you entered, update them and run the Scorecard again.",
   });
   assert.deepEqual(plan.workbookConnection, {
     tab: "Weekly Review + Flight Plan Summary",
