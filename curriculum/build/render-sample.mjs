@@ -25,7 +25,8 @@ await mkdir(outDir, { recursive: true });
 const htmlFile = new URL("step-04-sample.html", here);
 await writeFile(htmlFile, html);
 
-const browser = await chromium.launch();
+// Use the preinstalled browser when the repo pins a different Playwright version.
+const browser = await chromium.launch().catch(() => chromium.launch({ executablePath: "/opt/pw-browsers/chromium" }));
 const page = await browser.newPage({ viewport: { width: 816, height: 1056 }, deviceScaleFactor: 2 });
 await page.goto(htmlFile.href);
 await page.evaluate(() => document.fonts.ready);

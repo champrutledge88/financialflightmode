@@ -1,9 +1,10 @@
 # Flight Path Workbook: Design Spec
 
-**Status:** Stage 4a. Awaiting Mark's approval of the look. The full PDF (Stage 4b) is not produced until Mark approves the sample page.
-**Date:** December 9, 2026
+**Status:** Look approved by Mark on December 11, 2026 (sample page approved). Stage 4b built: `curriculum/flight-path-workbook.pdf`.
+**Date:** December 9, 2026 · **Approved:** December 11, 2026
 **Content source:** `curriculum/WORKBOOK_TASKS_DRAFT.md` (W1 to W7 approved Dec 9, 2026), which copies step names, sentences and "Done when" lines from `docs/method/ffm_flight_path_method_v1.md`.
-**Sample:** `curriculum/samples/step-04-sample.png` (and `.pdf` for a print test). Built with `node curriculum/build/render-sample.mjs`.
+**Sample (approved):** `curriculum/samples/step-04-sample.png` (and `.pdf`). Built with `node curriculum/build/render-sample.mjs`.
+**Full workbook:** `curriculum/flight-path-workbook.pdf`, 19 pages. Built with `node curriculum/build/render-workbook.mjs`. The build stops if any page overflows, a logo is missing, or Poppins fails to load.
 
 ---
 
@@ -78,13 +79,16 @@ Gate pages use the same marker with all three dots of that stage filled. The cov
 4. One sentence explanation
 5. **Finish line:** a 2 pt orange rule across the full width, then the label in the rail and "Done when: ..." in the content columns
 6. **Tasks:** four tasks, each with an orange outlined checkbox
-7. **Write in:** the step's fields, built from three field types:
-   - `track`: a row of numbered boxes to tick (for example Days 1 to 7, Weeks 1 to 8)
+7. **Write in:** the step's fields, built from five field types:
+   - `track`: a row of boxes to tick, numbered or labeled (Days 1 to 7, $250 to $1,000)
    - `table`: a ruled table with a header row
    - `line`: one labeled writing line
+   - `lines`: several labeled lines in a two or three column grid
+   - `dated`: boxes with a short date line each (Week 1 to Week 8)
+   Step 10 adds its supporting note in Light Italic under the fields.
 8. Footer
 
-If a step's write in fields do not fit, the step gets fewer rows, never smaller type or tighter margins. The build script fails if any page overflows.
+If a step's write in fields do not fit, the step gets fewer rows, never smaller type or tighter margins. The build script fails if any page overflows. The last section always keeps at least 0.18 in above the footer. Step 2's bill and debt table has three rows; the full list lives in the Starter Kit.
 
 ## 7. Logos
 
@@ -101,24 +105,24 @@ Why the cropped jet for the footer: `assets/logos/ffm-jet-mark.png` has large em
 
 A hairline across the content width, then: small jet logo, "Financial Flight Mode · The Flight Path Workbook" (Light), and the page number on the right.
 
-## 9. Other pages (Stage 4b, after approval)
+## 9. Other pages (as built)
 
 All use the same margins, grid and footer.
 
 - **Cover:** full logo, the title "The Flight Path Workbook", the approved line "The Flight Path takes you from Pre-Flight to Flight Mode in twelve steps: budget, save, pay down debt, and invest with a plan." No orange blocks; orange stays in the logo.
-- **Overview flight path:** the 12 steps as numbered points along one path across four labeled stage bands, with thin black hairlines connecting each output to the steps that use it (Section 5 of the tasks document). No labels on the lines.
-- **Gate pages (4):** stage marker, stage name and finish line title (Clarity, Stabilize, Consistency, Ownership), the approved checklist with orange checkboxes, and write in lines.
-- **Back page:** small logo, one line pointing back to the weekly review habit, and the education notice. No new claims.
+- **Overview flight path:** the 12 steps as orange numbered points down one path, grouped under four stage labels, each with its output in Light Italic on the right. Thin black hairlines on the left join each output to the steps that use it (Section 5 of the tasks document). No labels on the lines.
+- **Gate pages (4):** stage marker with that stage's three dots filled, "Stage N gate", the stage name and purpose (Clarity, Stabilize, Consistency, Ownership), the approved finish line checklist with orange checkboxes, and a write in line. The Pre-Flight gate gives each of the five core questions an answer line.
+- **Back page:** the full logo at a small size, the line "Review weekly. Correct one thing at a time. Stay in command.", and the education notice used on the site (financial-guidance.html). No new claims.
 
 ## 10. Page order (planned)
 
-Cover, overview, Steps 1 to 3, Pre-Flight gate, Steps 4 to 6, Turbulence gate, Steps 7 to 9, Cruise Control gate, Steps 10 to 12, Flight Mode gate, back page: 20 pages. The sample shows Step 4 as page 7 under this order.
+Cover, overview, Steps 1 to 3, Pre-Flight gate, Steps 4 to 6, Turbulence gate, Steps 7 to 9, Cruise Control gate, Steps 10 to 12, Flight Mode gate, back page: 19 pages. The sample shows Step 4 as page 7 under this order.
 
-## 11. Validation for Stage 4b
+## 11. Validation for Stage 4b (all passed Dec 11, 2026, except the print test)
 
 - Every page renders on Letter with no overflow (script check).
 - Poppins loads in every weight used (script check).
 - No hyphen or dash in customer copy except "Pre-Flight".
 - Step names, sentences, Done when lines and gate checklists match the method doc word for word.
 - Logos are the official files at original proportions.
-- Print test of one page on a home printer to confirm writing line spacing.
+- Print test of one page on a home printer to confirm writing line spacing. **Not done: needs Mark.**
