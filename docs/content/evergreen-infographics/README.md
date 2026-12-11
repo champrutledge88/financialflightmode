@@ -9,7 +9,7 @@
 
 Ten original Financial Flight Mode infographics in the clean white layout Mark liked in the "FFM Infographics" Google Photos album, rebuilt in FFM brand colors (white #FFFFFF, black #050505, orange #E95C03). The headline font is Oswald, the same one the website uses, and the body font is Inter.
 
-Every card teaches one idea from the approved Flight Path Method (`docs/method/ffm_flight_path_method_v1.md`). The wording uses the approved terms exactly: Pre Flight, Turbulence, Cruise Control, Flight Mode, Warning Light, Control Tower Review.
+Every card teaches one idea from the approved Flight Path Method (`docs/method/ffm_flight_path_method_v1.md`). The wording uses the approved terms exactly: Pre-Flight, Turbulence, Cruise Control, Flight Mode, Warning Light, Control Tower Review.
 
 ## Source note (why these are new designs rather than recolors)
 

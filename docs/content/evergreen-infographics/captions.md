@@ -16,7 +16,7 @@ What must be paid?
 What can I safely spend?
 What should I do next?
 
-If you can answer all five, Pre Flight is complete.
+If you can answer all five, Pre-Flight is complete.
 
 **Instagram**
 Most money stress comes from not knowing, not from the number itself.
@@ -28,7 +28,7 @@ These five questions put you back in command:
 4. What can I safely spend?
 5. What should I do next?
 
-Pre Flight Action: write your answer to question 3 tonight. Every bill, every due date.
+Pre-Flight Action: write your answer to question 3 tonight. Every bill, every due date.
 
 Not sure where you stand? Take the free Flight Plan Scorecard at the link in bio.
 
@@ -56,7 +56,7 @@ Before your next payday, give every dollar a job in this order:
 3. Minimum debt payments
 4. What remains: runway, goals, an extra payment
 
-Pre Flight Action: write your four numbers down before your next paycheck arrives.
+Pre-Flight Action: write your four numbers down before your next paycheck arrives.
 
 ---
 
@@ -83,7 +83,7 @@ Operating: has every due date written down.
 Drifting: tries to fix everything at once, then quits.
 Operating: corrects one thing each week.
 
-Pre Flight Action: pick one row and move it to the operating side this week.
+Pre-Flight Action: pick one row and move it to the operating side this week.
 
 ---
 
@@ -103,7 +103,7 @@ You do not need to cut everything you enjoy. You need to see where money slips o
 
 A $7 daily habit you barely notice adds up to $210 a month and $2,555 a year.
 
-Pre Flight Action: track every purchase for seven days. Name one leak. Cut it.
+Pre-Flight Action: track every purchase for seven days. Name one leak. Cut it.
 
 ---
 
@@ -127,7 +127,7 @@ Start with $500. Then $1,000. Then one month of essentials. Then three to six mo
 
 Your runway exists so a surprise expense does not become new debt.
 
-Pre Flight Action: open a separate savings spot and name it Runway.
+Pre-Flight Action: open a separate savings spot and name it Runway.
 
 ---
 
@@ -153,7 +153,7 @@ Ask three questions:
 
 That is a Control Tower Review.
 
-Pre Flight Action: put fifteen minutes on your calendar this week and name it Control Tower.
+Pre-Flight Action: put fifteen minutes on your calendar this week and name it Control Tower.
 
 ---
 
@@ -174,7 +174,7 @@ List everything you pay once or twice a year. Add it up. Divide by twelve. Plan 
 
 Example: $1,200 a year becomes $100 a month.
 
-Pre Flight Action: write down three expenses that caught you off guard last year.
+Pre-Flight Action: write down three expenses that caught you off guard last year.
 
 ---
 
@@ -194,7 +194,7 @@ Spreading extra money across every debt makes progress hard to see.
 
 Pay every minimum on time. Choose one priority debt. Send your extra payment to it every payday.
 
-Pre Flight Action: list your debts and circle the one you will focus on first.
+Pre-Flight Action: list your debts and circle the one you will focus on first.
 
 ---
 
@@ -211,7 +211,7 @@ Trying to fix everything at once is how most money plans end.
 
 Pilots do not fix every system at once. They find the warning light that matters most, correct it, and keep flying.
 
-Pre Flight Action: name your one warning light. The Flight Plan Scorecard can help you find it.
+Pre-Flight Action: name your one warning light. The Flight Plan Scorecard can help you find it.
 
 ---
 
@@ -221,7 +221,7 @@ Pre Flight Action: name your one warning light. The Flight Plan Scorecard can he
 **X**
 The Flight Path:
 
-Pre Flight: clarity
+Pre-Flight: clarity
 Turbulence: stabilize
 Cruise Control: consistency
 Flight Mode: ownership
@@ -229,11 +229,11 @@ Flight Mode: ownership
 Where are you right now?
 
 **Instagram**
-The Flight Path takes you from Pre Flight to Flight Mode in twelve steps: budget, save, pay down debt, and invest with a plan.
+The Flight Path takes you from Pre-Flight to Flight Mode in twelve steps: budget, save, pay down debt, and invest with a plan.
 
-Pre Flight: clarity
+Pre-Flight: clarity
 Turbulence: stabilize
 Cruise Control: consistency
 Flight Mode: ownership
 
-Pre Flight Action: take the free Flight Plan Scorecard to find your stage. Link in bio.
+Pre-Flight Action: take the free Flight Plan Scorecard to find your stage. Link in bio.

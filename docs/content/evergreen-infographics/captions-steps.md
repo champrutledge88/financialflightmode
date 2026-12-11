@@ -2,21 +2,21 @@
 
 Draft for Mark's review. Publishable copy: no hyphens or dashes. Step names and one sentence explanations come from the approved Flight Path Method (D11) and are used exactly. Images: `png/steps/`.
 
-Suggested use: post the cover first, then one step a week in order. Each card's "Next" line sets up the following post. The cover plus Steps 1 to 3 also work as one Pre Flight carousel.
+Suggested use: post the cover first, then one step a week in order. Each card's "Next" line sets up the following post. The cover plus Steps 1 to 3 also work as one Pre-Flight carousel.
 
 ---
 
-## Cover: Twelve steps from Pre Flight to Flight Mode
+## Cover: Twelve steps from Pre-Flight to Flight Mode
 
 **X**
-The Flight Path takes you from Pre Flight to Flight Mode in twelve steps: budget, save, pay down debt, and invest with a plan.
+The Flight Path takes you from Pre-Flight to Flight Mode in twelve steps: budget, save, pay down debt, and invest with a plan.
 
 One step at a time. Starting this week.
 
 **Instagram**
 Twelve steps. Four stages. One direction.
 
-Pre Flight: clarity
+Pre-Flight: clarity
 Turbulence: stabilize
 Cruise Control: consistency
 Flight Mode: ownership
@@ -73,7 +73,7 @@ A paycheck with a plan goes further than a bigger paycheck without one.
 
 Step 3: Before your next paycheck arrives, give every dollar a job: bills first, then needs, then minimum debt payments, then what remains.
 
-Done when one payday plan is written and followed. That finishes Pre Flight.
+Done when one payday plan is written and followed. That finishes Pre-Flight.
 
 ---
 
@@ -158,7 +158,7 @@ $1,000 handles a surprise. One month of essentials handles a hard month.
 
 Step 8: Grow your savings until it covers one full month of essential expenses.
 
-Pre Flight Action: add up your essentials for one month. That number is your target.
+Pre-Flight Action: add up your essentials for one month. That number is your target.
 
 ---
 
