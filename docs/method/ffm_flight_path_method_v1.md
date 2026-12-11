@@ -259,7 +259,7 @@ Approved work order (D12): 1. G1 and G7 Pre Flight emails. 2. G2 newsletter tags
 | | Founder approves D8 name and D9 sentence | Done (Nov 28 2026) |
 | | Founder approves D10 debt rule and all step wording | Done (Nov 29 2026) |
 | | Gap register agreed and prioritized | Done (Nov 29 2026) |
-| **100%** | 10 tester pilot: each tester can name their stage, their current step, and their next action without help | Not started |
+| **100%** | 10 tester pilot: each tester can name their stage, their current step, and their next action without help | Not started. Kit drafted Dec 8 2026 (`ffm_10_tester_pilot_kit.md`), awaiting Mark |
 
 ---
 
