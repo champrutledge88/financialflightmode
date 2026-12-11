@@ -110,7 +110,7 @@ const getAction = (categoryKey) => actionByCategoryKey[categoryKey];
 
 const getFlagContextNote = (immediatePressure) => {
   if (immediatePressure === "Unexpected bill") {
-    return "You flagged an unexpected bill — your reserves look strong enough to absorb it. If this reflects a bigger recent change, retake this with updated numbers.";
+    return "You flagged an unexpected bill. Check the amount and due date against the cash you have available. If the bill changes the numbers you entered, update them and run the Scorecard again.";
   }
 
   return "You flagged current pressure, but your current scorecard signals do not show an objective fragility signal. If this reflects a bigger recent change, retake this with updated numbers.";
