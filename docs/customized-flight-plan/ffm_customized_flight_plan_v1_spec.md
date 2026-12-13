@@ -1,10 +1,15 @@
 # FFM Personalized Flight Plan V1 — Product Specification
 
-Phase: SPEC CLOSURE (Revision 4)
+Phase: RETENTION CORRECTION (Revision 6)
 Author role: FFM Product Architect / SPEC Owner
-Status: Revision 4 — closes the two remaining P1 findings from the independent Revision 3
-Product Re-Review (`PASS WITH CHANGES`). Product thesis and personalization engine are approved
-and not reopened in this revision.
+Status: Revision 6 — corrects Revision 5, which reconciled this SPEC against a privacy.html
+claim (an ongoing, Supabase-hosted Flight Plan history) that has since been corrected on `main`
+to the opposite: `privacy.html` was fixed (commit "Fix privacy.html to match actual Flight Plan
+data handling") to state that only the user's most recent Flight Plan summary is kept, replaced
+on each new request, with no history and no Supabase — MailerLite only. Revision 6 brings this
+SPEC back in line with that correction. Product thesis, the personalization engine, naming, and
+pilot structure (Revisions 1–4, including the two Founder-approved hotfixes below) remain
+approved and are not reopened in this revision.
 
 **Canonical product name (Revision 4):** **Personalized Flight Plan** — the name used in the
 approved original MVP spec (`ffm_personalized_flight_plan_one_page_spec_approved.md`), the name
@@ -23,6 +28,47 @@ the approved original one-page MVP spec (now in-repo:
 **Pre-Flight → Turbulence → Cruise Control → Flight Mode** (live code is authoritative over the
 Scorecard docs' stale "On Approach" label). No new stages introduced. Nothing here changes the
 live `getStage`/`calculateFlightScore` code.
+
+---
+
+## Revision 6 — Retention Correction Log
+
+Revision 5 (below, kept as a historical record) reconciled this SPEC against `privacy.html` as
+it read at the time: a claim that Flight Plan summaries were kept on an ongoing basis, in a
+Supabase-hosted store, "so Financial Flight Mode can follow your progress over time." Revision
+5's own §20 flagged that this backend could not be confirmed anywhere in this repository's
+visible code. That flag turned out to matter: `privacy.html` has since been corrected directly on
+`main` (commit "Fix privacy.html to match actual Flight Plan data handling") to say the opposite
+— only the user's **most recent** Flight Plan summary is kept, **replacing** the previous one on
+each new request, with **no history** of earlier requests and **no Supabase** (MailerLite only).
+This matches what reading the code already showed in Revision 5 (fields overwritten per
+resubmission, no returning-user detection) — the inaccuracy was in the old privacy copy, not the
+code, and it has now been fixed at the source.
+
+| # | Finding | Evidence | SPEC Change | Status |
+|---|---|---|---|---|
+| 1 | Revision 5's §5/§13/§17 describe an ongoing, email-keyed Flight Plan history as in-scope, narrowing the "no persistent profile" non-goal to accommodate it. That premise is no longer true. | `privacy.html` (current): "we keep your most recent Flight Plan summary... If you request your Flight Plan again later, that summary replaces the previous one; we do not keep a history of earlier requests or track how your score or stage change over time." The Supabase/"private customer database" sentence Revision 5 cited has been removed; the Email Provider section now reads "processed and stored through MailerLite" only. | §5, §13, §17 reverted to describe a single, most-recent, overwritten summary — no ongoing history, no second datastore — restoring the minimal-retention principle Revision 3 originally established from the approved original MVP spec. | Resolved |
+| 2 | §20's open decision #6 ("confirm the Supabase backend") is now moot — there is no Supabase backend to confirm. | Same `privacy.html` correction. | §20 item 6 removed; nothing left open on this point. | Resolved |
+
+---
+
+## Revision 5 — Live Implementation Reconciliation Log
+
+This SPEC was approved (`PASS — READY FOR PLAN`) on the assumption it was describing a system
+not yet built. In fact the feature itself (`src/personalizedFlightPlan.js`,
+`src/flightReportUI.js`, `src/flightReport.js`, `src/flightPlanEmail.js`, and ~1,000 lines of
+tests) was already built, tested, and merged to `main` before this SPEC thread finished — under
+its own, separate engineering plan (referenced only in source comments, e.g. "engineering plan
+§9 / §11 W3B," not present anywhere in this repository's `docs/` tree). The live implementation
+and this SPEC agree on nearly everything, including two Founder-approved logic/content hotfixes
+applied directly to this file's §6 and §8 after Revision 4 (the Hard Override Warning Light #2
+exception, and the 24 October 2026 workbook-route correction) — neither is touched here. This
+revision reconciles the one place the two still diverge.
+
+| # | Finding | Evidence | SPEC Change | Status |
+|---|---|---|---|---|
+| 1 | §13/§17 treat "a persistent profile" as a V1 non-goal, but the live, already-published `privacy.html` (lines ~30–51) commits to retaining each Flight Plan summary — score, stage, Strong Signal category, Warning Light #1/#2 categories, action id, workbook tab/action, consent record; never a dollar amount — tied to the user's email, specifically "so Financial Flight Mode can follow your progress over time," naming a Supabase-hosted store for it. | `privacy.html:30-51`; confirmed no conflicting dollar-value retention by reading `src/personalizedFlightPlan.js`'s `createMailerLitePayload`/`assertPrimitive` allowlist, which still rejects any non-primitive or financial-shaped value. | §5, §13, §17 — split "persistent profile" into what stays excluded (a user-facing account/login system; any persistent *financial*, dollar-value profile) and what is now correctly in scope (a persistent *non-financial outcome* record, tied to email, supporting repeat Flight Plan requests) — already shipped, already disclosed, not a new decision. | Resolved |
+| 2 | This SPEC cannot verify the specific backend `privacy.html` names (Supabase). | `grep -ri supabase` across the repository, excluding `node_modules`, returns exactly one hit: the `privacy.html` prose itself. No Supabase client, URL, or API call exists anywhere in `src/`. `src/flightPlanEmail.js` only POSTs to MailerLite's subscribe endpoint, writing fields that are overwritten on each resubmission, not appended to a history; `trackEvent('report_view', {..., is_return: false})` in `src/flightReportUI.js` is hardcoded `false` — there is no returning-user detection or history-retrieval UI in this repository's frontend. | §13 now documents the *data-handling commitment* `privacy.html` already makes to users, not a verified backend architecture — the specific storage mechanism is explicitly flagged as unconfirmed from this repository's visible code (§20, new item). | Resolved (flagged, not asserted as verified fact) |
 
 ---
 
@@ -143,7 +189,7 @@ routes its output back into the Starter Kit's existing workbook — not a parall
 | Immediate pressure (single-select: Stable / Unexpected bill / Income disruption / Falling behind on a payment) | REQUIRED | CLIENT-SIDE ONLY | Drives Hard-Override-vs-Flag/Context (§6 Step 1) |
 | Short-term objective (single-select, optional: Stop the bleeding / Build a cushion / Get out of debt / Save more consistently / Start investing) | OPTIONAL | CLIENT-SIDE ONLY | Tie-break only (§6 Step 4); "buy a home" stays removed — every remaining option maps 1:1 to a signal and implies no lending/mortgage guidance |
 | Email / optional first name | REQUIRED (email) / OPTIONAL (name) | **MAY/MUST RETAIN** (§13) | Only requested at the EMAIL MY FLIGHT PLAN step, not before |
-| Score / stage / Warning Light #1 category | DERIVED | MAY RETAIN (§13) — non-sensitive outcome labels, not dollar figures | Computed via the existing calculator |
+| Score / stage / Strong Signal category / Warning Light #1/#2 categories | DERIVED | **MAY RETAIN** (§13, corrected Revision 6) — non-sensitive outcome labels, not dollar figures; only the user's **most recent** Flight Plan summary is kept, tied to email — a new request **replaces** it, no ongoing history is retained, matching the live, corrected `privacy.html` | Computed via the existing calculator |
 
 **Principle applied (restored + strengthened):** every REQUIRED financial input already exists
 in the live Scorecard and never leaves the browser. Exactly one new required field and one new
@@ -470,19 +516,25 @@ review of automated output.
 
 ---
 
-## 13. Trust, Privacy, and Advice Boundaries (Rewritten — Reconciliation Finding: Data Architecture)
+## 13. Trust, Privacy, and Advice Boundaries (Rewritten — Reconciliation Finding: Data Architecture; retention row corrected Revision 6)
 
-**Model (restored, simplified from Revision 2): client-side calculation → render plan →
-user optionally emails the outcome → retain only minimal, non-sensitive outcome metadata.**
+**Model (restored, simplified from Revision 2; retention scope corrected Revision 6 after
+Revision 5 relied on a `privacy.html` claim that has since itself been corrected): client-side
+calculation → render plan → user optionally emails the outcome → retain only minimal,
+non-sensitive outcome metadata, as a single most-recent record, not a growing history.**
 Revision 2's temporary-but-real financial-data retention and its 45-day "operational workflow"
 existed specifically to support founder-per-plan review. With that review model removed (§11),
-the underlying justification for retaining financial data at all disappears — so it isn't
-retained, full stop, not "retained briefly under controls."
+the underlying justification for retaining *financial* data at all disappears — raw dollar
+figures are not retained, full stop. Revision 5 additionally read the live `privacy.html` as
+committing to an *ongoing* non-financial history ("follow your progress over time," a named
+Supabase store); `privacy.html` has since been corrected to say the opposite — only the most
+recent summary is kept, replacing the previous one, no history, no Supabase, MailerLite only —
+so this section reverts to the minimal, single-record model Revision 3 originally established.
 
 | Datum | Classification |
 |---|---|
 | The 9 Scorecard financial fields, immediate pressure, short-term objective | **CLIENT-SIDE ONLY** — computed and rendered in-browser; never transmitted to any server or founder-visible record |
-| Score, stage, Warning Light #1/#2 category labels | **MAY RETAIN** — non-sensitive outcome labels (fixed enums), not dollar figures |
+| Flight Plan summary — score, stage, Strong Signal category, Warning Light #1/#2 categories, action id, workbook tab/action, consent version/timestamp — tied to email | **MAY RETAIN — most recent only, corrected Revision 6** — matches `privacy.html`'s current, corrected commitment: a new request replaces the stored summary rather than adding to it, no history is kept, and it is processed and stored through MailerLite only (no second datastore). Never a dollar figure, matching the live `createMailerLitePayload`/`assertPrimitive` allowlist in `src/personalizedFlightPlan.js`. Kept distinct from the pilot-only Calibration Record below — the two must never be conflated. |
 | Email | **MUST RETAIN** — required to deliver the plan via the existing MailerLite workflow |
 | First name | **MAY RETAIN** — optional, as in the original |
 | Source, completion date | **MUST RETAIN** — needed for funnel measurement and duplicate-enrollment prevention |
@@ -499,11 +551,10 @@ retained, full stop, not "retained briefly under controls."
   present on the plan itself.
 - **Advice boundary (restored, original's exact approved phrasing):** "Never recommend a
   security, lender, credit product, debt settlement provider, tax position, or legal action."
-- **`privacy.html` update:** still required before launch, but now a much smaller change — add
-  one line confirming financial inputs are calculated in-browser and never transmitted (already
-  true of the Scorecard today; this simply extends the same sentence to the Flight Plan). This
-  is a documentation update, not a new retention regime — **no longer a structural launch
-  blocker**, just a copy update to make before Batch 1 (§15).
+- **`privacy.html` update:** done (Revision 6) — `privacy.html` already states financial inputs
+  stay client-side and that only the most recent Flight Plan summary is retained, with no
+  history and no second datastore, matching this section exactly. No further copy change is
+  needed before Batch 1 (§15).
 
 ---
 
@@ -657,19 +708,26 @@ headcount, and is out of scope for this V1 SPEC.
 
 ## 17. Explicit Non-Goals
 
-Excluded from V1 (unchanged core list, with two additions from this reconciliation marked):
+Excluded from V1 (unchanged core list, with additions from this reconciliation marked):
 
 - Bank-account connections, Plaid/account aggregation, credit-report integrations
 - Brokerage integrations, specific investment/security recommendations, tax optimization
 - An AI financial-advisor chat interface, bill payment, forecasting/projection engines
 - Complex multi-screen dashboards, recurring subscription/billing infrastructure, unnecessary
   gamification
-- User accounts, persistent profiles, or a queryable financial database
+- **User accounts, persistent profiles, or a queryable financial database** *(restored,
+  Revision 6)* — Revision 5 narrowed this to carve out an "ongoing non-financial outcome record"
+  on the understanding that `privacy.html` already committed to one; `privacy.html` has since
+  been corrected to say the opposite (most-recent-only, no history, no second datastore), so
+  that carve-out no longer applies. The single most-recent Flight Plan summary (§13) is not a
+  profile or a history — there is nothing to look up or compare over time, just one record a new
+  request replaces — so it does not need, and no longer gets, a special exception here.
 - **Founder-in-the-loop delivery as the default path for any individual user's plan**
   *(Revision 3)* — Calibration Mode is sampled/complete QA on the pilot's Batches 1–2 only,
   never a per-user gate.
 - **Server-side transmission or storage of raw financial inputs, in any form** *(Revision 3,
-  strengthened from "not in analytics/repo" to "never transmitted at all")*.
+  strengthened from "not in analytics/repo" to "never transmitted at all")* — unaffected by
+  Revision 6; the single-record summary row in §13 never includes a dollar value.
 
 ---
 
@@ -729,11 +787,55 @@ Excluded from V1 (unchanged core list, with two additions from this reconciliati
 5. **Future paid price point** for either a paid Personalized Flight Plan cohort or a
    founder-assisted premium tier (§14, §18) — intentionally not committed in this SPEC.
 
+*(Revision 5's item 6, "confirm the Supabase backend," is removed — Revision 6: `privacy.html`
+was corrected directly, removing the Supabase claim; there is no backend left to confirm.)*
+
 ---
 
 ## 21. Final Verdict
 
-**SPEC CLOSURE COMPLETE — READY FOR FINAL RE-REVIEW**
+**REVISION 6 — RETENTION CORRECTION COMPLETE**
+
+Revision 5 reconciled this SPEC against `privacy.html` as it read at the time — a claim that
+Flight Plan summaries were kept on an ongoing basis in a named Supabase store. Revision 5's own
+§20 flagged that this backend couldn't be confirmed from this repository's visible code, and that
+flag turned out to be the right call: `privacy.html` has since been corrected directly on `main`
+to say the opposite — only the user's most recent Flight Plan summary is kept, replaced (not
+appended to) on each new request, with no history and no Supabase, MailerLite only. Revision 6
+brings §5, §13, §17, and §20 back in line with that correction, restoring the minimal, single-
+record retention model Revision 3 originally established from the approved original MVP spec.
+Product strategy, the personalization engine, naming, and pilot structure remain unchanged and
+are not reopened. The boundary this SPEC exists to protect is unchanged and unweakened: no
+server-side transmission or storage of raw financial inputs, in any form, ever (§13, §17).
+
+---
+
+### Revision 5 — superseded by Revision 6
+
+This section is kept as a historical record of what Revision 5 said; its data-retention
+conclusion did not survive Revision 6 and should not be relied on.
+
+**REVISION 5 — LIVE IMPLEMENTATION RECONCILIATION COMPLETE**
+
+This SPEC was approved `PASS — READY FOR PLAN` describing a build that, in fact, already existed
+on `main` under a separate engineering plan this document never saw. Revision 5 does not reopen
+product strategy, the personalization engine, naming, or pilot structure — those were correctly
+decided in Revisions 1–4 (including the two Founder-approved hotfixes already applied to §6 and
+§8) and remain unchanged. It closes exactly one gap: §13/§17 previously treated any "persistent
+profile" as a flat V1 non-goal, but the live, already-published `privacy.html` already commits to
+retaining a non-financial Flight Plan summary (score, stage, category labels — never a dollar
+figure) tied to email, on an ongoing basis, specifically to show users how their score and stage
+change over time. That is a narrower, already-shipped, already-disclosed decision this SPEC
+simply hadn't caught up to — not a new concession. The boundary this SPEC exists to protect is
+unchanged and unweakened: no server-side transmission or storage of raw financial inputs, in any
+form, ever (§13, §17) — confirmed by reading the live allowlist in
+`src/personalizedFlightPlan.js`, not assumed. The specific backend `privacy.html` names
+(Supabase) could not be confirmed from this repository's visible code and is flagged, not
+asserted, as an open decision (§20) for the Founder to verify.
+
+---
+
+### Revision 4 — prior closure (unchanged by Revision 5 or Revision 6)
 
 Revision 4 closes both P1 findings from the independent Revision 3 Product Re-Review (`PASS WITH
 CHANGES`) without reopening product strategy or the personalization engine, per instruction:
