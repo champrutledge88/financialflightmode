@@ -199,7 +199,7 @@ Founder, Financial Flight Mode
 
 ## Open items for Mark
 
-1. **Signup link: still to confirm.** The email 5 button keeps the existing share link for the "FFM Control Tower Briefing Opt In" form (`preview.mailerlite.io/forms/2411474/194250713140823755/share`). That is the right form. Mark to click it once and confirm that it signs people up.
+1. **Signup link: confirmed by Mark (Dec 13 2026).** The email 5 button keeps the existing share link for the "FFM Control Tower Briefing Opt In" form (`preview.mailerlite.io/forms/2411474/194250713140823755/share`). That is the right form. Mark confirmed it works.
 2. **Weekly Review: decided (Mark, Nov 29 2026).** Email 5 points to Step 4 as its one move and keeps the Weekly Review as a single closing line. The full Weekly Review lesson stays in the Cruise Control sequence (G5).
 3. **Step 4 manual for now: decided (Mark, Nov 29 2026).** Email 5 uses a manual seven day audit in the MONTHLY BUDGET tab. **Update Dec 8 2026 (Mark approved):** Email 5 now also links to the free 7 Day Spending Leak Audit (`/leak-audit.html`) in one line after the Step 4 paragraph.
 4. **People already in the sequence: decided (Mark, Nov 29 2026).** Update the live sequence; people partway through receive the new copy for their remaining emails.
@@ -208,7 +208,7 @@ Founder, Financial Flight Mode
 
 - [x] Update subject, preheader, and body for all five emails in MailerLite (Nov 29 2026)
 - [x] Change button color to #E95C03 with black text on all five emails, including email 4's teal button
-- [ ] Confirm the email 5 signup link works (Mark)
+- [x] Confirm the email 5 signup link works (Mark, Dec 13 2026)
 - [ ] Send a test of each email and check it on a phone
 - [x] Confirm the automation is active again (verified Nov 29 2026; trigger not changed)
 
