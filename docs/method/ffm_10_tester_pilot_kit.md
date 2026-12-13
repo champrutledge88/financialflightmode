@@ -1,6 +1,6 @@
 # FFM 10 Tester Pilot Kit
 
-**Status:** Draft for Mark's review. Nothing has been sent and no tester has been contacted.
+**Status:** Approved by Mark on December 13, 2026 (decisions 1 to 4 in Section 7). No tester contacted yet.
 **Date:** December 8, 2026
 **Closes:** the last row of Section 10 in `docs/method/ffm_flight_path_method_v1.md`: "each tester can name their stage, their current step, and their next action without help."
 **Also tests:** the Scorecard note in Section 4 (does the Scorecard stage match where the person really is?).
@@ -22,7 +22,7 @@ Customer facing text in this kit (the recruitment messages and everything the in
 
 "Correct" means it matches the stage and step from the finish line check in Section 5, not what the tester hopes is true.
 
-**Bar, as the method is written:** all 10 testers pass all three questions. See decision 1 below.
+**Bar (decided Dec 13 2026):** the goal is all 10 testers passing all three questions. Every miss is a fix to make and retest. The pilot is done once the last three testers in a row pass after the fixes.
 
 ---
 
@@ -35,11 +35,11 @@ Customer facing text in this kit (the recruitment messages and everything the in
 
 ---
 
-## 3. Recruitment messages (draft, not sent)
+## 3. Recruitment messages (approved Dec 13 2026)
 
 ### 3a. Personal text or DM (people Mark knows)
 
-> Hey [first name], I am testing something I built called Financial Flight Mode. It is a simple way to see where you stand with money and what to do next. Would you try it for a week and then do a 20 minute call with me? You would take a free Scorecard, open the Starter Kit, and tell me honestly what made sense and what did not. No sales pitch, and I will never ask for account numbers or balances. Want in?
+> Hey [first name], I am testing something I built called Financial Flight Mode. It is a simple way to see where you stand with money and what to do next. Would you try it for a week and then do a 20 minute call with me? You would take a free Scorecard, open the Starter Kit, and tell me honestly what made sense and what did not. No sales pitch, and I will never ask for account numbers or balances. As a thank you, you get an early look at the Personalized Flight Plan, a one page plan built from your own numbers. Want in?
 
 ### 3b. Email to subscribers who finished Pre Flight
 
@@ -54,12 +54,14 @@ Customer facing text in this kit (the recruitment messages and everything the in
 >
 > I will never ask for account numbers or balances. Every question is about how the system felt to use, not about how much money you have.
 >
+> As a thank you, you get an early look at the Personalized Flight Plan, a one page plan built from your own numbers.
+>
 > If you are open to it, reply to this email with a good day and time.
 >
 > Mark
 > Founder, Financial Flight Mode
 
-Sending 3b is a live send to subscribers. It needs Mark's approval (decision 3).
+Sending 3b is a live send to subscribers. Approved by Mark on December 13, 2026 (decision 3).
 
 ---
 
@@ -191,9 +193,9 @@ Copy the header row below into a private Google Sheet. **Do not commit the fille
 
 ---
 
-## 7. Decisions for Mark
+## 7. Decisions (Mark, December 13 2026)
 
-1. **Pass bar.** The method says *each* tester (10 of 10). Option: keep 10 of 10, treating every miss as a fix to make and retest. Option: accept 8 of 10 with no repeated failure pattern. Recommendation: keep 10 of 10 as the goal, but treat the pilot as done once the last three testers in a row pass after the fixes.
-2. **Thank you for testers.** None is promised in the messages above. If Mark wants one (for example, an early look at the Personalized Flight Plan), add a line to 3a and 3b before sending.
-3. **Send 3b to subscribers.** This is a live send and needs approval. It can go as a one off MailerLite campaign to subscribers who completed onboarding.
-4. **Where the tracker lives.** Recommendation: a private Google Sheet in Mark's Drive. Claude can create the blank sheet on request.
+1. **Pass bar: decided.** Goal is 10 of 10. The pilot is done once the last three testers in a row pass after fixes. The tracker's Summary tab checks this.
+2. **Thank you for testers: decided.** An early look at the Personalized Flight Plan. The line is in 3a and 3b. No price or free plan is promised.
+3. **Send 3b to subscribers: approved.** A one off MailerLite campaign to subscribers who completed Pre Flight onboarding.
+4. **Tracker: done.** A private Google Sheet in Mark's Drive, "FFM 10 Tester Pilot Tracker (PRIVATE)", with a Tracker tab and a Summary tab.
