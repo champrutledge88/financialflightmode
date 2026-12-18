@@ -55,7 +55,17 @@ export function renderFlightReport(result, { example = false, inputBreakdown = n
     ${example ? '' : '<nav class="report-quick-links" aria-label="Flight Report shortcuts"><a href="#report-next-move">Your next move</a><a href="#report-checkpoint">Save your report</a></nav>'}
     <div class="report-top"><div class="report-score"><p>Financial Flight Score</p><div class="report-ring" style="--score:${report.score}"><strong data-report-score>${report.score}</strong><span>out of 100</span></div><h3 class="report-stage">${escape(report.stage.name)}</h3><p>${escape(report.summary)}</p><p>An educational signal based on your estimates.${report.debtAssessmentLimited ? ' Debt assessment limited.' : ''}</p>${report.stageNote ? `<p>${escape(report.stageNote)}</p>` : ''}</div>
     </div>
-    <article class="one-move" id="report-next-move"><p class="eyebrow">Your Next 7 Days · ${escape(report.plan.warningLights[0] || 'Ownership Mindset')}</p><h3>${escape(report.oneMove.text)}</h3><p><strong>Why this comes first:</strong> ${escape(report.reason)}</p>${report.oneMove.followLine ? `<p>${escape(report.oneMove.followLine)}</p>` : ''}<p>Starter Kit section: <strong>${escape(report.oneMove.starterSection)}</strong></p></article>
+    <article class="one-move" id="report-next-move">
+      <p class="eyebrow">Your Next 7 Days · ${escape(report.plan.warningLights[0] || 'Ownership Mindset')}</p>
+      <h3>${escape(report.oneMove.text)}</h3>
+      <p><strong>Why this comes first:</strong> ${escape(report.reason)}</p>
+      ${report.oneMove.followLine ? `<p>${escape(report.oneMove.followLine)}</p>` : ''}
+      <p>Starter Kit section: <strong>${escape(report.oneMove.starterSection)}</strong></p>
+      ${example ? '' : `<div class="report-kit-handoff">
+        <a class="report-kit-link" href="#flight-briefing-form" aria-describedby="report-kit-note">Get the free Starter Kit</a>
+        <p id="report-kit-note">Optional email signup. Includes the workbook and five Pre-Flight emails over ten days. Your report stays here.</p>
+      </div>`}
+    </article>
     ${example ? '' : `<article class="report-card plan-email" id="report-email-plan"><p class="eyebrow">Keep your plan</p><h3>Email my Flight Plan</h3><p>Get your score, stage, and next three moves in your inbox so your plan is there when payday comes. We send your plan steps only. Your dollar amounts stay on this device.</p>
     <form class="lead-form plan-email-form" data-plan-email-form novalidate><label for="planEmail">Your email address</label><input id="planEmail" name="planEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
     <label class="plan-consent"><input type="checkbox" name="planConsent" required /> <span>${escape(FLIGHT_PLAN_CONSENT_TEXT)}</span></label>
