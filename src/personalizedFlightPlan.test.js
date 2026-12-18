@@ -370,7 +370,7 @@ test("SPEC AC7: a gap above 0.10 selects the single weakest candidate without ob
   assert.equal(plan.warningLights[0].category, "Cash Flow Control");
 });
 
-test("SPEC AC8: Pre-Flight and Turbulence suppress Wealth Fuel from both Warning Light slots", () => {
+test("SPEC AC8: Pre Flight and Turbulence suppress Wealth Fuel from both Warning Light slots", () => {
   for (const stageKey of ["preflight", "turbulence"]) {
     const plan = generatePersonalizedFlightPlan({
       derivedContext: syntheticContext({
