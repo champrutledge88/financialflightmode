@@ -8,7 +8,8 @@
     "test:refinements": "node scripts/verify-scorecard-refinements.mjs",
     "test:pagination": "node scripts/verify-report-pagination.mjs",
     "test:devices": "node scripts/verify-device-proof.mjs",
-    "test:share": "node scripts/verify-share-and-proof.mjs"
+    "test:share": "node scripts/verify-share-and-proof.mjs",
+    "test:pages": "node scripts/verify-public-pages.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

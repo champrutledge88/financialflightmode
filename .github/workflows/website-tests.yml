@@ -95,6 +95,8 @@ jobs:
         env:
           SCORECARD_EVIDENCE_DIR: test-results/device-proof
           FFM_REQUIRE_WEBKIT: '1'
+      - name: Check every public page for accessibility and sideways scroll
+        run: npm run test:pages
       - name: Check scorecard interactions in WebKit
         run: npm run test:refinements
         env:
