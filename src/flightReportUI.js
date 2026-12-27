@@ -87,6 +87,15 @@ export function renderFlightReport(result, { example = false, inputBreakdown = n
 
     ${report.breakdown ? `<article class="report-card"><h3>Your categories and accounts</h3>${[['needs','Monthly needs'],['wants','Monthly wants'],['investments','Current investments'],['cashAccounts','Cash accounts for reference only']].map(([key,title]) => report.breakdown[key].length ? `<h4>${title}</h4><dl class="report-readouts">${report.breakdown[key].map(row=>`<div><dt>${escape(row.label)}</dt><dd>${money(row.amount)}</dd></div>`).join('')}</dl>` : '').join('')}<p>Cash accounts listed here are excluded from investing and are not added to your Step 7 emergency balance.</p></article>` : ''}
     </details>${example ? '' : ratingSectionHTML()}<p class="report-footer">Education only. This score is a planning signal. Your numbers were not stored.</p>`;
+  // Only send a stage and teaching focus to the on-page lesson, never answers or amounts.
+  if (document.getElementById('academy')) {
+    node.dataset.studyStage = report.stage.key;
+    node.dataset.studyFocus = report.paycheckMix.overBy > 0 ? 'Budget gap'
+      : report.paycheckMix.unassigned === 0 ? 'Fully assigned'
+      : report.plan.warningLights[0] || 'Ownership Mindset';
+    node.dataset.studySource = example ? 'example' : 'result';
+    node.dispatchEvent(new Event('ffm-study', { bubbles: true }));
+  }
   if (!example) {
     const details = node.querySelector('#report-full-details');
     const viewReport = node.querySelector('[data-view-report]');
