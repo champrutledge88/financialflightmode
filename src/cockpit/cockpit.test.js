@@ -364,6 +364,21 @@ test("reports: category month comparison, living costs, subscriptions, and year 
   assert.equal(september.categories[0].change, 0);
   assert.ok(Math.abs(september.categories.reduce((sum, item) => sum + item.share, 0) - 1) < 1e-9);
 
+  const { defaultReportMonth } = await import("./planning.js");
+  assert.equal(defaultReportMonth(["2026-08", "2026-09", "2026-10"], TODAY), "2026-09", "opens on the last full month");
+  assert.equal(defaultReportMonth(["2026-08", "2026-09"], TODAY), "2026-09");
+  assert.equal(defaultReportMonth(["2026-10"], TODAY), "2026-10", "falls back to the only month there is");
+  assert.equal(defaultReportMonth([], TODAY), null);
+
+  const october = spendingByCategoryForMonth(transactions, "2026-10", TODAY);
+  assert.equal(october.partial, true);
+  assert.equal(october.throughDay, 24);
+  const septemberToDate = transactions
+    .filter((transaction) => transaction.date >= "2026-09-01" && transaction.date <= "2026-09-24" && isSpending(transaction))
+    .reduce((total, transaction) => total - transaction.amount, 0);
+  assert.equal(october.priorTotal, septemberToDate, "an unfinished month is compared with the same days of the prior month");
+  assert.equal(spendingByCategoryForMonth(transactions, "2026-09", TODAY).partial, false);
+
   const living = livingCosts(insights.months, TODAY);
   assert.ok(living.categories.some((item) => item.name === "Housing" && item.monthly === 145000));
   assert.ok(!living.categories.some((item) => ["Dining", "Coffee", "Shopping"].includes(item.name)));

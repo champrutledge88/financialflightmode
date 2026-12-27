@@ -23,7 +23,7 @@ import {
 import { ICONS, medalBadge } from "./icons.js";
 import { buildInsights } from "./insights.js";
 import { evaluateMedals, medalCount, newlyEarned, reviewStreak, weekIndex } from "./medals.js";
-import { REPORTS, budgetStatus, budgetsKeptLastMonth, goalProjection, incomeVsExpense, livingCosts, spendingByCategoryForMonth, subscriptionInsights, suggestBudgets, yearEndProjection } from "./planning.js";
+import { REPORTS, budgetStatus, defaultReportMonth, budgetsKeptLastMonth, goalProjection, incomeVsExpense, livingCosts, spendingByCategoryForMonth, subscriptionInsights, suggestBudgets, yearEndProjection } from "./planning.js";
 import { buildSampleStatement, buildTestCsv } from "./sampleData.js";
 import { createStore, emptyState, exportBackup, importBackup, mergeImport, removeAccount, withCategories } from "./store.js";
 
@@ -1111,15 +1111,18 @@ const changeBadge = (change, { goodWhenDown = true } = {}) => {
 
 const reportCategories = () => {
   const keys = derived.insights.months.map((month) => month.key);
-  const key = keys.includes(view.reportMonth) ? view.reportMonth : keys.at(-1);
+  const key = keys.includes(view.reportMonth) ? view.reportMonth : defaultReportMonth(keys, today());
   view.reportMonth = key;
-  const data = spendingByCategoryForMonth(derived.transactions, key);
+  const data = spendingByCategoryForMonth(derived.transactions, key, today());
+  const priorLabel = monthLabel(shiftMonthKey(key, -1));
+  const comparison = data.partial ? `the first ${plural(data.throughDay, "day")} of ${priorLabel}` : priorLabel;
   const slices = foldSlices(data.categories.map((item) => ({ name: item.name, value: item.total, color: item.color })));
   return `${sheetHeader("Spending by Category")}
     <div class="segmented month-scroller">${keys.slice(-6).map((month) => `<button type="button" class="${month === key ? "selected" : ""}" data-action="report-month" data-month="${month}">${monthLabel(month)}</button>`).join("")}</div>
     <div class="glass glass-donut-card" style="--blob-a:${data.categories[0]?.color ?? "var(--accent)"};--blob-b:${data.categories[1]?.color ?? "var(--accent)"}">
-      ${donutStage(slices, `<span class="donut-center-value">${compactMoney(data.total)}</span><span class="donut-center-label">${longMonthLabel(key)}</span>`)}
-      <p class="chart-note center">${data.change === null ? "No prior month to compare." : `${changeBadge(data.change)} vs ${monthLabel(shiftMonthKey(key, -1))}`}</p>
+      ${donutStage(slices, `<span class="donut-center-value">${compactMoney(data.total)}</span><span class="donut-center-label">${data.partial ? `${monthLabel(key)} so far` : longMonthLabel(key)}</span>`)}
+      <p class="chart-note center">${data.change === null ? "No prior month to compare." : `${changeBadge(data.change)} vs ${comparison}`}</p>
+      ${data.partial ? `<p class="chart-note center">Month in progress. Totals cover ${plural(data.throughDay, "day")}.</p>` : ""}
     </div>
     ${list(data.categories.map((item) => row({ leading: categoryDot(item.name), title: escapeHtml(item.name), subtitle: `${percent(item.share)} of spending`, trailing: `${money(item.total)}${changeBadge(item.change)}`, action: "category", data: `data-name="${escapeHtml(item.name)}"` })))}`;
 };

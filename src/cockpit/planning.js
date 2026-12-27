@@ -126,20 +126,37 @@ export const goalProjection = (goal, { monthlyMargin = 0, today }) => {
 
 // ---------- Reports ----------
 
-export const spendingByCategoryForMonth = (transactions, key) => {
+// The report opens on the last full month. A month that has only just started would show a
+// handful of days against a whole prior month, which reads as a large and false drop.
+export const defaultReportMonth = (keys, today) => {
+  if (!keys.length) return null;
+  const last = keys.at(-1);
+  if (today && last === monthKey(today) && keys.length > 1) return keys.at(-2);
+  return last;
+};
+
+export const spendingByCategoryForMonth = (transactions, key, today) => {
   const previous = shiftMonth(key, -1);
+  // When the chosen month is still in progress, compare it with the same days of the prior
+  // month so the change reflects pace rather than an unfinished month.
+  const partial = Boolean(today) && key === monthKey(today);
+  const throughDay = partial ? Number(today.slice(8, 10)) : null;
   const totals = {};
   const prior = {};
   for (const transaction of transactions) {
     if (!isSpending(transaction)) continue;
     const month = monthKey(transaction.date);
     if (month === key) totals[transaction.category] = (totals[transaction.category] ?? 0) - transaction.amount;
-    if (month === previous) prior[transaction.category] = (prior[transaction.category] ?? 0) - transaction.amount;
+    if (month === previous && (!partial || Number(transaction.date.slice(8, 10)) <= throughDay)) {
+      prior[transaction.category] = (prior[transaction.category] ?? 0) - transaction.amount;
+    }
   }
   const total = sum(Object.values(totals));
   const priorTotal = sum(Object.values(prior));
   return {
     key,
+    partial,
+    throughDay,
     total,
     priorTotal,
     change: priorTotal ? total / priorTotal - 1 : null,
