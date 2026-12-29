@@ -218,6 +218,7 @@ input {
 
 .hero-copy {
   max-width: 820px;
+  min-width: 0;
 }
 
 .badge-row {
@@ -432,6 +433,11 @@ h1 span {
   margin: 30px auto 0;
   max-width: 1500px;
   padding: 30px 32px;
+}
+
+.starter-kit-strip > *,
+.email-section > * {
+  min-width: 0;
 }
 
 .starter-kit-strip h2 {
@@ -1352,7 +1358,7 @@ h1 span {
 }
 
 .briefing-card span {
-  color: var(--orange);
+  color: var(--black);
   font-weight: 900;
   text-transform: uppercase;
 }
@@ -1457,6 +1463,7 @@ h1 span {
   color: var(--black);
   display: grid;
   gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
   padding: 24px;
 }
 
@@ -1780,6 +1787,7 @@ h1 span {
   border-radius: 8px;
   margin: 0 auto;
   max-width: 980px;
+  min-width: 0;
   padding: clamp(34px, 7vw, 72px);
 }
 
@@ -1793,6 +1801,12 @@ h1 span {
   font-size: 1.1rem;
   line-height: 1.7;
   max-width: 680px;
+}
+
+@media (max-width: 760px) {
+  .thank-you-page { padding: 120px 18px 56px; }
+  .thank-you-card { padding: 30px 22px; }
+  .thank-you-card h1 { font-size: clamp(2.6rem, 13vw, 4rem); }
 }
 
 .site-footer {
@@ -2318,3 +2332,9 @@ h1 span {
 .report-testimonial figcaption { font-weight: 700; }
 .hero-proof { margin: 10px 0 0; font-weight: 700; color: #e95c03; }
 .share-arrival { margin: 0 0 12px; font-weight: 700; color: #e95c03; }
+
+/* Small phones: keep the long headline word and the long button label inside the screen. */
+@media (max-width: 480px) {
+  .hero-section:not(.v3-hero) .hero-copy h1 { font-size: 13.2vw; }
+  .lead-form button { white-space: normal; }
+}
