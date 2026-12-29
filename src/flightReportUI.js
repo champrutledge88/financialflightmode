@@ -28,7 +28,7 @@ function wirePlanEmailForm(form, report) {
       .then(() => {
         trackEvent('personalized_plan_email_success', { stage, score_range: scoreRange });
         form.reset();
-        status.textContent = 'Sent. Check your inbox for your Flight Plan. If you do not see it in a few minutes, check your spam or promotions folder.';
+        status.textContent = 'Almost there. Check your inbox for an email from Financial Flight Mode and confirm your address. We will send your Flight Plan right after. If you do not see it in a few minutes, check your spam or promotions folder.';
       })
       .catch(error => {
         trackEvent('personalized_plan_email_error', { stage, score_range: scoreRange, error_type: error.name === 'AbortError' ? 'timeout' : 'provider_error' });
