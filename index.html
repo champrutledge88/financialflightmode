@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="money-story">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -64,22 +64,45 @@
     <link rel="preload" as="image" href="/assets/runway-cockpit-hero-optimized.jpg" media="(min-width: 761px)" fetchpriority="high" />
     <link rel="stylesheet" href="/src/styles.css?v=grade-a-2" />
       <link rel="stylesheet" href="/src/flight-notes.css" />
-    <link rel="stylesheet" href="/src/landing.css?v=grade-a-1" />
+    <link rel="stylesheet" href="/src/landing.css?v=free-1" />
   </head>
   <body class="landing-v3">
     <a class="skip-link" href="#top">Skip to main content</a>
     <header class="site-header landing-header v3-top" aria-label="Financial Flight Mode header">
       <a class="v3-brand" href="#top" aria-label="Financial Flight Mode home"><picture><source srcset="/assets/logos/ffm-full-logo-280.webp" type="image/webp" /><img src="/assets/logos/ffm-full-logo-280.png" alt="Financial Flight Mode" width="77" height="69" /></picture></a>
       <nav class="v3-nav" aria-label="Page actions">
+        <a class="ms-nav" href="#academy" hidden>Flight Academy</a>
         <a class="v3-how-link" href="#how-it-works">How it works</a>
         <a class="header-cta v3-primary" href="#scorecard">Start Free Check</a>
       </nav>
     </header>
 
     <main id="top">
-      <section class="hero-section v3-hero"><p class="v3-eyebrow">STOP DRIFTING. START FLYING.</p><h1>Your numbers.<br>A clearer picture.<br><em>One practical next move.</em></h1><p class="v3-intro">Use estimates to start. Refine your answers anytime.</p><div class="v3-actions"><a class="v3-primary" href="#scorecard">Run My Free Pre-Flight Check <span aria-hidden="true">↗</span></a></div>
+      <section class="hero-section v3-hero"><p class="v3-eyebrow">STOP DRIFTING. START FLYING.</p><h1>Your numbers.<br>A clearer picture.<br><em>One practical next move.</em></h1><p class="v3-intro">See how a $4,800 month works, or start with your own numbers.</p><div class="v3-actions"><a class="v3-primary" href="#scorecard">Run My Free Pre-Flight Check <span aria-hidden="true">↗</span></a><a href="#example-budget" hidden class="ms-tour">Follow the money <span aria-hidden="true">↓</span></a></div>
 
 </section>
+
+      <nav class="ms-map" aria-label="Explore the money example" hidden>
+        <a href="#example-budget">Budget</a><a href="#example-savings">Savings</a><a href="#payday">Payday</a><a href="#academy">Academy</a><a href="#path">Next steps</a>
+      </nav>
+      <section class="ms-chapter ms-first" id="example-budget" aria-labelledby="ms-budget-heading" hidden>
+        <div class="ms-wrap">
+          <div class="ms-intro">
+            <p class="ms-label">01 <span></span> Example budget</p>
+            <h2 id="ms-budget-heading">Where did the <br><em>$4,800</em> go?</h2>
+            <p>Meet a household bringing home $4,800 a month. After bills, spending, savings and extra debt payments, <strong>$650 still needs a job.</strong></p>
+            <a class="ms-text" href="#example-savings">Try a monthly transfer <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="ms-flow">
+            <div class="ms-chart-title"><span>Net pay · $4,800</span><span>Choose a category</span></div>
+            <div class="ms-split">
+              <svg viewBox="0 0 360 340" preserveAspectRatio="none" aria-hidden="true" focusable="false" class="ms-ribbons"></svg>
+              <div class="ms-choices" role="group" aria-label="Where the example income goes"></div>
+            </div>
+            <div class="ms-explain" aria-live="polite" aria-atomic="true"></div>
+          </div>
+        </div>
+      </section>
 
       <section class="walkthrough-section" aria-label="Financial Cockpit walkthrough">
         <details class="cockpit-walkthrough" id="cockpit-walkthrough">
@@ -204,7 +227,155 @@
 <div class="v3-report-wrap" role="region" aria-label="Illustrative example report, not your personal result"><p class="v3-example">A clearer picture. A next step you can use.</p><div class="v3-report"><div class="v3-report-head"><div><div class="v3-report-title">Your Pre-Flight Report</div><div class="v3-report-kicker">FINANCIAL FLIGHT MODE</div></div><span class="v3-pill">EXAMPLE REPORT</span></div><div class="v3-report-main"><div class="v3-score-area"><div class="v3-ring"><div class="v3-ring-in"><strong>69</strong><small>OUT OF 100</small></div></div><div class="v3-score-copy"><h3>Turbulence</h3><p>Your income covers your plan with $650 available to assign.</p></div></div><div class="v3-stats"><div class="v3-stat"><span>MONTHLY MONEY<br>REMAINING</span><strong>$650</strong></div><div class="v3-stat"><span>YOUR PRIORITY</span><strong>Emergency Runway</strong></div><div class="v3-next"><div class="v3-check" aria-hidden="true">✓</div><p><b>Your next move</b><br>Move $75 of unassigned cash into savings on payday.</p></div></div></div></div></div>
       </section>
 
+      <section class="ms-chapter ms-savings" id="example-savings" aria-labelledby="ms-save-heading" hidden>
+        <div class="ms-wrap">
+          <div class="ms-intro">
+            <p class="ms-label">02 <span></span> Try the next move</p>
+            <h2 id="ms-save-heading">Give that <em>$650</em> a job.</h2>
+            <p>What if the household saved part of that $650 every month? Move the slider or try a different amount.</p>
+            <label class="ms-amount" for="ms-amount">Monthly transfer <output id="ms-payment" for="ms-amount">$75</output></label>
+            <input type="range" id="ms-amount" min="0" max="250" step="25" value="75" aria-describedby="ms-left">
+            <div class="ms-ticks" aria-hidden="true"><span>$0</span><span>$250</span></div>
+            <div class="ms-presets" role="group" aria-label="Example monthly transfer"><button type="button">$75</button><button type="button">$150</button><button type="button">$250</button></div>
+            <p id="ms-left"></p>
+            <div class="ms-links">
+              <a class="ms-text" href="#example-goal">See the emergency fund <span aria-hidden="true">↓</span></a>
+              <button type="button" class="ms-reset">Reset to $75</button>
+            </div>
+          </div>
+          <figure class="ms-trend" aria-labelledby="ms-projection">
+            <figcaption class="ms-chart-title" id="ms-projection">New savings over one year</figcaption>
+            <div class="ms-annual"><strong id="ms-total">$900</strong> <span>after 12 months</span></div>
+            <div class="ms-plot" aria-hidden="true">
+              <div class="ms-y"></div>
+              <div class="ms-bars"></div>
+              <div class="ms-x"></div>
+            </div>
+            <p class="ms-assume">Illustration only. Equal monthly deposits, with no interest or withdrawals.</p>
+          </figure>
+        </div>
+      </section>
+
       <section class="v3-how" id="how-it-works" aria-label="How it works"><h2>Clarity in three steps.</h2><p>A simple starting point. No perfect budget required.</p><div class="v3-steps"><div class="v3-step"><div class="v3-num">01</div><h3>Enter your numbers</h3><p>Start with your income, spending, debt and savings.</p></div><div class="v3-step"><div class="v3-num">02</div><h3>See where you stand</h3><p>Review your score, financial stage and priority warning lights.</p></div><div class="v3-step"><div class="v3-num">03</div><h3>Choose your next move</h3><p>Use your report to take one action. Save it and revisit your progress.</p></div></div></section>
+
+      <section class="ms-chapter ms-goal" id="example-goal" aria-labelledby="ms-goal-heading" hidden>
+        <div class="ms-wrap">
+          <div class="ms-intro">
+            <p class="ms-label">03 <span></span> Emergency savings</p>
+            <h2 id="ms-goal-heading">How close is <em>$6,000?</em></h2>
+            <p id="ms-goal-description"></p>
+            <div class="ms-links">
+              <a class="ms-text" href="#payday">Test a surprise expense <span aria-hidden="true">↓</span></a>
+              <a class="ms-text ms-muted" href="#ms-amount">Change transfer <span aria-hidden="true">↑</span></a>
+            </div>
+          </div>
+          <figure class="ms-gridchart" aria-labelledby="ms-saved">
+            <figcaption class="ms-chart-title"><span id="ms-saved">Example fund after one year</span><span>Each square = $100</span></figcaption>
+            <div class="ms-fund"><strong id="ms-balance">$3,900</strong><span id="ms-percent">65% funded</span></div>
+            <div class="ms-cells" aria-hidden="true"></div>
+            <ul class="ms-legend">
+              <li>Starting fund <b>$3,000</b></li>
+              <li>New savings <b id="ms-added">$900</b></li>
+              <li>Still needed <b id="ms-remaining">$2,100</b></li>
+            </ul>
+          </figure>
+        </div>
+      </section>
+
+      <section id="payday" class="ms-chapter ms-pay" aria-labelledby="pay-title" hidden>
+        <div class="ms-wrap">
+          <div class="ms-intro">
+            <p class="ms-label">04 <span></span> First Payday Action</p>
+            <h2 id="pay-title">Then the car needs <em>a repair.</em></h2>
+            <p>Zoom in on one $1,200 paycheck. After bills, essentials and a $100 cushion, there’s $150 left. Can this week absorb an $80 repair?</p>
+            <label class="ms-switch"><input id="ms-repair" type="checkbox" aria-controls="ms-receipt"><span aria-hidden="true"></span> Add the $80 repair</label>
+            <p id="ms-verdict" role="status">Try it and watch what happens to the cushion.</p>
+            <a class="ms-text" href="#academy">Try an Academy lesson <span aria-hidden="true">↓</span></a>
+          </div>
+          <figure class="ms-paper" id="ms-receipt">
+            <figcaption>Payday plan <span>Example 01</span></figcaption>
+            <div class="ms-paper-total">Take home pay <strong>$1,200</strong></div>
+            <div class="ms-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <ul>
+              <li>Bills due <b>$700</b></li>
+              <li>Food and essentials <b>$250</b></li>
+              <li>Protected cushion <b>$100</b></li>
+              <li>Car repair <b><span class="ms-before">$0</span><span class="ms-after">$80</span></b></li>
+            </ul>
+            <div class="ms-paper-total">Left until payday <strong><span class="ms-before">$150</span><span class="ms-after">$70</span></strong></div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="academy" class="ms-chapter ac" aria-labelledby="ac-title" hidden>
+        <div class="ac-shell">
+          <div class="ac-row">
+            <p class="ms-label">Flight Academy <span></span> Free lesson</p>
+            <a href="#scorecard" class="ms-text" id="ac-score">Get my path ↑</a>
+          </div>
+          <div id="ac-path">
+            <div class="ac-route">
+              <h2 id="ac-title" tabindex="-1">Your next <em>payday.</em></h2>
+              <p id="ac-why"></p>
+              <div class="ac-tools">
+                <label for="ac-stage">Explore a stage</label>
+                <select id="ac-stage">
+                  <option value="preflight">Pre-Flight</option>
+                  <option value="turbulence">Turbulence</option>
+                  <option value="cruise">Cruise Control</option>
+                  <option value="flight">Flight Mode</option>
+                </select>
+              </div>
+              <div id="ac-list" role="group" aria-label="Your practice plan"></div>
+              <p id="ac-progress" role="status"></p>
+              <button class="ac-link" id="ac-sheet" type="button">Save my practice sheet</button>
+            </div>
+            <div id="ac-work" tabindex="-1" role="region" aria-labelledby="ac-heading"></div>
+          </div>
+          <div class="ac-reading">
+            <h3>Try a lesson from the example report</h3>
+            <p>The example household has $700 saved. Its first savings target is $1,000. How many monthly deposits of $75 would close the gap?</p>
+            <details><summary>Check your answer</summary><p>Four. The remaining $300 divided by $75 is four deposits. This example assumes no interest or withdrawals.</p></details>
+            <a class="ms-text" href="#path">Try the seven day check in</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="path" class="ms-chapter ms-path" aria-labelledby="path-title" hidden>
+        <div class="ms-wrap">
+          <div class="ms-intro">
+            <p class="ms-label">05 <span></span> More ways to learn</p>
+            <h2 id="path-title">Make it work <em>next payday.</em></h2>
+            <p id="path-bridge">The $100 cushion has a job. In this example, the repair fits without touching it. Try the same exercise with your next paycheck.</p>
+            <a href="#flight-briefing-form" class="ms-text">Explore the free Starter Kit <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="ms-options">
+            <details id="ms-week">
+              <summary><span>Free · Flight Club</span>Try a seven day check in</summary>
+              <p>One question a day. Write your answers privately, then check each day off here. This list clears when you refresh.</p>
+              <div class="ms-days">
+                <label><input type="checkbox">1. When is your next payday?</label>
+                <label><input type="checkbox">2. Which bills come due first?</label>
+                <label><input type="checkbox">3. What essentials do you need?</label>
+                <label><input type="checkbox">4. What cushion can you protect?</label>
+                <label><input type="checkbox">5. Would an $80 repair fit?</label>
+                <label><input type="checkbox">6. What could you adjust?</label>
+                <label><input type="checkbox">7. What did you actually change?</label>
+              </div>
+              <p id="ms-count" role="status"></p>
+              <a class="ms-text" href="#scorecard">Run the free check ↑</a>
+            </details>
+            <details id="ms-class">
+              <summary><span>Payday practice</span>What if the repair costs more?</summary>
+              <p>After the $80 repair, there’s $70 left. Could you cover another $90 without using the $100 cushion?</p>
+              <details id="ms-lesson"><summary>Check your answer</summary>
+                <p>You’d be $20 short. A $90 purchase would leave $80 of the cushion.</p>
+              </details>
+              <a class="ms-text" href="#payday">Try the repair again</a>
+            </details>
+          </div>
+        </div>
+      </section>
 
       <section class="email-section v3-kit" id="flight-briefing-form" tabindex="-1" aria-labelledby="email-title">
         <div class="email-copy">
@@ -212,6 +383,13 @@
           <h2 id="email-title">Get your free Starter Kit.</h2>
           <p>A 7 tab budget workbook, Starter Kit and setup guide.<br />A practical system to use on your next payday.</p>
         </div>
+        <details class="ms-kit" hidden>
+          <summary>Preview the workbook</summary>
+          <p><strong>Know Your Numbers</strong> · Start with the example income of $4,800.</p>
+          <p><strong>Monthly Budget</strong> · <span id="ms-workbook">Set aside $75 and leave $575 to assign.</span></p>
+          <p><strong>Weekly Review</strong> · Check what changed before the next payday.</p>
+          <a class="ms-text" href="#example-savings">Change the transfer ↑</a>
+        </details>
         <form class="lead-form" id="lead-form" method="post" action="/thank-you.html">
           <label for="leadEmail">Your email address</label>
           <input id="leadEmail" name="leadEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
@@ -310,6 +488,8 @@
       </nav>
     </footer>
 
-    <script type="module" src="/src/main.js?v=share-1"></script>
+    <script defer src="/src/moneyStory.js?v=free-1"></script>
+    <script defer src="/src/academy.js?v=free-1"></script>
+    <script type="module" src="/src/main.js?v=free-1"></script>
   </body>
 </html>
