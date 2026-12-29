@@ -2202,7 +2202,8 @@ h1 span {
 /* Saved checkpoint controls follow the existing cockpit language. */
 .report-actions { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; }
 .report-actions button { min-height:48px; padding:12px 18px; border:1px solid #e95c03; border-radius:8px; color:#fff; background:#1a1a1a; font:inherit; font-weight:700; cursor:pointer; }
-.report-actions [data-view-report] { background:#e95c03; color:#050505; }
+.report-actions .report-download-primary { background:#e95c03; color:#050505; border-color:#ff8b43; font-weight:800; }
+.report-finish{margin:24px 0 28px;padding:clamp(18px,3.5vw,30px);border:1px solid #e95c03;border-radius:14px;background:linear-gradient(135deg,#25180d,#101010 70%);box-shadow:0 0 28px #e95c031a}.report-finish h3{margin:8px 0 12px;font-size:clamp(23px,3vw,34px);line-height:1.12}.report-finish p{max-width:66ch}.report-finish .report-actions{margin:16px 0 8px}.report-actions .report-download-primary:hover{background:#ff8b43}.report-finish .report-download-note{font-size:13px;color:#bcbcbc;margin:9px 0 0}.report-finish [data-save-status]:empty{display:none}.report-finish [data-save-status]{color:#f9aa75;margin:9px 0}
 .report-readouts dt { overflow-wrap:anywhere; }
 @media(max-width:760px) { .report-actions button { width:100%; } .report-readouts dt { max-width:68%; } }
 
@@ -2318,3 +2319,72 @@ h1 span {
 .report-testimonial figcaption { font-weight: 700; }
 .hero-proof { margin: 10px 0 0; font-weight: 700; color: #e95c03; }
 .share-arrival { margin: 0 0 12px; font-weight: 700; color: #e95c03; }
+
+/* Personalized money flow. Scope styles to the completed report. */
+#report-budget {
+  container-type: inline-size;
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(24px, 5vw, 80px); align-items: start;
+  padding: clamp(18px, 3.5vw, 52px) 0; margin: 0 auto 28px;
+  max-width: 1150px; scroll-margin-top: 104px;
+  border-block: 1px solid #373432; color: #f9f8f5;
+  font: 16px/1.6 Arial, sans-serif; font-variant-numeric: tabular-nums;
+}
+.rb-intro { padding-top: 46px; }
+.rb-intro p { color: #ccc; margin: 0; max-width: 36ch; }
+.rb-intro .rb-label { display:flex; align-items:center; gap:12px; color:#ffa066; font:bold 11px/1.5 Arial,sans-serif; text-transform:uppercase; letter-spacing:.17em; }
+.rb-label::before { content:''; width:30px; height:2px; background:#e95c03; }
+.flight-report .rb-intro h3 { font: 400 clamp(36px, 4.6vw, 58px)/1.04 Georgia,serif; text-transform:none; letter-spacing:-.04em; margin:18px 0; overflow-wrap:anywhere; }
+.rb-intro em { display:inline-block; max-width:100%; color:#ff893e; }
+.rb-edit { background:none; color:#ff914b; font:bold 14px Arial,sans-serif; border:0; padding:0; min-height:44px; margin-top:12px; cursor:pointer; }
+.rb-edit span { margin-left:5px; }
+.rb-edit:hover { text-decoration:underline; }
+.rb-chart { min-width:0; }
+.rb-caption { display:flex; justify-content:space-between; gap:10px; font-size:13px; color:#c6c3bf; margin-bottom:10px; }
+.rb-caption span:last-child { text-align:right; }
+.rb-plot { display:grid; grid-template-columns:minmax(0,1fr) minmax(212px,40%); gap:10px; }
+.rb-plot svg { width:100%; height:100%; min-height:0; align-self:center; }
+.rb-plot g { opacity:.8; cursor:pointer; }
+.rb-plot g:is(:hover,.rb-active) { opacity:1; }
+.rb-options { display:grid; grid-template-rows:repeat(5,1fr); min-height:clamp(265px,29vw,346px); }
+.rb-options button {
+  display:flex; flex-wrap:wrap; align-content:center; align-items:center; justify-content:space-between;
+  gap:2px 7px; min-height:46px; padding:6px; border:0; background:none; color:#e4e2df;
+  font:15px/1.35 Arial,sans-serif; font-variant-numeric:tabular-nums; text-align:left; cursor:pointer;
+}
+.rb-options button + button { border-top:1px solid #353432; }
+.rb-options b { font-size:16px; overflow-wrap:anywhere; }
+.rb-options button:is(:hover,[aria-pressed=true]) { color:var(--band); background:linear-gradient(90deg,color-mix(in srgb,var(--band) 11%,transparent),transparent); }
+.rb-options button[aria-pressed=true] span { text-decoration:underline; text-underline-offset:4px; }
+.rb-detail { border-left:2px solid var(--band); padding:2px 0 2px 15px; margin-top:16px; font-size:14px; min-height:78px; color:#d4d2ce; }
+.rb-detail strong { color:var(--band); }
+.rb-detail p { margin:3px 0; }
+.rb-detail dl { margin:10px 0 0; }
+.rb-detail dl div { display:flex; justify-content:space-between; gap:12px; border-top:1px solid #333; padding:8px 0; }
+.rb-detail dt, .rb-detail dd { overflow-wrap:anywhere; margin:0; }
+.rb-detail dd { font-weight:700; color:#fff; }
+@container (max-width: 610px) {
+  .rb-intro, .rb-chart { grid-column:1/-1; }
+  .rb-intro { padding-top:0; }
+  .rb-intro p { max-width:none; }
+  .rb-edit { margin:0; }
+}
+@media (max-width: 900px) {
+  #report-budget { grid-template-columns:minmax(0,1fr); gap:10px; scroll-margin-top:24px; }
+  .rb-intro { padding:0; }
+  .rb-intro p { max-width:none; }
+  .rb-edit { margin:0; }
+}
+@media (max-width: 520px) {
+  .rb-plot { grid-template-columns:minmax(0,1fr) minmax(166px,52%); gap:5px; }
+  .rb-options { min-height:242px; }
+  .rb-options button, .rb-options b { font-size:14px; }
+  .rb-options button { padding:5px 3px; }
+  .rb-caption { font-size:12px; }
+  .rb-detail { padding-left:11px; }
+  .flight-report .rb-intro h3 { margin:10px 0; }
+}
+@media (forced-colors:active) {
+  .rb-options button[aria-pressed=true] { outline:2px solid Highlight; }
+  .rb-plot svg { forced-color-adjust:none; }
+}

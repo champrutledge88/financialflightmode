@@ -1,4 +1,5 @@
-import { buildSnapshotHTML, snapshotFilename } from './flightSnapshot.js?v=concise-2';
+import { renderReportBudget } from './reportBudget.js?v=budget-1';
+import { buildSnapshotHTML, snapshotFilename } from './flightSnapshot.js?v=download-1';
 import { buildFlightReport, money } from './flightReport.js?v=plan-email-1';
 import { submitFlightPlanEmail, FLIGHT_PLAN_CONSENT_TEXT } from './flightPlanEmail.js?v=plan-email-1';
 import { trackEvent, getScoreBand } from './analytics.js?v=refinements-2';
@@ -52,9 +53,10 @@ export function renderFlightReport(result, { example = false, inputBreakdown = n
   node.hidden = false;
   node.innerHTML = `
     <header class="report-header"><div><p class="eyebrow">${example ? 'Example report' : 'Your cockpit briefing'}</p><h2 tabindex="-1">Your Flight Report</h2></div><p>${escape(report.flightDate)}<br><span>Next check ${escape(report.nextCheckDate)}</span></p></header>
-    ${example ? '' : '<nav class="report-quick-links" aria-label="Flight Report shortcuts"><a href="#report-next-move">Your next move</a><a href="#report-checkpoint">Save your report</a></nav>'}
+    ${example ? '' : '<nav class="report-quick-links" aria-label="Flight Report shortcuts"><a href="#report-budget">Your budget</a><a href="#report-next-move">Your next move</a><a href="#report-checkpoint">Save your report</a></nav>'}
     <div class="report-top"><div class="report-score"><p>Financial Flight Score</p><div class="report-ring" style="--score:${report.score}"><strong data-report-score>${report.score}</strong><span>out of 100</span></div><h3 class="report-stage">${escape(report.stage.name)}</h3><p>${escape(report.summary)}</p><p>An educational signal based on your estimates.${report.debtAssessmentLimited ? ' Debt assessment limited.' : ''}</p>${report.stageNote ? `<p>${escape(report.stageNote)}</p>` : ''}</div>
     </div>
+    ${example ? '' : '<section class="report-finish" aria-labelledby="report-finish-title"><div><p class="eyebrow">YOUR CHECK IS COMPLETE</p><h3 id="report-finish-title">Take your Flight Report with you.</h3><p>Save your score, next moves and interactive monthly budget in one private, dated report. Open it again anytime or print it to PDF. No email required.</p></div><div class="report-actions report-view-actions"><button type="button" data-save-report class="report-download-primary"><span aria-hidden="true">↓</span> Download and save my report</button><button type="button" data-view-report aria-controls="report-full-details" aria-expanded="false">View my full report</button></div><p data-save-status role="status" aria-live="polite"></p><p class="report-download-note">Free HTML download · Opens offline · Contains your financial answers. Keep it private.</p></section><section id="report-budget" tabindex="-1" aria-labelledby="rb-title"></section>'}
     <article class="one-move" id="report-next-move">
       <p class="eyebrow">Your Next 7 Days · ${escape(report.plan.warningLights[0] || 'Ownership Mindset')}</p>
       <h3>${escape(report.oneMove.text)}</h3>
@@ -71,11 +73,10 @@ export function renderFlightReport(result, { example = false, inputBreakdown = n
     <label class="plan-consent"><input type="checkbox" name="planConsent" required /> <span>${escape(FLIGHT_PLAN_CONSENT_TEXT)}</span></label>
     <button class="primary-button" type="submit">EMAIL MY FLIGHT PLAN</button><p data-plan-email-status role="status" aria-live="polite"></p>
     <p class="signup-disclosure">Education only. Unsubscribe anytime. Read our <a href="/privacy.html">Privacy Policy</a>.</p></form>${testimonialHTML()}</article>`}
-    ${example ? '' : '<div class="report-actions report-view-actions"><button type="button" data-view-report aria-controls="report-full-details" aria-expanded="false">View my full report</button></div><p>Explore your detailed results here. No email or download needed.</p>'}
-    <article class="report-card" id="report-checkpoint"><h3>Keep your checkpoint</h3><p>On ${escape(report.nextCheckDate)}, ask: What action did I take? What changed? What will I adjust before payday?</p>${example ? '<p>Complete your own check to save a personal report. These example numbers are not your answers.</p>' : '<div class="report-actions"><button type="button" data-save-report>Download my report</button><button type="button" data-print-report>Print or save PDF</button><button type="button" data-edit-report>Edit my answers</button></div><p data-save-status role="status"></p><p>Your download contains your financial answers. Keep it privately. FFM does not store a copy.</p>'}</article>
+    <article class="report-card" id="report-checkpoint"><h3>Keep your checkpoint</h3><p>On ${escape(report.nextCheckDate)}, ask: What action did I take? What changed? What will I adjust before payday?</p>${example ? '<p>Complete your own check to save a personal report. These example numbers are not your answers.</p>' : '<div class="report-actions"><button type="button" data-save-report class="report-download-primary">Download and save my report</button><button type="button" data-print-report>Print or save PDF</button><button type="button" data-edit-report>Edit my answers</button></div><p data-save-status role="status"></p><p>Your download contains your financial answers. Keep it privately. FFM does not store a copy.</p>'}</article>
     ${example ? '' : shareSectionHTML()}
     <details class="report-details" id="report-full-details"><summary>Explore your instruments and full breakdown</summary><div class="instrument-grid">${report.instruments.map((i, n) => `<article class="instrument ${i.tone}" style="--order:${n}"><h3>${i.label}</h3><strong>${i.word}</strong><span>${i.rating}/5</span><div class="rating-segments" role="img" aria-label="${i.rating} out of 5">${Array.from({ length: 5 }, (_, j) => `<i class="${j < i.rating ? 'filled' : ''}"></i>`).join('')}</div></article>`).join('')}</div>
-    <article class="report-card paycheck"><h3>Where Your Paycheck Goes</h3><p class="report-pill">${report.paycheckMix.overBy ? `Over by ${money(report.paycheckMix.overBy)}` : `${money(report.paycheckMix.unassigned)} unassigned`}</p><div class="paycheck-bar" aria-hidden="true">${report.paycheckMix.shares.map(s => `<i class="mix-${s.key}" style="flex:${s.amount}"></i>`).join('')}</div><ul class="mix-legend">${report.paycheckMix.shares.map(s => `<li><i class="mix-${s.key}"></i>${s.label} <strong>${s.percent}%</strong></li>`).join('')}</ul>${report.paycheckMix.overBy ? '<p>Shares show your total outflow because your plan exceeds income.</p>' : ''}</article>
+    ${example ? `<article class="report-card paycheck"><h3>Where Your Paycheck Goes</h3><p class="report-pill">${report.paycheckMix.overBy ? `Over by ${money(report.paycheckMix.overBy)}` : `${money(report.paycheckMix.unassigned)} unassigned`}</p><div class="paycheck-bar" aria-hidden="true">${report.paycheckMix.shares.map(s => `<i class="mix-${s.key}" style="flex:${s.amount}"></i>`).join('')}</div><ul class="mix-legend">${report.paycheckMix.shares.map(s => `<li><i class="mix-${s.key}"></i>${s.label} <strong>${s.percent}%</strong></li>`).join('')}</ul>${report.paycheckMix.overBy ? '<p>Shares show your total outflow because your plan exceeds income.</p>' : ''}</article>` : ''}
     <article class="report-card"><h3>Pre-Flight Checks</h3><div class="checks-grid">${report.checks.map(c => `<div class="flight-check ${c.state}">${icon(c.state)}<span>${c.label}</span><strong>${c.answer}</strong></div>`).join('')}</div></article>
     <article class="report-card"><h3>Flight Path</h3><p>Current stage: <strong>${escape(report.stage.name)}</strong></p><div class="flight-track"><span class="score-position-marker" style="left:${stagePosition}%" role="img" aria-label="Current stage: ${escape(report.stage.name)}. Score: ${report.score} out of 100."></span></div><div class="flight-stages">${stages.map(([key, name, range]) => `<div class="${key === report.stage.key ? 'current' : ''}" ${key === report.stage.key ? 'aria-current="step"' : ''}><strong>${name}</strong><span>${range}</span></div>`).join('')}</div><p>${escape(report.stage.message)}</p></article>
     <div class="report-columns"><article class="report-card"><h3>Instrument Readouts</h3><dl class="report-readouts">${report.readouts.map(r => `<div><dt>${r.label}</dt><dd>${escape(r.text)}</dd></div>`).join('')}</dl></article>
@@ -97,6 +98,7 @@ export function renderFlightReport(result, { example = false, inputBreakdown = n
     node.dispatchEvent(new Event('ffm-study', { bubbles: true }));
   }
   if (!example) {
+    renderReportBudget(node.querySelector('#report-budget'), report, result.values.income);
     const details = node.querySelector('#report-full-details');
     const viewReport = node.querySelector('[data-view-report]');
     viewReport.onclick = () => {
@@ -107,15 +109,16 @@ export function renderFlightReport(result, { example = false, inputBreakdown = n
       summary.scrollIntoView({ behavior: 'instant', block: 'start' });
     };
     details.addEventListener('toggle', () => viewReport.setAttribute('aria-expanded', String(details.open)));
-    node.querySelector('[data-save-report]').onclick = () => {
+    const saveStatus = message => node.querySelectorAll('[data-save-status]').forEach(status => { status.textContent = message; });
+    node.querySelectorAll('[data-save-report]').forEach(button => button.onclick = () => {
       const url = URL.createObjectURL(new Blob([buildSnapshotHTML(report)], {type:'text/html;charset=utf-8'}));
-      const link = document.createElement('a'); link.href = url; link.download = snapshotFilename(report); link.click();
+      const link = document.createElement('a'); link.href = url; link.download = snapshotFilename(report); document.body.append(link); link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-      node.querySelector('[data-save-status]').textContent = 'Your dated HTML report is ready in Downloads. Open it anytime, or print it to PDF.';
-    };
+      saveStatus('Your dated report download has started. Check your browser Downloads. Open it anytime, or print it to PDF.');
+    });
     node.querySelector('[data-print-report]').onclick = () => {
       const view = window.open('', '_blank');
-      if (!view) { node.querySelector('[data-save-status]').textContent = 'Allow this print window, or download the report and use its browser Print menu.'; return; }
+      if (!view) { saveStatus('Allow this print window, or download the report and use its browser Print menu.'); return; }
       view.opener = null; view.document.open(); view.document.write(buildSnapshotHTML(report)); view.document.close(); view.focus(); view.print();
     };
     node.querySelector('[data-edit-report]').onclick = () => document.dispatchEvent(new Event('flight-report-edit'));
