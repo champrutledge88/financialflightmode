@@ -26,6 +26,20 @@ live `getStage`/`calculateFlightScore` code.
 
 ---
 
+## Revision 5 — Strong Signal Amendment
+
+**Status: draft.** This amendment takes effect only when the founder approves the pull request
+that carries it.
+
+| Finding | SPEC change |
+|---|---|
+| When Hard Override forces Cash Flow Control to be Warning Light #1 and monthly cash flow is not negative, Cash Flow Control also holds the highest relative score. The plan then named one area as both the strongest and the first to fix. | §6 and §16: when Hard Override is active, Strong Signal is chosen from the other four categories. Score, stage, Warning Lights, actions and the tie order do not change. The user-facing line reads "Strongest signal outside your top priority." |
+
+Where Revision 4 text below says Strong Signal has "no exception," it still means that every plan
+shows one. Revision 5 changes only which categories are eligible when Hard Override is active.
+
+---
+
 ## Revision 4 — SPEC Closure Log
 
 Closes the two P1 findings from the independent Revision 3 Product Re-Review (`PASS WITH
@@ -200,6 +214,13 @@ therefore Option A, applied with no exception:
   stable-sort behavior, not a new rule — ties resolve in the fixed order **Cash Flow Control >
   Savings System > Debt Load > Emergency Runway > Wealth Fuel** (the category object's existing
   key order in `flightScoreCalculator.js`). See Persona 4 (§10).
+
+- **Hard Override exclusion (Revision 5):** when Hard Override is active, Cash Flow Control is
+  already Warning Light #1, so it is not eligible to be Strong Signal. Strong Signal is the
+  highest relative score among the other four categories, using the same tie order. Wealth Fuel
+  stays eligible at every stage, because stage suppression applies only to Warning Lights.
+- **User-facing line (Revision 5):** *"Strongest signal outside your top priority."* This stays
+  relative and is accurate with or without a Hard Override. It replaces the Revision 4 wording.
 
 **Terminology change (Revision 3):** what Revision 2 called "Priority #1 / Priority #2" is now
 presented to the user as **Warning Light #1 / Warning Light #2** — same ranking output, restored
@@ -626,7 +647,9 @@ headcount, and is out of scope for this V1 SPEC.
     to Strong Signal.
 11. When multiple signals are tied for strongest (including an all-five tie), Strong Signal
     resolves via the fixed `getStrongestSignal` tie order — Cash Flow Control > Savings System >
-    Debt Load > Emergency Runway > Wealth Fuel — with no other tie-break input considered.
+    Debt Load > Emergency Runway > Wealth Fuel — with no other tie-break input considered. When
+    Hard Override is active, Cash Flow Control is removed before this order applies (Revision 5,
+    §6), so Strong Signal never repeats a Warning Light on a Hard Override plan.
 12. The Workbook Connection names an exact tab and action from §8's restored action library —
     never a generic "see your Starter Kit" pointer.
 13. Both CTAs render with their exact approved labels: **EMAIL MY FLIGHT PLAN** and **OPEN THE

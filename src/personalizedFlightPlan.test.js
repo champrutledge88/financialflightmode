@@ -10,7 +10,7 @@ import {
   educationGuardrail,
   generatePersonalizedFlightPlan,
 } from "./personalizedFlightPlan.js";
-import { calculateFlightScore, getRelativeCategoryScores } from "./flightScoreCalculator.js";
+import { calculateFlightScore, getRelativeCategoryScores, getStage } from "./flightScoreCalculator.js";
 
 const personaValues = {
   Maya: {
@@ -465,6 +465,92 @@ test("Strong Signal remains independent when it collides with a Warning Light", 
 
   assert.equal(plan.strongSignal.category, "Cash Flow Control");
   assert.equal(plan.warningLights[0].category, "Cash Flow Control");
+});
+
+const pressuredThinSavingsValues = {
+  income: 5000, needs: 3000, wants: 1200, savings: 100, extraDebtPayment: 0,
+  totalDebtBalance: 0, emergencyFundSaved: 3000, emergencyFundGoal: 9000,
+  investmentsCurrentValue: 300,
+};
+
+test("forced Cash Flow Control priority: Strong Signal names the next strongest area", () => {
+  const plan = generatePersonalizedFlightPlan({
+    derivedContext: derivedContextFromValues(pressuredThinSavingsValues),
+    immediatePressure: "Falling behind on a payment",
+    shortTermObjective: "",
+  });
+
+  assert.equal(plan.decisionPath, "HardOverride");
+  assert.deepEqual(warningCategories(plan), ["Cash Flow Control", "Savings System"]);
+  assert.deepEqual(plan.strongSignal, {
+    category: "Debt Load",
+    actionId: "debtLoad",
+    isTieBreak: false,
+  });
+});
+
+test("forced Cash Flow Control priority: a tie for next strongest keeps the fixed Strong Signal order", () => {
+  const plan = generatePersonalizedFlightPlan({
+    derivedContext: syntheticContext({
+      relativeScores: [
+        ["cashRemaining", 1],
+        ["savingsRate", 0.2],
+        ["debtPressure", 0.7],
+        ["emergencyFund", 0.7],
+        ["investments", 0.5],
+      ],
+      pressureMetrics: { cashRemaining: 100, savingsRate: 0.01, emergencyFundLevel: 0.6 },
+    }),
+    immediatePressure: "Unexpected bill",
+  });
+
+  assert.deepEqual(plan.strongSignal, { category: "Debt Load", actionId: "debtLoad", isTieBreak: true });
+});
+
+test("Strong Signal is never the first Warning Light for any score the calculator can produce", () => {
+  const points = {
+    savingsRate: [[5, 0.01], [12, 0.07], [18, 0.12], [22, 0.17], [25, 0.25]],
+    debtPressure: [3, 8, 14, 20],
+    emergencyFund: [[0, 0], [5, 0.1], [10, 0.3], [15, 0.6], [18, 0.8], [20, 1]],
+    investments: [0, 3, 5, 8, 10],
+  };
+  let forcedPlans = 0;
+
+  for (const cash of [0, 25]) for (const [savings, savingsRate] of points.savingsRate)
+    for (const debt of points.debtPressure) for (const [runway, emergencyFundLevel] of points.emergencyFund)
+      for (const investing of points.investments) for (const immediatePressure of ["Stable", "Unexpected bill"]) {
+        const categoryScores = {
+          cashRemaining: cash, savingsRate: savings, debtPressure: debt, emergencyFund: runway, investments: investing,
+        };
+        const cashRemaining = cash ? 100 : -100;
+        const score = cash + savings + debt + runway + investing;
+        const plan = generatePersonalizedFlightPlan({
+          derivedContext: {
+            score,
+            stageKey: getStage({ score, cashRemaining }).key,
+            relativeScores: getRelativeCategoryScores(categoryScores),
+            pressureMetrics: { cashRemaining, savingsRate, emergencyFundLevel },
+          },
+          immediatePressure,
+          shortTermObjective: "",
+        });
+        const label = JSON.stringify({ categoryScores, immediatePressure });
+        assert.notEqual(plan.strongSignal.category, warningCategories(plan)?.[0], label);
+        if (plan.decisionPath === "HardOverride") {
+          forcedPlans += 1;
+          assert.ok(!warningCategories(plan).includes(plan.strongSignal.category), label);
+        }
+      }
+
+  assert.ok(forcedPlans > 0);
+});
+
+test("emailed action sentences avoid apostrophes that plain text email shows as code", () => {
+  for (const { actionId, doNow, thisPayday, thisMonth, thirtyDayMission } of actionLibrary) {
+    for (const sentence of [doNow, thisPayday, thisMonth, thirtyDayMission]) {
+      assert.doesNotMatch(sentence, /['’]/, actionId);
+    }
+  }
 });
 
 test("SPEC AC10: every non-fallback plan has two distinct Warning Lights and fallback has none", () => {

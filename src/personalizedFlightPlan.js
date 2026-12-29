@@ -33,7 +33,7 @@ export const actionLibrary = Object.freeze([
     categoryKey: "cashRemaining",
     category: "Cash Flow Control",
     doNow: "Open your budget and confirm every dollar of income, needs, and wants for this month.",
-    thisPayday: "Before spending anything new, confirm this payday's bills are covered first.",
+    thisPayday: "Before spending anything new, confirm the bills due this payday are covered first.",
     thisMonth: "Find and close one spending leak so more of your income stays available for your goals.",
     thirtyDayMission: "Keep your monthly cash flow at zero or above for one full pay cycle.",
     workbookTab: "Monthly Budget + Know Your Numbers",
@@ -180,20 +180,22 @@ export const generatePersonalizedFlightPlan = ({
   shortTermObjective,
 }) => {
   const { relativeScores, stageKey, pressureMetrics } = derivedContext;
-  const strongest = relativeScores.slice().sort((left, right) => right[1] - left[1])[0];
-  const strongestScore = strongest[1];
-  const strongSignalAction = getAction(strongest[0]);
-  const strongSignal = {
-    category: categoryMap[strongest[0]],
-    actionId: strongSignalAction.actionId,
-    isTieBreak: relativeScores.filter(([, score]) => score === strongestScore).length > 1,
-  };
   const fallbackApplies = relativeScores.every(([, score]) => score >= 0.9);
   const hasPressure = immediatePressure !== "Stable";
   const hasObjectiveFragility =
     pressureMetrics.savingsRate < 0.05 || pressureMetrics.emergencyFundLevel < 0.25;
   const isHardOverride =
     pressureMetrics.cashRemaining < 0 || (hasPressure && hasObjectiveFragility);
+  // A plan that forces Cash Flow Control to be the first Warning Light cannot also praise it.
+  const strongSignalCandidates = isHardOverride
+    ? relativeScores.filter(([categoryKey]) => categoryKey !== "cashRemaining")
+    : relativeScores.slice();
+  const strongest = strongSignalCandidates.sort((left, right) => right[1] - left[1])[0];
+  const strongSignal = {
+    category: categoryMap[strongest[0]],
+    actionId: getAction(strongest[0]).actionId,
+    isTieBreak: strongSignalCandidates.filter(([, score]) => score === strongest[1]).length > 1,
+  };
   const flagContextNote = hasPressure && !isHardOverride ? getFlagContextNote(immediatePressure) : null;
 
   if (fallbackApplies && !isHardOverride) {
