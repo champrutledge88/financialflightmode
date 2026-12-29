@@ -226,6 +226,9 @@ its output.
 
 BUILD must follow this order exactly; nothing here is left to be invented during implementation.
 
+> **Amended by SPEC Revision 5:** determine Hard Override (step 5) before step 3. When it is
+> active, remove `cashRemaining` from the Strong Signal candidates. Step 3 is otherwise unchanged.
+
 1. **Build `DerivedContext`** (§4) from `calculateFlightScore()`'s output — score, stage key/name, `relativeScores` via the exported `getRelativeCategoryScores`, and the three pressure metrics.
 2. **Compute relative scores** — already done in step 1 via the calculator-authoritative helper; no re-derivation.
 3. **Select Strong Signal independently**, before anything else and unaffected by pressure/fallback/stage: sort `relativeScores` descending using the same stable-sort behavior as the existing `getStrongestSignal` (`Array.prototype.sort` is stable; ties preserve `Object.entries` insertion order). Take index `[0]`; map its key to a public category via the §6.2 map. Set `isTieBreak = true` if more than one entry shares the top value. **This selection is never revisited by any later step** — SPEC's own Persona 2 and Persona 4 show Strong Signal surfacing independently of Warning Light/fallback outcomes.
@@ -320,6 +323,9 @@ does today.
 
 ## 6.3 Strong Signal / Warning Light Collision Policy — Confirmed Independent, No Founder Decision Required
 
+> **Amended by SPEC Revision 5:** the policy below still applies when Hard Override is not active.
+> When it is active, Cash Flow Control is excluded from Strong Signal.
+
 Codex determined: **the approved SPEC supports independent selection — no Founder decision is
 required.** This revision removes Revision 2's statement that the Founder must decide whether
 Strong Signal should be excluded from Warning Light candidacy. Stated explicitly, for BUILD:
@@ -390,7 +396,7 @@ needs to become consistent) — one exact entry per category, no alternates.
 **1. Cash Flow Control** (`categoryKey: "cashRemaining"`)
 - `actionId`: `"cashFlowControl"`
 - `doNow`: "Open your budget and confirm every dollar of income, needs, and wants for this month."
-- `thisPayday`: "Before spending anything new, confirm this payday's bills are covered first."
+- `thisPayday`: "Before spending anything new, confirm the bills due this payday are covered first."
 - `thisMonth`: "Find and close one spending leak so more of your income stays available for your goals."
 - `thirtyDayMission`: "Keep your monthly cash flow at zero or above for one full pay cycle."
 - `workbookTab` / `workbookAction`: "Monthly Budget + Know Your Numbers" / "Net Remaining row"

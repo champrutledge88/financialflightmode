@@ -12,7 +12,7 @@ const checks=[],errors=[],requests=[];
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.mp4':'video/mp4'};
 const baseline={income:6000,needs:3400,wants:1200,savings:500,extraDebtPayment:250,totalDebtBalance:18120,minimumDebtPayment:500,emergencyFundSaved:4000,emergencyFundGoal:8000,investmentsCurrentValue:2500};
 async function load(page,entry='/') {await page.goto('http://ffm.test'+entry);await page.locator('[data-start]').waitFor();}
-async function run(page,v,{invalid=false}={}) {
+async function run(page,v,{invalid=false,pressure='Stable'}={}) {
  await page.locator('[data-start]').click();
  for(const field of ['income','needs','wants','savings','extraDebtPayment']){await fillMoney(page,field,v[field]);await page.locator('[data-next]').click();}
  await fillMoney(page,'totalDebtBalance',v.totalDebtBalance);
@@ -24,7 +24,7 @@ async function run(page,v,{invalid=false}={}) {
  await page.locator('[data-next]').click();
  await fillMoney(page,'emergencyFundSaved',v.emergencyFundSaved);await fillMoney(page,'emergencyFundGoal',v.emergencyFundGoal);await page.locator('[data-next]').click();
  await fillMoney(page,'investmentsCurrentValue',v.investmentsCurrentValue);await page.locator('[data-next]').click();
- await page.getByRole('button',{name:'Stable',exact:true}).click();await page.locator('[data-next]').click();
+ await page.getByRole('button',{name:pressure,exact:true}).click();await page.locator('[data-next]').click();
  await page.locator('[data-save-report]').waitFor();
  assert.equal(await page.locator('#flight-report').count(),1);
  assert.equal(await page.locator('.report-details').getAttribute('open'),null);
@@ -72,7 +72,14 @@ try {
   await page.evaluate(()=>{window.open=()=>null;});await page.locator('[data-print-report]').click();assert.match(await page.locator('[data-save-status]').innerText(),/Allow this print window/);
   await page.locator('[data-edit-report]').click();assert.equal(await page.locator('#flight-report').isVisible(),false);assert.equal(await page.locator('#income').inputValue(),'6,000');
   checks.push({width,score:75,download:true,edit:true,openingOrder:true,noOverflow:true});
- }
+ } // A pressure backed by thin savings puts Cash Flow Control first, so another area must be the Strong Signal.
+ await page.setViewportSize({width:390,height:844});await load(page);
+ await run(page,{...baseline,savings:100,totalDebtBalance:0,investmentsCurrentValue:300},{pressure:'Falling behind on a payment'});
+ await page.locator('.report-details > summary').click();
+ assert.match(await page.locator('.green-lights').innerText(),/Strongest signal outside your top priority: Debt Load/);
+ assert.match(await page.locator('.warning-lights').innerText(),/Plan priorities: Cash Flow Control/);
+ checks.push({width:390,pressured:true,strongSignalSeparateFromPriority:true});
+
  for(const [name,v,score] of [['Unknown payment',{...baseline,minimumDebtPayment:null},63],['No debt',{...baseline,totalDebtBalance:0,minimumDebtPayment:null},75],['Deficit',{...baseline,income:4200},50],['Fully assigned',{...baseline,savings:1150},85]]){
   await load(page);await run(page,v);assert.equal(Number(await page.locator('[data-report-score]').innerText()),score,name);
   if(name==='Unknown payment')assert.match(await page.locator('.report-score').innerText(),/Debt assessment limited/);
