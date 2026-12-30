@@ -4,7 +4,7 @@
   if (!root) return;
   const $ = s => root.querySelector(s);
   const stages = {
-    preflight: ['Pre-Flight', 1, 2, 3],
+    preflight: ['Pre Flight', 1, 2, 3],
     turbulence: ['Turbulence', 4, 5, 6],
     cruise: ['Cruise Control', 7, 8, 9],
     flight: ['Flight Mode', 10, 11, 12]
