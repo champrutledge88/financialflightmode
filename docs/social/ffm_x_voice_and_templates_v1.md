@@ -1,6 +1,6 @@
 # Financial Flight Mode on X: Voice and Post Templates v1
 
-**Status:** Approved by Mark on December 10, 2026 (X1 to X5, all as recommended). Nothing in this file has been posted. Each post is still Mark's to publish.
+**Status:** Approved by Mark (X1 to X5, all as recommended). First recorded December 10, 2026; Mark confirmed it directly on January 1, 2027. Nothing in this file has been posted. Each post is still Mark's to publish.
 **Date:** December 6, 2026
 **Source:** Mark's Google Photos album "FFM X Content Voice" (31 screenshots, saved August 24 to December 5, 2026)
 **Depends on:** `docs/method/ffm_flight_path_method_v1.md` (stages, steps, canonical terms, Step 10 investing guardrail)
@@ -334,6 +334,8 @@ Where this log lives is an open decision (Section 7). Unknown results stay Unkno
 | X3 | Link frequency | At most one in five posts, link in first reply |
 | X4 | Where the post results log lives (Section 6) | A simple sheet; no new tool |
 | X5 | Posting rhythm that fits one to two founder hours a day | Draft a week of posts in one sitting, then post daily |
+
+**Approved:** X1 to X5, all as recommended. Confirmed by Mark on January 1, 2027.
 
 **Resolved:** spelling of the first stage. "Pre Flight" confirmed by Mark on December 10, 2026.
 
